@@ -1,33 +1,32 @@
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&family=Lexend:wght@400;500;600;700&display=swap');
 
   :root{
-    --paper:#F1ECDD;
+    --paper:#F5F2E9;
     --card:rgba(255,255,255,0.92);
-    --ink:#16293A;
+    --ink:#2B2D31;
     --ink-soft:#5B6B78;
-    --moss:#0E2A45;       /* primary navy — mission/action accent */
-    --moss-light:rgba(14,42,69,0.13);
-    --amber:#D9A441;
-    --amber-light:rgba(217,164,65,0.25);
-    --rust:#C1503A;       /* coral — alert/SOS accent */
-    --rust-light:rgba(193,80,58,0.18);
-    --teal:#0E2A45;
-    --teal-dark:#081826;
-    --line:rgba(14,42,69,0.22);
+    --moss:#1B3F8B;       /* primary navy — mission/action accent */
+    --moss-light:rgba(27,63,139,0.13);
+    --amber:#F2B705;
+    --amber-light:rgba(242,183,5,0.25);
+    --rust:#D62828;       /* coral — alert/SOS accent */
+    --rust-light:rgba(214,40,40,0.18);
+    --teal:#1B3F8B;
+    --teal-dark:#122A66;
+    --line:rgba(27,63,139,0.22);
     --coin:#E8A33D;
     --mono:'Space Mono','Courier New',monospace;
     --radius:12px;
   }
 
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{margin:0; padding:0; height:100%; background:#F1ECDD;}
+  html,body{margin:0; padding:0; height:100%; background:#F5F2E9;}
   #app{
-    font-family:'Inter',sans-serif;
+    font-family:'Lexend',sans-serif;
     background-color:var(--paper);
-    background-image:
-      repeating-linear-gradient(0deg, rgba(14,42,69,0.035) 0px, rgba(14,42,69,0.035) 1px, transparent 1px, transparent 28px),
-      repeating-linear-gradient(90deg, rgba(14,42,69,0.035) 0px, rgba(14,42,69,0.035) 1px, transparent 1px, transparent 28px);
+    background-image:radial-gradient(rgba(27,63,139,0.12) 1.2px, transparent 1.6px);
+    background-size:22px 22px;
     color:var(--ink);
     height:100vh;
     height:100dvh;
@@ -44,7 +43,7 @@
   .scene svg{position:absolute;}
 
   .mono{font-family:'Space Mono',monospace; letter-spacing:0.03em;}
-  .display{font-family:'Inter',sans-serif;}
+  .display{font-family:'Lexend',sans-serif;}
 
   header.topbar{
     padding:16px 18px 14px;
@@ -64,19 +63,12 @@
     letter-spacing:0.12em;
     color:var(--amber);
   }
-  header.topbar h1{
-    margin:3px 0 0;
-    font-size:19px;
-    font-weight:700;
-    color:#fff;
-    font-family:var(--mono);
-    letter-spacing:0.01em;
-  }
-  header.topbar .badge{
+  header.topbar h1{margin:3px 0 0; font-size:16px; font-weight:400; color:#fff; font-family:'Bungee','Space Mono',monospace; letter-spacing:0.02em; max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  header.topbar .badge{ max-width:150px; overflow:hidden; text-overflow:ellipsis;
     font-family:var(--mono);
     font-size:11px;
     background:rgba(255,255,255,0.12);
-    border:1px solid rgba(217,164,65,0.5);
+    border:1px solid rgba(242,183,5,0.5);
     color:var(--amber);
     padding:5px 10px;
     border-radius:20px;
@@ -91,11 +83,11 @@
     padding:0;
   }
   .quiet-toggle svg{width:16px; height:16px; stroke:#fff; color:#fff;}
-  .quiet-toggle.on{background:rgba(217,164,65,0.28); border-color:var(--amber);}
-  .exam-toggle.on{background:rgba(193,80,58,0.32); border-color:var(--rust);}
+  .quiet-toggle.on{background:rgba(242,183,5,0.28); border-color:var(--amber);}
+  .exam-toggle.on{background:rgba(214,40,40,0.32); border-color:var(--rust);}
   .exam-banner{
     display:none; align-items:center; gap:10px; background:var(--rust-light);
-    border:1.5px solid rgba(193,80,58,0.4); border-radius:var(--radius);
+    border:1.5px solid rgba(214,40,40,0.4); border-radius:var(--radius);
     padding:11px 13px; margin-bottom:14px; font-size:12.5px; color:var(--ink); line-height:1.4;
   }
   .exam-banner.show{display:flex;}
@@ -105,7 +97,7 @@
   .ship-hero{
     background:#fff; border:2px dashed var(--amber); border-radius:var(--radius);
     padding:14px 12px 14px; margin-bottom:14px;
-    box-shadow:0 2px 10px rgba(14,42,69,0.1);
+    box-shadow:0 2px 10px rgba(27,63,139,0.1);
   }
   .ship-scene{border-radius:8px; overflow:hidden;}
   .ship-scene svg{width:100%; height:auto; display:block;}
@@ -155,9 +147,31 @@
   .deck-pill-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:4px;}
   .deck-pill{
     padding:8px 14px; border-radius:20px; background:var(--card); border:1.5px solid var(--line);
-    font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Inter',sans-serif;
+    font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Lexend',sans-serif;
   }
   .deck-pill.selected{background:var(--moss); color:white; border-color:var(--moss);}
+
+  #garageSetup{position:absolute; inset:0; z-index:60; display:none; align-items:center; justify-content:center; background:var(--paper); padding:24px; overflow-y:auto;}
+  #garageSetup.show{display:flex;}
+  .gs-card{width:100%; max-width:380px; text-align:center;}
+  .gs-intro{font-size:15px; font-weight:600; margin-bottom:18px; color:var(--ink-soft);}
+  .gs-dots{display:flex; justify-content:center; gap:8px; margin-bottom:18px;}
+  .gs-dot{width:10px; height:10px; border-radius:50%; background:var(--line);}
+  .gs-dot.on{background:var(--amber);}
+  .gs-q{font-family:'Bungee','Space Mono',monospace; font-size:24px; margin-bottom:6px;}
+  .gs-hint{font-size:13px; color:var(--ink-soft); margin-bottom:18px;}
+  .gs-input{width:100%; font-size:22px; text-align:center; padding:14px; border-radius:12px; border:2px solid var(--moss); font-family:'Lexend',sans-serif; background:#fff; color:var(--ink); margin-bottom:18px;}
+  .gs-num{font-family:'Bungee','Space Mono',monospace; font-size:64px; color:var(--moss); min-height:80px;}
+  .gs-pad{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:260px; margin:0 auto 18px;}
+  .gs-key{padding:16px 0; font-size:22px; font-weight:700; border-radius:12px; border:1.5px solid var(--line); background:var(--card); font-family:inherit; color:var(--ink); cursor:pointer;}
+  .gs-row{display:flex; gap:10px; justify-content:center;}
+  .gs-next,.gs-back{padding:14px 28px; border-radius:12px; border:none; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer;}
+  .gs-next{background:var(--moss); color:#fff;}
+  .gs-back{background:var(--card); border:1.5px solid var(--line); color:var(--ink);}
+  .garage-edit{display:block; margin:8px auto 0; background:none; border:none; font-size:11.5px; color:var(--ink-soft); text-decoration:underline; padding:6px; font-family:inherit; cursor:pointer;}
+
+  .friend-chip{padding:9px 14px; border-radius:20px; background:var(--card); border:1.5px solid var(--line); font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Lexend',sans-serif;}
+  .friend-chip.selected{background:var(--moss); color:white; border-color:var(--moss);}
 
   main{
     flex:1;
@@ -178,7 +192,7 @@
     margin-bottom:14px;
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
-    box-shadow:0 2px 10px rgba(14,42,69,0.1);
+    box-shadow:0 2px 10px rgba(27,63,139,0.1);
   }
   .card h2{
     margin:0 0 4px;
@@ -240,7 +254,7 @@
     transition:all .15s; z-index:1;
   }
   .trail-node.reached{background:var(--moss); border-color:var(--moss); color:white;}
-  .trail-node.current{background:var(--amber); border-color:var(--amber); color:white; box-shadow:0 0 0 4px var(--amber-light);}
+  .trail-node.current{background:var(--amber); border-color:var(--amber); color:var(--ink); box-shadow:0 0 0 4px var(--amber-light);}
   .trail-label{padding-top:6px;}
   .trail-label .name{font-size:15px; font-weight:700; display:flex; align-items:center; gap:7px;}
   .trail-label .name svg{width:15px; height:15px; flex-shrink:0;}
@@ -277,7 +291,7 @@
   }
   .compose-box textarea{
     width:100%; border:none; outline:none; resize:none;
-    font-family:'Inter',sans-serif; font-size:15px; color:var(--ink);
+    font-family:'Lexend',sans-serif; font-size:15px; color:var(--ink);
     background:transparent; padding:2px; line-height:1.4;
   }
   .compose-show-btn{
@@ -295,7 +309,7 @@
   .sos-compose textarea::placeholder{color:var(--ink-soft);}
   .sos-show-btn{
     background:linear-gradient(135deg, #FF6B4A, var(--rust));
-    box-shadow:0 0 16px rgba(193,80,58,0.3);
+    box-shadow:0 0 16px rgba(214,40,40,0.3);
   }
 
   /* --- Group work steps --- */
@@ -333,7 +347,7 @@
     flex:1 1 auto; padding:9px 12px; border-radius:20px;
     background:var(--card); border:1.5px solid var(--line);
     font-size:12.5px; font-weight:700; cursor:pointer; color:var(--ink-soft);
-    font-family:'Inter',sans-serif; text-align:center; white-space:nowrap;
+    font-family:'Lexend',sans-serif; text-align:center; white-space:nowrap;
   }
   .subtab-btn.active{background:var(--moss); color:white; border-color:var(--moss);}
   .subtab-panel{display:none;}
@@ -344,7 +358,7 @@
     flex:1 1 auto; padding:9px 12px; border-radius:20px;
     background:var(--card); border:1.5px solid var(--line);
     font-size:12.5px; font-weight:700; cursor:pointer; color:var(--ink-soft);
-    font-family:'Inter',sans-serif; text-align:center; white-space:nowrap;
+    font-family:'Lexend',sans-serif; text-align:center; white-space:nowrap;
   }
   .math-subtab.active{background:var(--moss); color:white; border-color:var(--moss);}
   .math-panel{display:none;}
@@ -357,14 +371,14 @@
   }
   .math-controls input, .math-controls select{
     padding:9px 10px; border-radius:10px; border:1.5px solid var(--line);
-    font-size:14px; width:84px; font-family:'Inter',sans-serif;
+    font-size:14px; width:84px; font-family:'Lexend',sans-serif;
     background:var(--card); color:var(--ink);
   }
   .math-controls select{width:auto;}
   .math-btn{
     padding:10px 15px; border-radius:10px; border:none;
     background:var(--moss); color:white; font-weight:700; font-size:13px;
-    cursor:pointer; font-family:'Inter',sans-serif;
+    cursor:pointer; font-family:'Lexend',sans-serif;
   }
   .math-btn.secondary{background:var(--card); color:var(--ink); border:1.5px solid var(--line);}
 
@@ -437,7 +451,7 @@
   .write-box{background:#FFFDF4; border:1.5px solid var(--amber); border-radius:12px; padding:10px 12px; margin-top:12px;}
   .write-box .wb-title{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--rust); margin-bottom:6px;}
   .write-box .wb-title svg{width:15px; height:15px;}
-  .write-box .wb-line{font-family:var(--mono); font-size:13.5px; padding:4px 0; border-bottom:1px solid rgba(217,164,65,0.35); line-height:1.4;}
+  .write-box .wb-line{font-family:var(--mono); font-size:13.5px; padding:4px 0; border-bottom:1px solid rgba(242,183,5,0.35); line-height:1.4;}
   .write-box .wb-line:last-child{border-bottom:none;}
   .calc-tip{font-size:12.5px; margin-top:10px; padding:9px 11px; border-radius:10px; background:var(--moss-light); line-height:1.45;}
 
@@ -445,12 +459,12 @@
   .remind-type-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
   .remind-type-chip{
     padding:9px 14px; border-radius:20px; background:var(--card); border:1.5px solid var(--line);
-    font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Inter',sans-serif;
+    font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Lexend',sans-serif;
   }
   .remind-type-chip.selected{background:var(--moss); color:white; border-color:var(--moss);}
   .remind-what-chip{
     padding:9px 14px; border-radius:20px; background:var(--card); border:1.5px solid var(--line);
-    font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Inter',sans-serif;
+    font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Lexend',sans-serif;
   }
   .remind-form{display:flex; flex-direction:column; gap:12px; margin-bottom:6px;}
   .remind-form label{
@@ -460,7 +474,7 @@
   .remind-form label .opt{text-transform:none; font-weight:500; letter-spacing:0; color:var(--ink-soft);}
   .remind-form input, .remind-form select{
     padding:10px 12px; border-radius:10px; border:1.5px solid var(--line);
-    font-size:15px; font-family:'Inter',sans-serif; background:var(--card); color:var(--ink);
+    font-size:15px; font-family:'Lexend',sans-serif; background:var(--card); color:var(--ink);
   }
   #remindAddBtn{margin-top:12px; width:100%;}
 
@@ -490,14 +504,14 @@
   #remindShareBtn{width:100%;}
   .remind-share-text{
     width:100%; margin-top:10px; padding:10px; border-radius:10px; border:1.5px solid var(--line);
-    background:var(--card); color:var(--ink); font-size:13px; font-family:'Inter',sans-serif; resize:none;
+    background:var(--card); color:var(--ink); font-size:13px; font-family:'Lexend',sans-serif; resize:none;
   }
 
-  /* --- Ship's Bridge (Mission Control) --- */
+  /* --- Pit Stop (Mission Control) --- */
   .sos-head{display:flex; align-items:center; gap:12px; margin-bottom:4px;}
   .sos-icon-wrap{
     width:42px; height:42px; border-radius:12px; flex-shrink:0;
-    background:var(--rust-light); border:1px solid rgba(193,80,58,0.4);
+    background:var(--rust-light); border:1px solid rgba(214,40,40,0.4);
     display:flex; align-items:center; justify-content:center;
   }
   .sos-icon-wrap svg{width:23px; height:23px;}
@@ -518,7 +532,7 @@
   }
   .situation-icon{
     width:34px; height:34px; border-radius:10px; flex-shrink:0;
-    background:var(--amber-light); border:1px solid rgba(217,164,65,0.4);
+    background:var(--amber-light); border:1px solid rgba(242,183,5,0.4);
     display:flex; align-items:center; justify-content:center;
   }
   .situation-icon svg{width:19px; height:19px;}
@@ -536,7 +550,7 @@
 
   .brain-note{
     display:flex; gap:10px; align-items:flex-start; margin-bottom:14px;
-    background:var(--moss-light); border:1px solid rgba(14,42,69,0.18);
+    background:var(--moss-light); border:1px solid rgba(27,63,139,0.18);
     border-radius:12px; padding:12px;
   }
   .brain-note svg{width:20px; height:20px; flex-shrink:0; margin-top:1px;}
@@ -582,7 +596,7 @@
   .timer-controls{display:flex; flex-direction:column; gap:8px;}
   .timer-btn{
     padding:8px 16px; border-radius:10px; border:none; background:var(--moss);
-    color:white; font-weight:700; font-size:13px; cursor:pointer; font-family:'Inter',sans-serif;
+    color:white; font-weight:700; font-size:13px; cursor:pointer; font-family:'Lexend',sans-serif;
   }
   .timer-btn.secondary{background:var(--card); border:1px solid var(--line); color:var(--ink);}
 
@@ -704,7 +718,7 @@
   }
   #overlay.show{display:flex;}
   #overlay .ov-text{
-    font-family:'Inter',sans-serif; font-weight:700;
+    font-family:'Lexend',sans-serif; font-weight:700;
     font-size:clamp(30px, 9vw, 46px); line-height:1.15;
   }
   #overlay .ov-timer{
@@ -731,13 +745,13 @@
   }
   #versionStamp{
     position:absolute; bottom:2px; right:6px; z-index:5;
-    font-family:var(--mono); font-size:8.5px; color:rgba(14,42,69,0.28);
+    font-family:var(--mono); font-size:8.5px; color:rgba(27,63,139,0.28);
     pointer-events:none;
   }
   nav.tabbar button{
     flex:1; background:none; border:none; padding:8px 2px 4px;
     display:flex; flex-direction:column; align-items:center; gap:4px;
-    color:var(--ink-soft); font-family:'Inter',sans-serif; font-size:10.5px; font-weight:600;
+    color:var(--ink-soft); font-family:'Lexend',sans-serif; font-size:10.5px; font-weight:600;
     cursor:pointer;
   }
   .nav-icon{
@@ -756,7 +770,7 @@
   <header class="topbar">
     <div>
       <div class="eyebrow" id="dateLabel">Today</div>
-      <h1 id="screenTitle">J.J.'s Sailing Orders</h1>
+      <h1 id="screenTitle">My Garage</h1>
     </div>
     <div class="header-right">
       <div class="badge" id="headerBadge">Level 0</div>
@@ -770,7 +784,8 @@
     <section class="screen active" id="screen-today">
       <div class="ship-hero" id="shipHero">
         <div class="ship-scene" id="shipScene"></div>
-        <div class="ship-hero-caption" id="shipCaption">RMS J.J. &middot; Today's Manifest</div>
+        <div class="ship-hero-caption" id="shipCaption">Bug &middot; Today's Pit Crew</div>
+        <button class="garage-edit" id="garageEditBtn">Edit garage</button>
         <div class="deck-check">
           <div class="deck-check-label">How's today feeling?</div>
           <div class="deck-pill-row" id="moodRow">
@@ -795,8 +810,8 @@
         <span>Exam Mode is on. No talking to classmates — raise your hand and wait for an invigilator.</span>
       </div>
       <div class="card">
-        <h2 id="missionsCardTitle">Today's small wins</h2>
-        <div class="sub" id="missionsCardSub">Tap when it happens. No pressure to do them all.</div>
+        <h2 id="missionsCardTitle">Pit crew checklist</h2>
+        <div class="sub" id="missionsCardSub">Tap when done. Skip any.</div>
         <div id="missionList"></div>
       </div>
       <div class="card" id="todayRemindCard">
@@ -809,7 +824,7 @@
     <!-- TALK TOOLS (Say This + Group Work merged) -->
     <section class="screen" id="screen-talk">
       <div class="card">
-        <h2>Talk Tools</h2>
+        <h2>Radio</h2>
         <div class="sub">Pick the kind of talking you need help with, tap a line to show it full screen.</div>
         <div class="subtab-row">
           <button class="subtab-btn active" data-tab="say">Say This</button>
@@ -844,7 +859,7 @@
     <!-- CHECK-IN (Ladder + Visibility Check merged) -->
     <section class="screen" id="screen-check">
       <div class="card">
-        <h2>Check-In</h2>
+        <h2>Dashboard</h2>
         <div class="sub" id="checkCardSub">Two quick ways to check how today's going.</div>
         <div class="subtab-row">
           <button class="subtab-btn active" data-tab="ladder" id="checkLadderTabBtn">The Ladder</button>
@@ -881,11 +896,11 @@
           <div class="xp-icon-wrap red" id="giftIconWrap"></div>
           <div>
             <div class="xp-level-num pixel-font" id="rewardLabel">0 / 500</div>
-            <div class="xp-level-sub" id="rewardSub">XP to next crate</div>
+            <div class="xp-level-sub" id="rewardSub">XP to next parts crate</div>
           </div>
         </div>
         <div class="progress-track" id="rewardBar"></div>
-        <div class="rewards-earned" id="rewardsEarned">Crates opened so far: 0</div>
+        <div class="rewards-earned" id="rewardsEarned">Parts crates opened: 0</div>
       </div>
 
       <div class="stat-row">
@@ -1077,7 +1092,19 @@
             <input type="text" id="remindClassOther" placeholder="Type the subject">
           </label>
           <label>Date <input type="date" id="remindDate"></label>
-          <label>Working with <span class="opt">(optional)</span> <input type="text" id="remindWith" placeholder="e.g. Tom, Anna"></label>
+          <div>
+            <div class="deck-check-label" style="margin:0 0 6px;">Working with <span style="font-weight:500; text-transform:none; letter-spacing:0;">(optional)</span></div>
+            <div class="remind-type-row" id="remindWithPills" style="margin-bottom:8px;">
+              <button type="button" class="friend-chip" data-name="Phaigo">Phaigo</button>
+              <button type="button" class="friend-chip" data-name="Phee">Phee</button>
+              <button type="button" class="friend-chip" data-name="Punpun">Punpun</button>
+              <button type="button" class="friend-chip" data-name="San">San</button>
+              <button type="button" class="friend-chip" data-name="Kate">Kate</button>
+              <button type="button" class="friend-chip" data-name="Party">Party</button>
+              <button type="button" class="friend-chip" data-name="Scarlett">Scarlett</button>
+            </div>
+            <input type="text" id="remindWith" placeholder="Tap names above, or type here" style="width:100%;">
+          </div>
         </div>
         <div class="math-limit" id="remindHint">Pick a type above, then fill in at least one detail.</div>
         <button class="math-btn" id="remindAddBtn">Save Reminder</button>
@@ -1099,9 +1126,9 @@
       <div class="card sos-card">
         <div class="sos-head">
           <div class="sos-icon-wrap" id="sosIconWrap"></div>
-          <h2>Ship's Bridge</h2>
+          <h2>Pit Stop</h2>
         </div>
-        <div class="sub">Not sure what's going on? Tap what's happening — there's no wrong answer.</div>
+        <div class="sub">Something off? Pull in. Tap what's happening — there's no wrong answer.</div>
         <div id="situationList"></div>
       </div>
     </section>
@@ -1110,23 +1137,23 @@
   <nav class="tabbar">
     <button data-screen="today" class="active">
       <span class="nav-icon" data-nav-icon="today"></span>
-      Today
+      Garage
     </button>
     <button data-screen="talk">
       <span class="nav-icon" data-nav-icon="talk"></span>
-      Talk
+      Radio
     </button>
     <button data-screen="check">
       <span class="nav-icon" data-nav-icon="check"></span>
-      Check-In
+      Dashboard
     </button>
     <button data-screen="math">
       <span class="nav-icon" data-nav-icon="math"></span>
-      Math
+      Toolbox
     </button>
     <button data-screen="remind">
       <span class="nav-icon" data-nav-icon="remind"></span>
-      Remind
+      Pit Board
     </button>
     <button data-screen="xp">
       <span class="nav-icon" data-nav-icon="xp"></span>
@@ -1134,10 +1161,11 @@
     </button>
     <button data-screen="sos" class="sos-tab">
       <span class="nav-icon" data-nav-icon="sos"></span>
-      Help
+      Pit Stop
     </button>
   </nav>
   <div id="versionStamp"></div>
+  <div id="garageSetup"></div>
 
   <div id="overlay">
     <div class="ov-close" id="ovClose">
@@ -1151,7 +1179,7 @@
 
 <script>
 (function(){
-  const APP_VERSION = '2026-10-11.8';
+  const APP_VERSION = '2026-10-30.2';
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 
   // Clean stroke-line icon builder — blueprint style, matches the
@@ -1163,8 +1191,8 @@
     return `<svg viewBox="0 0 24 24" fill="${fill}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
   }
 
-  const NAVY = '#0E2A45', AMBER = '#D9A441', CORAL = '#C1503A',
-        SLATE = '#5B6B78', TEALDK = '#081826', WHITE = '#FFFFFF';
+  const NAVY = '#1B3F8B', AMBER = '#F2B705', CORAL = '#D62828',
+        SLATE = '#5B6B78', TEALDK = '#122A66', WHITE = '#FFFFFF';
 
   const ICONS = {
     // Say Hello — signal flag
@@ -1225,15 +1253,17 @@
     bell: ic('<path d="M7 8a5 5 0 0 1 10 0c0 6 2.5 7.5 2.5 7.5h-15S7 14 7 8z"/><path d="M10.5 18.5a1.7 1.7 0 0 0 3 0"/>', AMBER),
     // Exam Mode toggle / banner — captain's cap ("battle stations" feel)
     examIcon: ic('<path d="M5 13a7 7 0 0 1 14 0"/><ellipse cx="12" cy="13.6" rx="10" ry="2.3"/><circle cx="12" cy="10" r="1.4" fill="' + CORAL + '"/>', CORAL),
-    // Exam Day Checklist — school uniform
+    // Race Day Checklist — school uniform
     uniform: ic('<path d="M8 4 4 7l2 3 2-1.5V20h8V8.5L18 10l2-3-4-3-2 2h-4z"/>', NAVY),
-    // Exam Day Checklist — phone off / silent
+    // Race Day Checklist — phone off / silent
     phone: ic('<rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/><line x1="3" y1="3" x2="21" y2="21"/>', SLATE)
   };
 
+  ICONS.wrench = ic('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>', NAVY);
+  ICONS.key = ic('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l2 2"/><path d="M14 9l2 2"/>', '#F5F2E9');
   const NAV_ICONS = {
     today: ICONS.sunrise, talk: ICONS.speech,
-    check: ICONS.agree, math: ICONS.sextant, remind: ICONS.bell,
+    check: ICONS.agree, math: ICONS.wrench, remind: ICONS.bell,
     xp: ICONS.medal, sos: ICONS.ring
   };
 
@@ -1299,7 +1329,7 @@
       let marker = '';
       if(nl.current != null){
         const cx = marginX + (nl.current - start) * stepPx;
-        marker = `<circle cx="${cx}" cy="${y}" r="6" fill="#C1503A"/>`;
+        marker = `<circle cx="${cx}" cy="${y}" r="6" fill="#D62828"/>`;
       }
       let arc = '';
       if(jumpArc){
@@ -1307,11 +1337,11 @@
         const x2 = marginX + (jumpArc.to - start) * stepPx;
         const mx = (x1 + x2) / 2;
         const diff = jumpArc.to - jumpArc.from;
-        arc = `<path d="M ${x1} ${y} Q ${mx} ${y-32} ${x2} ${y}" stroke="#0E2A45" stroke-width="2.5" fill="none" marker-end="url(#nlArrow)"/>
-               <text x="${mx}" y="${y-38}" font-size="13" font-weight="700" text-anchor="middle" fill="#0E2A45">${diff>0?'+':''}${diff}</text>`;
+        arc = `<path d="M ${x1} ${y} Q ${mx} ${y-32} ${x2} ${y}" stroke="#1B3F8B" stroke-width="2.5" fill="none" marker-end="url(#nlArrow)"/>
+               <text x="${mx}" y="${y-38}" font-size="13" font-weight="700" text-anchor="middle" fill="#1B3F8B">${diff>0?'+':''}${diff}</text>`;
       }
       const svg = `<svg viewBox="0 0 ${W} ${H}">
-        <defs><marker id="nlArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0E2A45"/></marker></defs>
+        <defs><marker id="nlArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1B3F8B"/></marker></defs>
         <line x1="${marginX}" y1="${y}" x2="${W-marginX}" y2="${y}" stroke="#5B6B78" stroke-width="2"/>
         ${arc}${ticks}${labels}${marker}
       </svg>`;
@@ -1369,7 +1399,7 @@
         const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
         const largeArc = (a1 - a0) > Math.PI ? 1 : 0;
         const fill = i < shaded ? '#F5A623' : '#FFFBF0';
-        paths += `<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${largeArc} 1 ${x1},${y1} Z" fill="${fill}" stroke="#16293A" stroke-width="1.5"/>`;
+        paths += `<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${largeArc} 1 ${x1},${y1} Z" fill="${fill}" stroke="#2B2D31" stroke-width="1.5"/>`;
       }
       return `<svg viewBox="0 0 120 120">${paths}</svg>`;
     }
@@ -1424,11 +1454,11 @@
       const labelX = cx + (arcR + 18) * Math.cos(midRad);
       const labelY = cy - (arcR + 18) * Math.sin(midRad);
       const svg = `<svg viewBox="0 0 ${W} ${H}">
-        <line x1="${cx}" y1="${cy}" x2="${cx+len}" y2="${cy}" stroke="#16293A" stroke-width="2.5"/>
-        <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#16293A" stroke-width="2.5"/>
-        <path d="M ${ax1} ${ay1} A ${arcR} ${arcR} 0 ${largeArc} 0 ${ax2} ${ay2}" stroke="#C1503A" stroke-width="2" fill="none"/>
-        <text x="${labelX}" y="${labelY}" font-size="14" font-weight="700" fill="#C1503A" text-anchor="middle">${deg}°</text>
-        <circle cx="${cx}" cy="${cy}" r="3.5" fill="#16293A"/>
+        <line x1="${cx}" y1="${cy}" x2="${cx+len}" y2="${cy}" stroke="#2B2D31" stroke-width="2.5"/>
+        <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#2B2D31" stroke-width="2.5"/>
+        <path d="M ${ax1} ${ay1} A ${arcR} ${arcR} 0 ${largeArc} 0 ${ax2} ${ay2}" stroke="#D62828" stroke-width="2" fill="none"/>
+        <text x="${labelX}" y="${labelY}" font-size="14" font-weight="700" fill="#D62828" text-anchor="middle">${deg}°</text>
+        <circle cx="${cx}" cy="${cy}" r="3.5" fill="#2B2D31"/>
       </svg>`;
       el('angleSvgWrap').innerHTML = svg;
     }
@@ -1457,9 +1487,9 @@
         const rw = w * scale, rh = h * scale;
         const x = (W - rw) / 2, y = (H - rh) / 2;
         svg = `<svg viewBox="0 0 ${W} ${H}">
-          <rect x="${x}" y="${y}" width="${rw}" height="${rh}" fill="rgba(14,42,69,0.15)" stroke="#0E2A45" stroke-width="2.5"/>
-          <text x="${x+rw/2}" y="${y-10}" font-size="13" text-anchor="middle" fill="#16293A">${w}</text>
-          ${type==='rect' ? `<text x="${x-16}" y="${y+rh/2}" font-size="13" text-anchor="middle" fill="#16293A" transform="rotate(-90 ${x-16} ${y+rh/2})">${h}</text>` : ''}
+          <rect x="${x}" y="${y}" width="${rw}" height="${rh}" fill="rgba(27,63,139,0.15)" stroke="#1B3F8B" stroke-width="2.5"/>
+          <text x="${x+rw/2}" y="${y-10}" font-size="13" text-anchor="middle" fill="#2B2D31">${w}</text>
+          ${type==='rect' ? `<text x="${x-16}" y="${y+rh/2}" font-size="13" text-anchor="middle" fill="#2B2D31" transform="rotate(-90 ${x-16} ${y+rh/2})">${h}</text>` : ''}
         </svg>`;
       } else if(type === 'triangle'){
         const b = Math.max(1, Math.min(200, parseFloat(el('shapeBase').value) || 1));
@@ -1469,10 +1499,10 @@
         const baseY = (H + bh) / 2;
         const x0 = (W - bw) / 2, topX = x0 + bw / 2, topY = baseY - bh;
         svg = `<svg viewBox="0 0 ${W} ${H}">
-          <polygon points="${x0},${baseY} ${x0+bw},${baseY} ${topX},${topY}" fill="rgba(14,42,69,0.15)" stroke="#0E2A45" stroke-width="2.5"/>
-          <line x1="${topX}" y1="${topY}" x2="${topX}" y2="${baseY}" stroke="#C1503A" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <text x="${x0+bw/2}" y="${baseY+18}" font-size="13" text-anchor="middle" fill="#16293A">base ${b}</text>
-          <text x="${topX+8}" y="${(topY+baseY)/2}" font-size="13" fill="#C1503A">height ${h}</text>
+          <polygon points="${x0},${baseY} ${x0+bw},${baseY} ${topX},${topY}" fill="rgba(27,63,139,0.15)" stroke="#1B3F8B" stroke-width="2.5"/>
+          <line x1="${topX}" y1="${topY}" x2="${topX}" y2="${baseY}" stroke="#D62828" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="${x0+bw/2}" y="${baseY+18}" font-size="13" text-anchor="middle" fill="#2B2D31">base ${b}</text>
+          <text x="${topX+8}" y="${(topY+baseY)/2}" font-size="13" fill="#D62828">height ${h}</text>
         </svg>`;
       } else if(type === 'circle'){
         const r = Math.max(1, Math.min(100, parseFloat(el('shapeR').value) || 1));
@@ -1480,9 +1510,9 @@
         const rr = r * scale;
         const cx = W / 2, cy = H / 2;
         svg = `<svg viewBox="0 0 ${W} ${H}">
-          <circle cx="${cx}" cy="${cy}" r="${rr}" fill="rgba(14,42,69,0.15)" stroke="#0E2A45" stroke-width="2.5"/>
-          <line x1="${cx}" y1="${cy}" x2="${cx+rr}" y2="${cy}" stroke="#C1503A" stroke-width="1.5"/>
-          <text x="${cx+rr/2}" y="${cy-6}" font-size="13" text-anchor="middle" fill="#C1503A">r = ${r}</text>
+          <circle cx="${cx}" cy="${cy}" r="${rr}" fill="rgba(27,63,139,0.15)" stroke="#1B3F8B" stroke-width="2.5"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx+rr}" y2="${cy}" stroke="#D62828" stroke-width="1.5"/>
+          <text x="${cx+rr/2}" y="${cy-6}" font-size="13" text-anchor="middle" fill="#D62828">r = ${r}</text>
         </svg>`;
       }
       el('shapeSvgWrap').innerHTML = svg;
@@ -1493,7 +1523,7 @@
     drawShape();
 
     /* --- HTO Column Method (now Th H T O) --- */
-    // Internal digit order is [Ones, Tens, Hundreds, Thousands] for easy right-to-left processing.
+    // Lexendnal digit order is [Ones, Tens, Hundreds, Thousands] for easy right-to-left processing.
     function toDigits(n){
       n = Math.max(0, Math.min(9999, Math.floor(n) || 0));
       return [n % 10, Math.floor(n / 10) % 10, Math.floor(n / 100) % 10, Math.floor(n / 1000) % 10];
@@ -2068,6 +2098,20 @@
       el('remindClassOtherWrap').style.display = (el('remindClass').value === '__other') ? '' : 'none';
     };
 
+    function readNames(){ return el('remindWith').value.split(',').map(x => x.trim()).filter(Boolean); }
+    function syncFriendPills(){
+      const have = readNames().map(x => x.toLowerCase());
+      document.querySelectorAll('.friend-chip').forEach(c => c.classList.toggle('selected', have.includes(c.dataset.name.toLowerCase())));
+    }
+    document.querySelectorAll('.friend-chip').forEach(c => c.onclick = () => {
+      const names = readNames();
+      const i = names.findIndex(x => x.toLowerCase() === c.dataset.name.toLowerCase());
+      if(i >= 0) names.splice(i, 1); else names.push(c.dataset.name);
+      el('remindWith').value = names.join(', ');
+      syncFriendPills();
+    });
+    el('remindWith').oninput = syncFriendPills;
+
     function getClassValue(){
       const sel = el('remindClass').value;
       return sel === '__other' ? el('remindClassOther').value.trim() : sel;
@@ -2096,7 +2140,7 @@
       el('remindClassOther').value = '';
       el('remindClassOtherWrap').style.display = 'none';
       el('remindDate').value = '';
-      el('remindWith').value = '';
+      el('remindWith').value = ''; syncFriendPills();
       el('remindHint').textContent = 'Saved. Add another, or share the list below.';
     };
 
@@ -2147,7 +2191,7 @@
   const DECK_SKY = {
     sunny: {
       bg: '#EAF6FF',
-      extra: '<circle cx="285" cy="20" r="9" fill="#D9A441"/><line x1="285" y1="4" x2="285" y2="9" stroke="#D9A441" stroke-width="2" stroke-linecap="round"/><line x1="285" y1="31" x2="285" y2="36" stroke="#D9A441" stroke-width="2" stroke-linecap="round"/><line x1="269" y1="20" x2="274" y2="20" stroke="#D9A441" stroke-width="2" stroke-linecap="round"/><line x1="296" y1="20" x2="301" y2="20" stroke="#D9A441" stroke-width="2" stroke-linecap="round"/><path class="gull-glide" style="animation-delay:0s" d="M40 22 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#5B6B78" stroke-width="1.6" stroke-linecap="round"/><path class="gull-glide" style="animation-delay:.8s" d="M100 14 q3 -4 6 0 q3 -4 6 0" fill="none" stroke="#5B6B78" stroke-width="1.4" stroke-linecap="round"/>',
+      extra: '<circle cx="285" cy="20" r="9" fill="#F2B705"/><line x1="285" y1="4" x2="285" y2="9" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/><line x1="285" y1="31" x2="285" y2="36" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/><line x1="269" y1="20" x2="274" y2="20" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/><line x1="296" y1="20" x2="301" y2="20" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/><path class="gull-glide" style="animation-delay:0s" d="M40 22 q4 -5 8 0 q4 -5 8 0" fill="none" stroke="#5B6B78" stroke-width="1.6" stroke-linecap="round"/><path class="gull-glide" style="animation-delay:.8s" d="M100 14 q3 -4 6 0 q3 -4 6 0" fill="none" stroke="#5B6B78" stroke-width="1.4" stroke-linecap="round"/>',
       wave: '#3F7191'
     },
     cloudy: {
@@ -2162,70 +2206,60 @@
     },
     stormy: {
       bg: '#16324A',
-      extra: '<circle cx="270" cy="18" r="7" fill="#F1ECDD" opacity="0.85"/><circle class="twinkle-star" style="animation-delay:0s" cx="30" cy="14" r="1.6" fill="#F1ECDD"/><circle class="twinkle-star" style="animation-delay:.5s" cx="45" cy="22" r="1.2" fill="#F1ECDD"/><circle class="twinkle-star" style="animation-delay:1s" cx="230" cy="12" r="1.4" fill="#F1ECDD"/>',
+      extra: '<circle cx="270" cy="18" r="7" fill="#F5F2E9" opacity="0.85"/><circle class="twinkle-star" style="animation-delay:0s" cx="30" cy="14" r="1.6" fill="#F5F2E9"/><circle class="twinkle-star" style="animation-delay:.5s" cx="45" cy="22" r="1.2" fill="#F5F2E9"/><circle class="twinkle-star" style="animation-delay:1s" cx="230" cy="12" r="1.4" fill="#F5F2E9"/>',
       wave: '#2C5870'
     },
     weird: {
       bg: '#E8DFF5',
-      extra: '<circle cx="60" cy="18" r="22" fill="#D9F0E8" opacity="0.7"/><path class="weird-swirl" d="M280 8 q9 0 9 9 q0 7 -7 7 q-5 0 -5 -5 q0 -3 3 -3" stroke="#8B6DB8" stroke-width="2" fill="none" stroke-linecap="round"/><path class="twinkle-star" style="animation-delay:0s" d="M232 12 l3 3 M235 12 l-3 3" stroke="#D9A441" stroke-width="1.8" stroke-linecap="round"/><path class="twinkle-star" style="animation-delay:.7s" d="M18 30 l3 3 M21 30 l-3 3" stroke="#8B6DB8" stroke-width="1.8" stroke-linecap="round"/>',
+      extra: '<circle cx="60" cy="18" r="22" fill="#D9F0E8" opacity="0.7"/><path class="weird-swirl" d="M280 8 q9 0 9 9 q0 7 -7 7 q-5 0 -5 -5 q0 -3 3 -3" stroke="#8B6DB8" stroke-width="2" fill="none" stroke-linecap="round"/><path class="twinkle-star" style="animation-delay:0s" d="M232 12 l3 3 M235 12 l-3 3" stroke="#F2B705" stroke-width="1.8" stroke-linecap="round"/><path class="twinkle-star" style="animation-delay:.7s" d="M18 30 l3 3 M21 30 l-3 3" stroke="#8B6DB8" stroke-width="1.8" stroke-linecap="round"/>',
       wave: '#8B6DB8'
     }
   };
 
-  function shipSceneSVG(mood, energy, examMode){
+  // Barn-find Beetle (phase 1: static faded look; phase 2 swaps rust/glass/tires for restore stages)
+  function carSceneSVG(mood, energy, examMode, carNumber){
     const sky = DECK_SKY[mood] || DECK_SKY.sunny;
-    const waveColor = sky.wave;
-
-    // Exam Mode gives the ship a "battle stations" look: alert-red portholes
-    // instead of cheerful gold, grey trim instead of gold, and a cannon on
-    // the mast instead of the flag.
-    const litColor = examMode ? '#C1503A' : '#D9A441';
-    const trimColor = examMode ? '#5B6B78' : '#D9A441';
-
-    const litCount = {empty:0, low:2, med:4, high:6, full:8}[energy] ?? 0;
-    const portholeXs = [75, 100, 125, 150, 175, 200, 225, 250];
-    const portholes = portholeXs.map((x, i) => {
-      const lit = i < litCount;
-      return `<circle cx="${x}" cy="82" r="4.5" fill="${lit ? litColor : 'none'}" stroke="${litColor}" stroke-width="1.6"${lit ? ' opacity="0.95"' : ''}/>`;
-    }).join('');
-
-    const mastTop = examMode
-      ? `<circle cx="56" cy="31" r="3.5" fill="#0E2A45"/><rect x="54" y="25" width="23" height="7" rx="3" fill="#5B6B78" stroke="#0E2A45" stroke-width="1.5"/><circle cx="77" cy="28.5" r="3.6" fill="#3E4A54" stroke="#0E2A45" stroke-width="1.5"/>`
-      : `<path class="flag-wave" d="M56 30 L74 36 L56 42 Z" fill="#C1503A"/>`;
-
+    const lvl = {empty:0, low:1, med:2, high:3, full:4}[energy] ?? 2;
+    const a = (-72 + lvl * 36) * Math.PI / 180;
+    const nx = 36 + 17 * Math.sin(a), ny = 44 - 17 * Math.cos(a);
+    const num = String(parseInt(carNumber, 10) || 0).slice(0, 2);
+    const stripes = examMode
+      ? '<path d="M84 80 C92 58 126 38 160 38 C196 38 222 56 234 80" fill="none" stroke="#1B3F8B" stroke-width="3" transform="translate(0,4)"/><path d="M84 80 C92 58 126 38 160 38 C196 38 222 56 234 80" fill="none" stroke="#D62828" stroke-width="3"/>'
+      : '';
+    const wheel = x => '<circle cx="' + x + '" cy="100" r="13" fill="#2B2D31"/><circle cx="' + x + '" cy="100" r="6" fill="#B7B2A2"/>';
     return `<svg viewBox="0 0 320 130">
-      <rect x="0" y="0" width="320" height="130" fill="${sky.bg}"/>
+      <rect width="320" height="130" fill="${sky.bg}"/>
       ${sky.extra}
-      <path class="wave-path" d="M10 122 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="${waveColor}" stroke-width="2" stroke-linecap="round"/>
-      <line x1="15" y1="112" x2="305" y2="112" stroke="#0E2A45" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.5"/>
-      <g class="ship-bob">
-        <path d="M30 95 L52 60 L268 60 L290 95 Q290 109 273 109 L47 109 Q30 109 30 95 Z" fill="#FFFFFF" stroke="#0E2A45" stroke-width="2.5" stroke-linejoin="round"/>
-        ${portholes}
-        <rect x="108" y="34" width="104" height="27" rx="3" fill="#FFFFFF" stroke="#0E2A45" stroke-width="2"/>
-        <rect x="120" y="42" width="8" height="9" fill="#0E2A45" opacity="0.85"/>
-        <rect x="134" y="42" width="8" height="9" fill="#0E2A45" opacity="0.85"/>
-        <rect x="148" y="42" width="8" height="9" fill="#0E2A45" opacity="0.85"/>
-        <rect x="162" y="42" width="8" height="9" fill="#0E2A45" opacity="0.85"/>
-        <rect x="176" y="42" width="8" height="9" fill="#0E2A45" opacity="0.85"/>
-        <rect x="190" y="42" width="8" height="9" fill="#0E2A45" opacity="0.85"/>
-        <rect x="150" y="8" width="16" height="29" rx="3" fill="#FFFFFF" stroke="#0E2A45" stroke-width="2"/>
-        <rect x="150" y="8" width="16" height="8" fill="${trimColor}"/>
-        <rect x="178" y="8" width="16" height="29" rx="3" fill="#FFFFFF" stroke="#0E2A45" stroke-width="2"/>
-        <rect x="178" y="8" width="16" height="8" fill="${trimColor}"/>
-        <circle class="smoke-puff" style="animation-delay:0s" cx="158" cy="6" r="3" fill="#C7D2D9"/>
-        <circle class="smoke-puff" style="animation-delay:1s" cx="158" cy="6" r="3" fill="#C7D2D9"/>
-        <circle class="smoke-puff" style="animation-delay:1.5s" cx="186" cy="6" r="3" fill="#C7D2D9"/>
-        <circle class="smoke-puff" style="animation-delay:.5s" cx="186" cy="6" r="3" fill="#C7D2D9"/>
-        <line x1="56" y1="60" x2="56" y2="30" stroke="#0E2A45" stroke-width="2"/>
-        ${mastTop}
+      <rect y="108" width="320" height="22" fill="#CFC9B8"/>
+      <line x1="10" y1="120" x2="310" y2="120" stroke="#8C8F93" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <ellipse cx="160" cy="113" rx="108" ry="4" fill="#2B2D31" opacity="0.18"/>
+      <g id="carBody">
+        <path d="M58 99 C56 86 70 82 84 80 C92 58 126 38 160 38 C196 38 222 56 234 80 C250 82 264 87 264 99 Z" fill="#E7E1CF" stroke="#2B2D31" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M104 76 C112 58 132 49 156 49 L156 76 Z" fill="#9FB6C8" stroke="#2B2D31" stroke-width="2"/>
+        <path d="M164 49 C188 49 207 59 217 76 L164 76 Z" fill="#9FB6C8" stroke="#2B2D31" stroke-width="2"/>
+        <path d="M160 76 L160 99" stroke="#2B2D31" stroke-width="1.5"/>
+        ${stripes}
+        <g class="rust-spots" fill="#9A4B2A" opacity="0.7"><ellipse cx="120" cy="93" rx="9" ry="4"/><ellipse cx="228" cy="91" rx="6" ry="3.5"/><ellipse cx="78" cy="89" rx="5" ry="3"/></g>
+        <circle cx="136" cy="89" r="9" fill="#fff" stroke="#2B2D31" stroke-width="1.5"/>
+        <text x="136" y="${num.length > 1 ? 93 : 93.5}" font-size="${num.length > 1 ? 10 : 11}" font-weight="700" text-anchor="middle" fill="#2B2D31" font-family="Lexend,sans-serif">${num}</text>
+        <rect x="50" y="96" width="9" height="5" rx="2" fill="#8C8F93"/><rect x="263" y="96" width="9" height="5" rx="2" fill="#8C8F93"/>
+        <circle cx="256" cy="88" r="5" fill="#C9C4B2" stroke="#2B2D31" stroke-width="1.5"/>
+        ${wheel(96)}${wheel(226)}
       </g>
+      <rect x="6" y="6" width="60" height="46" rx="6" fill="#fff" stroke="#2B2D31" stroke-width="1.5"/>
+      <path d="M16 44 A20 20 0 0 1 56 44" fill="none" stroke="#8C8F93" stroke-width="3"/>
+      <text x="13" y="50" font-size="7" font-weight="700" fill="#D62828" font-family="Lexend,sans-serif">E</text>
+      <text x="55" y="50" font-size="7" font-weight="700" fill="#2B2D31" font-family="Lexend,sans-serif">F</text>
+      <line x1="36" y1="44" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#D62828" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="36" cy="44" r="2.8" fill="#2B2D31"/>
+      <rect x="2" y="2" width="316" height="126" fill="none" stroke="#2B2D31" stroke-width="3"/>
     </svg>`;
   }
 
   function renderShipScene(){
     const wrap = el('shipScene');
     if(!wrap) return;
-    wrap.innerHTML = shipSceneSVG(state.deckMood, state.deckEnergy, state.examMode);
+    wrap.innerHTML = carSceneSVG(state.deckMood, state.deckEnergy, state.examMode, state.carNumber);
   }
 
   function updateDeckPills(){
@@ -2287,12 +2321,12 @@
   // ever goes up (tied to lifetime XP, which never decreases). 30 hand-named
   // tiers, then it keeps going with "Legend 2", "Legend 3"... so it never runs out.
   const RANK_NAMES = [
-    'Cadet','Deckhand','Seaman','Engineer Mate','Junior Engineer',
-    'Engineer','Senior Engineer','Chief Engineer','Navigator','Senior Navigator',
-    'Helmsman','Bosun','First Mate','Chief Mate','Harbor Pilot',
-    'Fleet Engineer','Master Engineer','Captain','Senior Captain','Commodore',
-    'Fleet Commander','Rear Admiral','Vice Admiral','Admiral','Grand Admiral',
-    'Fleet Admiral','Master Navigator','Voyage Legend','Ocean Pioneer','Fleet Master'
+    'Parts Sweeper', 'Tire Kicker', 'Wrench Passer', 'Oil Can Carrier', 'Grease Monkey',
+    'Apprentice Mechanic', 'Junior Mechanic', 'Mechanic', 'Bodywork Hand', 'Engine Tuner',
+    'Brake Specialist', 'Gearbox Fixer', 'Welder', 'Spark Plug Pro', 'Pit Crew Member',
+    'Pit Crew Chief', 'Senior Mechanic', 'Master Welder', 'Restorer', 'Master Restorer',
+    'Garage Foreman', 'Garage Chief', 'Race Mechanic', 'Crew Chief', 'Engine Builder',
+    'Master Engine Builder', 'Chief Engineer', 'Race Team Chief', 'Legend of the Garage', 'Master Mechanic'
   ];
   // Two full passes through RANK_NAMES (base, then "Grand"-prefixed) gives 60
   // named tiers — 6,000 XP of runway — before falling back to endless
@@ -2339,10 +2373,10 @@
     {id:'ready', text:'Have your book / iPad ready before the bell', xp:5, icon:'book'},
     {id:'look', text:'Look up when someone is talking', xp:5, icon:'eye'},
     {id:'keyword', text:'Highlight one keyword in your notes', xp:5, icon:'marker'},
-    {id:'ladder', text:'Try one new level on the ladder (Check-In tab)', xp:5, icon:'stairs'}
+    {id:'ladder', text:'Try one new level on the ladder (Dashboard tab)', xp:5, icon:'stairs'}
   ];
 
-  // Exam Day Checklist — shown instead of MISSIONS when Exam Mode is on.
+  // Race Day Checklist — shown instead of MISSIONS when Exam Mode is on.
   // Drawn directly from the teacher's midterm exam rules. Same mechanic as
   // MISSIONS (once per item per day, +5 XP, no undo) but its own storage
   // keys ('exam-missions'), so switching modes never touches normal-day data.
@@ -2523,6 +2557,7 @@
     remindersSavedTotal: 0,
     sosEverOpened: false,
     examMode: false,
+    garageName: '', carName: '', carNumber: null,
     examMissions: {},
     examMissionsXPGiven: {},
     calcUsed: {},
@@ -2780,7 +2815,7 @@
       remaining -= 1;
       if(remaining <= 0){
         remaining = 0;
-        clearInterval(intervalId);
+        clearLexendval(intervalId);
         intervalId = null;
         startBtn.textContent = 'Start';
       }
@@ -2788,18 +2823,18 @@
     }
     startBtn.onclick = () => {
       if(intervalId){
-        clearInterval(intervalId);
+        clearLexendval(intervalId);
         intervalId = null;
         startBtn.textContent = 'Start';
       } else {
         if(remaining <= 0) remaining = totalSeconds;
-        intervalId = setInterval(tick, 1000);
+        intervalId = setLexendval(tick, 1000);
         startBtn.textContent = 'Pause';
         render();
       }
     };
     resetBtn.onclick = () => {
-      clearInterval(intervalId);
+      clearLexendval(intervalId);
       intervalId = null;
       remaining = totalSeconds;
       startBtn.textContent = 'Start';
@@ -2964,31 +2999,31 @@
   // by a lifetime count that only ever goes up, same spirit as XP itself.
   // Check function reads from `state`, so it's always evaluated fresh.
   const BADGES = [
-    {id:'first-xp', icon:'gauge', title:'First Steam', desc:"Earned your first XP.",
+    {id:'first-xp', icon:'gauge', title:'First Spark', desc:"Earned your first XP.",
       unlocked: s => s.xpLifetime >= 1},
-    {id:'rank10', icon:'medal', title:'Rank 10', desc:'Reached Senior Navigator.',
+    {id:'rank10', icon:'medal', title:'Rank 10', desc:'Reached ' + RANK_NAMES[9] + '.',
       unlocked: s => getRankInfo(s.xpLifetime).level >= 10},
-    {id:'rank20', icon:'star', title:'Rank 20', desc:'Reached Commodore.',
+    {id:'rank20', icon:'star', title:'Rank 20', desc:'Reached ' + RANK_NAMES[19] + '.',
       unlocked: s => getRankInfo(s.xpLifetime).level >= 20},
-    {id:'rank30', icon:'wheel', title:'Rank 30', desc:'Reached Fleet Master.',
+    {id:'rank30', icon:'wheel', title:'Rank 30', desc:'Reached ' + RANK_NAMES[29] + '.',
       unlocked: s => getRankInfo(s.xpLifetime).level >= 30},
-    {id:'rank40', icon:'medal', title:'Rank 40', desc:'Reached Grand Senior Navigator.',
+    {id:'rank40', icon:'medal', title:'Rank 40', desc:'Reached Grand ' + RANK_NAMES[9] + '.',
       unlocked: s => getRankInfo(s.xpLifetime).level >= 40},
-    {id:'rank50', icon:'star', title:'Rank 50', desc:'Reached Grand Commodore.',
+    {id:'rank50', icon:'star', title:'Rank 50', desc:'Reached Grand ' + RANK_NAMES[19] + '.',
       unlocked: s => getRankInfo(s.xpLifetime).level >= 50},
-    {id:'rank60', icon:'wheel', title:'Rank 60', desc:'Reached Grand Fleet Master.',
+    {id:'rank60', icon:'wheel', title:'Rank 60', desc:'Reached Grand ' + RANK_NAMES[29] + '.',
       unlocked: s => getRankInfo(s.xpLifetime).level >= 60},
-    {id:'ladder-top', icon:'stairs', title:'Top of the Ladder', desc:'Reached the top step at least once.',
+    {id:'ladder-top', icon:'stairs', title:'Top Gear', desc:'Reached the top step at least once.',
       unlocked: s => s.ladderBest >= 7},
-    {id:'first-crate', icon:'crate', title:'First Crate', desc:'Opened your first crate.',
+    {id:'first-crate', icon:'crate', title:'First Parts Crate', desc:'Opened your first parts crate.',
       unlocked: s => Math.floor(s.xpLifetime / 500) >= 1},
-    {id:'cargo-hold', icon:'crate', title:'Cargo Hold', desc:'Opened 5 crates.',
+    {id:'cargo-hold', icon:'crate', title:'Parts Room', desc:'Opened 5 parts crates.',
       unlocked: s => Math.floor(s.xpLifetime / 500) >= 5},
-    {id:'logkeeper', icon:'book', title:'Logkeeper', desc:'Saved your first reminder.',
+    {id:'logkeeper', icon:'book', title:'Logbook Keeper', desc:'Saved your first reminder.',
       unlocked: s => s.remindersSavedTotal >= 1},
-    {id:'master-logkeeper', icon:'book', title:'Master Logkeeper', desc:'Saved 15 reminders.',
+    {id:'master-logkeeper', icon:'book', title:'Master Logbook Keeper', desc:'Saved 15 reminders.',
       unlocked: s => s.remindersSavedTotal >= 15},
-    {id:'bridge-visit', icon:'ring', title:'Bridge Visit', desc:"Used Ship's Bridge when you needed it.",
+    {id:'bridge-visit', icon:'ring', title:'Pit Stop Visit', desc:"Used Pit Stop when you needed it.",
       unlocked: s => !!s.sosEverOpened}
   ];
 
@@ -3020,7 +3055,7 @@
 
     el('rewardLabel').textContent = rewardProgress + ' / 500';
     renderMeter('rewardBar', (rewardProgress / 500) * 100);
-    el('rewardsEarned').textContent = 'Crates opened so far: ' + rewardsEarned;
+    el('rewardsEarned').textContent = 'Parts crates opened: ' + rewardsEarned;
 
     el('xpTodayNum').innerHTML = ICONS.gauge + '<span>' + state.xpToday + '</span>';
     el('xpWeekNum').innerHTML = ICONS.gauge + '<span>' + state.xpWeek + '</span>';
@@ -3095,33 +3130,33 @@
     setTimeout(() => btnEl.classList.remove('bump'), 300);
   }
 
-  let timerInterval = null;
+  let timerLexendval = null;
   function showOverlay(text, isSOS){
     const ov = el('overlay');
     el('ovText').textContent = text;
     ov.style.background = isSOS ? 'var(--rust)' : 'var(--moss)';
     ov.classList.add('show');
-    clearInterval(timerInterval);
+    clearLexendval(timerLexendval);
     el('ovTimer').textContent = '';
     if(text.toLowerCase().includes('one minute')){
       let secs = 60;
       el('ovTimer').textContent = '0:60';
-      timerInterval = setInterval(() => {
+      timerLexendval = setLexendval(() => {
         secs--;
         const m = Math.floor(secs/60), s = String(secs%60).padStart(2,'0');
         el('ovTimer').textContent = m + ':' + s;
-        if(secs <= 0){ clearInterval(timerInterval); el('ovTimer').textContent = "Time's up"; }
+        if(secs <= 0){ clearLexendval(timerLexendval); el('ovTimer').textContent = "Time's up"; }
       }, 1000);
     }
   }
   function hideOverlay(){
     el('overlay').classList.remove('show');
-    clearInterval(timerInterval);
+    clearLexendval(timerLexendval);
   }
   el('overlay').onclick = hideOverlay;
   el('ovClose').onclick = (e) => { e.stopPropagation(); hideOverlay(); };
 
-  const TITLES = {today:"J.J.'s Sailing Orders", talk:'Talk Tools', check:'Check-In', math:'Math Notes', remind:'Reminders', xp:'Trophy Hall', sos:"Ship's Bridge"};
+  const TITLES = {today:"My Garage", talk:'Radio', check:'Dashboard', math:'Toolbox', remind:'Pit Board', xp:'Trophy Shelf', sos:"Pit Stop"};
   document.querySelectorAll('nav.tabbar button').forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll('nav.tabbar button').forEach(b => b.classList.remove('active'));
@@ -3129,7 +3164,7 @@
       document.querySelectorAll('section.screen').forEach(s => s.classList.remove('active'));
       const target = btn.dataset.screen;
       el('screen-' + target).classList.add('active');
-      el('screenTitle').textContent = TITLES[target];
+      el('screenTitle').textContent = (target === 'today' && state.garageName) ? state.garageName : TITLES[target];
       updateHeaderBadge();
     };
   });
@@ -3160,11 +3195,11 @@
   // beyond what renderMissions/renderSay already handle per mode.
   function applyExamMode(){
     const capt = el('shipCaption');
-    if(capt) capt.textContent = state.examMode ? "RMS J.J. \u00b7 Exam Day Manifest" : "RMS J.J. \u00b7 Today's Manifest";
+    if(capt) capt.textContent = (state.carName || 'Bug') + (state.examMode ? ' \u00b7 Race Day' : " \u00b7 Today's Pit Crew");
     const title = el('missionsCardTitle');
-    if(title) title.textContent = state.examMode ? 'Exam Day Checklist' : "Today's small wins";
+    if(title) title.textContent = state.examMode ? 'Race Day Checklist' : "Pit crew checklist";
     const sub = el('missionsCardSub');
-    if(sub) sub.textContent = state.examMode ? 'Tap each one as you get it done before the exam starts.' : 'Tap when it happens. No pressure to do them all.';
+    if(sub) sub.textContent = state.examMode ? 'Tap each one as you get it done before the exam starts.' : 'Tap when done. Skip any.';
     const banner = el('examBanner');
     if(banner) banner.classList.toggle('show', state.examMode);
 
@@ -3198,6 +3233,67 @@
     renderSay();
     renderChecks();
     renderShipScene();
+  }
+
+  function applyGarage(){
+    const t = document.querySelector('nav.tabbar button.active');
+    if(t && t.dataset.screen === 'today') el('screenTitle').textContent = state.garageName || TITLES.today;
+    applyExamMode();
+  }
+  function openGarageSetup(){
+    const ov = el('garageSetup');
+    let step = 0;
+    const vals = {garageName: state.garageName || "J.J.'s Garage", carName: state.carName || 'Bug', carNumber: String(state.carNumber == null ? 53 : state.carNumber)};
+    const STEPS = [
+      {key:'garageName', q:'Name your garage', hint:'Up to 20 letters.', type:'text'},
+      {key:'carName', q:'Name your car', hint:'What do you call her?', type:'text'},
+      {key:'carNumber', q:'Pick your car number', hint:'0 to 99. It goes on the door.', type:'num'}
+    ];
+    const attr = v => escapeHTML(v).replace(/"/g, '&quot;');
+    function draw(){
+      const s = STEPS[step];
+      const keys = [1,2,3,4,5,6,7,8,9,'',0,'\u232b'];
+      ov.innerHTML = '<div class="gs-card">' +
+        (step === 0 ? '<div class="gs-intro">You found a Beetle in a barn. Time to get it running.</div>' : '') +
+        '<div class="gs-dots">' + STEPS.map((x, i) => '<span class="gs-dot' + (i <= step ? ' on' : '') + '"></span>').join('') + '</div>' +
+        '<div class="gs-q">' + s.q + '</div><div class="gs-hint">' + s.hint + '</div>' +
+        (s.type === 'text'
+          ? '<input id="gsInput" class="gs-input" maxlength="20" value="' + attr(vals[s.key]) + '">'
+          : '<div class="gs-num" id="gsNum">' + escapeHTML(vals.carNumber) + '</div><div class="gs-pad">' +
+            keys.map(k => k === '' ? '<div></div>' : '<button class="gs-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>') +
+        '<div class="gs-row">' + (step > 0 ? '<button class="gs-back" id="gsBack">Back</button>' : '') +
+        '<button class="gs-next" id="gsNext">' + (step === STEPS.length - 1 ? 'Start' : 'Next') + '</button></div></div>';
+      if(s.type === 'num'){
+        ov.querySelectorAll('.gs-key').forEach(b => b.onclick = () => {
+          let v = vals.carNumber;
+          if(b.dataset.k === '\u232b') v = v.slice(0, -1);
+          else if(v.length < 2) v = (v === '0') ? b.dataset.k : v + b.dataset.k;
+          vals.carNumber = v;
+          el('gsNum').textContent = v;
+        });
+      }
+      if(step > 0) el('gsBack').onclick = () => { capture(); step--; draw(); };
+      el('gsNext').onclick = async () => {
+        if(!capture()) return;
+        if(step < STEPS.length - 1){ step++; draw(); return; }
+        state.garageName = vals.garageName; state.carName = vals.carName; state.carNumber = parseInt(vals.carNumber, 10);
+        await saveJSON('garage', {garageName: state.garageName, carName: state.carName, carNumber: state.carNumber});
+        ov.classList.remove('show');
+        applyGarage();
+      };
+    }
+    function capture(){
+      const s = STEPS[step];
+      if(s.type === 'text'){
+        const v = el('gsInput').value.trim().slice(0, 20);
+        if(!v) return false;
+        vals[s.key] = v;
+        return true;
+      }
+      return vals.carNumber !== '';
+    }
+    ov.classList.add('show');
+    draw();
   }
 
   async function init(){
@@ -3238,6 +3334,8 @@
     const sosEver = await loadJSON('sos-ever-opened', {v:false});
     state.sosEverOpened = !!sosEver.v;
 
+    const garage = await loadJSON('garage', null);
+    if(garage){ state.garageName = garage.garageName || ''; state.carName = garage.carName || ''; state.carNumber = garage.carNumber; }
     const deckMood = await loadJSON(todayKey('deck-mood'), {v:'sunny'});
     state.deckMood = deckMood.v || 'sunny';
     const deckEnergy = await loadJSON(todayKey('deck-energy'), {v:'med'});
@@ -3265,7 +3363,7 @@
     state.quietMode = !!quiet.v;
     el('shipHero').classList.toggle('no-motion', state.quietMode);
     const qBtn = el('quietToggle');
-    qBtn.innerHTML = ICONS.anchor;
+    qBtn.innerHTML = ICONS.key;
     qBtn.classList.toggle('on', state.quietMode);
     qBtn.onclick = async () => {
       state.quietMode = !state.quietMode;
@@ -3293,6 +3391,8 @@
     refreshXPStats();
     updateHeaderBadge();
     initReminders();
+    el('garageEditBtn').onclick = openGarageSetup;
+    if(garage) applyGarage(); else openGarageSetup();
   }
   init();
 })();
