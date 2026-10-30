@@ -173,6 +173,22 @@
   .friend-chip{padding:9px 14px; border-radius:20px; background:var(--card); border:1.5px solid var(--line); font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Lexend',sans-serif;}
   .friend-chip.selected{background:var(--moss); color:white; border-color:var(--moss);}
 
+  .shop-cat{padding:9px 14px; border-radius:20px; background:var(--card); border:1.5px solid var(--line); font-size:12.5px; font-weight:700; color:var(--ink-soft); cursor:pointer; font-family:'Lexend',sans-serif;}
+  .shop-cat.selected{background:var(--moss); color:white; border-color:var(--moss);}
+  .shop-wallet{font-family:var(--mono); font-weight:700; font-size:15px; margin-bottom:8px;}
+  .shop-wallet b{color:var(--ink); font-size:20px;}
+  .shop-meter{margin-top:8px; font-size:12.5px; font-weight:600; color:var(--ink-soft);}
+  .shop-top.no-motion [class]{animation:none !important;}
+  .shop-row{display:flex; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px solid var(--line);}
+  .shop-row:last-child{border-bottom:none;}
+  .shop-swatch{width:22px; height:22px; border-radius:50%; border:1.5px solid var(--ink); flex-shrink:0;}
+  .shop-name{flex:1; font-size:14.5px; font-weight:600;}
+  .shop-name small{display:block; font-weight:500; font-size:11.5px; color:var(--ink-soft); margin-top:2px;}
+  .shop-btn{padding:9px 14px; border-radius:10px; border:none; background:var(--moss); color:#fff; font-weight:700; font-size:13px; font-family:inherit; cursor:pointer; white-space:nowrap; min-width:88px;}
+  .shop-btn.off{background:var(--card); color:var(--ink-soft); border:1.5px solid var(--line);}
+  .shop-btn.on{background:var(--amber); color:var(--ink);}
+  .shop-note{font-size:12.5px; color:var(--ink-soft); padding:4px 4px 10px;}
+
   main{
     flex:1;
     overflow-y:auto;
@@ -816,7 +832,7 @@
       </div>
       <div class="card" id="todayRemindCard">
         <h2>On your list</h2>
-        <div class="sub">Reminders you saved. Tap to tick off when it's done.</div>
+        <div class="sub">Tap to tick off when done.</div>
         <div id="todayRemindList"></div>
       </div>
     </section>
@@ -825,7 +841,7 @@
     <section class="screen" id="screen-talk">
       <div class="card">
         <h2>Radio</h2>
-        <div class="sub">Pick the kind of talking you need help with, tap a line to show it full screen.</div>
+        <div class="sub">Tap a line. It shows full screen.</div>
         <div class="subtab-row">
           <button class="subtab-btn active" data-tab="say">Say This</button>
           <button class="subtab-btn" data-tab="group" id="talkGroupTabBtn">Group Work</button>
@@ -860,7 +876,7 @@
     <section class="screen" id="screen-check">
       <div class="card">
         <h2>Dashboard</h2>
-        <div class="sub" id="checkCardSub">Two quick ways to check how today's going.</div>
+        <div class="sub" id="checkCardSub">Two quick checks for today.</div>
         <div class="subtab-row">
           <button class="subtab-btn active" data-tab="ladder" id="checkLadderTabBtn">The Ladder</button>
           <button class="subtab-btn" data-tab="visibility" id="checkVisibilityTabBtn">Visibility</button>
@@ -880,6 +896,12 @@
 
     <!-- XP -->
     <section class="screen" id="screen-xp">
+      <div class="subtab-row">
+        <button class="subtab-btn active" data-tab="progress">Progress</button>
+        <button class="subtab-btn" data-tab="shop">Shop</button>
+        <button class="subtab-btn" data-tab="badges">Badges</button>
+      </div>
+      <div class="subtab-panel active" data-tab-panel="progress">
       <div class="card xp-level-card pixel-tile">
         <div class="xp-level-top">
           <div class="xp-icon-wrap" id="levelIconWrap"></div>
@@ -914,11 +936,24 @@
         <div class="xp-grid" id="xpGrid"></div>
       </div>
 
-      <div class="card">
-        <h2>Badges</h2>
-        <div class="sub">A few things worth noticing. Check whenever you feel like it — no rush.</div>
-        <div class="badge-grid" id="badgeGrid"></div>
       </div>
+      <div class="subtab-panel" data-tab-panel="shop">
+        <div class="card shop-top" id="shopTop">
+          <div class="shop-wallet"><b id="shopCoins">0</b> coins</div>
+          <div class="ship-scene" id="shopCar"></div>
+          <div class="shop-meter" id="shopMeter"></div>
+          <div class="sub" style="margin:6px 0 0;">1 coin for every XP. Parts never run out.</div>
+        </div>
+        <div class="card">
+          <div class="remind-type-row" id="shopCats"></div>
+          <div id="shopItems"></div>
+        </div>
+      </div>
+      <div class="subtab-panel" data-tab-panel="badges"><div class="card">
+        <h2>Badges</h2>
+        <div class="sub">Look any time. No rush.</div>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div></div>
     </section>
 
     <!-- MATH -->
@@ -1050,7 +1085,7 @@
     <section class="screen" id="screen-remind">
       <div class="card">
         <h2>New Reminder</h2>
-        <div class="sub">Fill this in, then save it — or share it with a parent right away.</div>
+        <div class="sub">Fill in, then save. Or share with a parent.</div>
         <div class="remind-type-row" id="remindTypeRow">
           <button class="remind-type-chip" data-type="bring">Bring something</button>
           <button class="remind-type-chip" data-type="presentation">Presentation</button>
@@ -1179,7 +1214,7 @@
 
 <script>
 (function(){
-  const APP_VERSION = '2026-10-30.2';
+  const APP_VERSION = '2026-10-30.4';
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 
   // Clean stroke-line icon builder — blueprint style, matches the
@@ -1261,10 +1296,15 @@
 
   ICONS.wrench = ic('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>', NAVY);
   ICONS.key = ic('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M16 7l2 2"/><path d="M14 9l2 2"/>', '#F5F2E9');
+  ICONS.garage = ic('<path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8"/><line x1="7" y1="16" x2="17" y2="16"/>', NAVY);
+  ICONS.radio = ic('<rect x="3" y="8" width="18" height="12" rx="2"/><line x1="7" y1="8" x2="16" y2="3"/><circle cx="15" cy="14" r="3"/><line x1="6" y1="12" x2="8" y2="12"/><line x1="6" y1="15" x2="8" y2="15"/>', NAVY);
+  ICONS.board = ic('<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="14" y2="15"/>', AMBER);
+  ICONS.trophy = ic('<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/>', AMBER);
+  ICONS.tire = ic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><line x1="12" y1="3" x2="12" y2="8.5"/><line x1="12" y1="15.5" x2="12" y2="21"/><line x1="3" y1="12" x2="8.5" y2="12"/><line x1="15.5" y1="12" x2="21" y2="12"/>', CORAL);
   const NAV_ICONS = {
-    today: ICONS.sunrise, talk: ICONS.speech,
-    check: ICONS.agree, math: ICONS.wrench, remind: ICONS.bell,
-    xp: ICONS.medal, sos: ICONS.ring
+    today: ICONS.garage, talk: ICONS.radio,
+    check: ICONS.gauge, math: ICONS.wrench, remind: ICONS.board,
+    xp: ICONS.trophy, sos: ICONS.tire
   };
 
   function renderNavIcons(){
@@ -2216,36 +2256,69 @@
     }
   };
 
-  // Barn-find Beetle (phase 1: static faded look; phase 2 swaps rust/glass/tires for restore stages)
-  function carSceneSVG(mood, energy, examMode, carNumber){
+  // Beetle: barn-find look until parts are bought (own = owned parts, eq = equipped decor)
+  function carSceneSVG(mood, energy, examMode, carNumber, own, eq){
+    own = own || {}; eq = eq || {};
     const sky = DECK_SKY[mood] || DECK_SKY.sunny;
     const lvl = {empty:0, low:1, med:2, high:3, full:4}[energy] ?? 2;
     const a = (-72 + lvl * 36) * Math.PI / 180;
     const nx = 36 + 17 * Math.sin(a), ny = 44 - 17 * Math.cos(a);
     const num = String(parseInt(carNumber, 10) || 0).slice(0, 2);
-    const stripes = examMode
-      ? '<path d="M84 80 C92 58 126 38 160 38 C196 38 222 56 234 80" fill="none" stroke="#1B3F8B" stroke-width="3" transform="translate(0,4)"/><path d="M84 80 C92 58 126 38 160 38 C196 38 222 56 234 80" fill="none" stroke="#D62828" stroke-width="3"/>'
-      : '';
-    const wheel = x => '<circle cx="' + x + '" cy="100" r="13" fill="#2B2D31"/><circle cx="' + x + '" cy="100" r="6" fill="#B7B2A2"/>';
+    const paintDef = SHOP.paint.find(p => p.id === eq.paint) || SHOP.paint[0];
+    const stripeId = (eq.stripes && eq.stripes !== 'none') ? eq.stripes : (examMode ? 'racing' : 'none');
+    const wheelId = eq.wheels || 'stock';
+    const ex = eq.extras || {};
+    const nRest = ['rust','glass','tires','bumpers','lights','engine'].filter(k => own[k]).length;
+    const roof = 'M84 80 C92 58 126 38 160 38 C196 38 222 56 234 80';
+    let stripes = '';
+    if(stripeId === 'racing') stripes = '<path d="' + roof + '" fill="none" stroke="#1B3F8B" stroke-width="3" transform="translate(0,4)"/><path d="' + roof + '" fill="none" stroke="#D62828" stroke-width="3"/>';
+    else if(stripeId === 'checkers') stripes = '<path d="' + roof + '" fill="none" stroke="#fff" stroke-width="5"/><path d="' + roof + '" fill="none" stroke="#2B2D31" stroke-width="5" stroke-dasharray="5 5"/>';
+    else if(stripeId === 'flames') stripes = '<path d="M262 98 C246 94 236 88 222 84 C230 90 226 94 236 97 C228 97 224 99 224 99 L262 99 Z" fill="#F28C28" stroke="#2B2D31" stroke-width="1"/><path d="M262 98 C250 96 244 92 236 90 C240 94 240 96 246 98 Z" fill="#F2B705"/>';
+    const glass = own.glass ? '#BFE3F5' : '#9FB6C8';
+    const crack = own.glass ? '' : '<path d="M190 50 L184 60 L192 66 L186 75" fill="none" stroke="#2B2D31" stroke-width="1.2"/>';
+    const rust = own.rust ? '' : '<g fill="#9A4B2A" opacity="0.7"><ellipse cx="120" cy="93" rx="9" ry="4"/><ellipse cx="228" cy="91" rx="6" ry="3.5"/><ellipse cx="78" cy="89" rx="5" ry="3"/></g>';
+    const bump = own.bumpers ? '#E8EBEE' : '#8C8F93';
+    const beam = own.lights ? '<path d="M262 88 L304 79 L304 98 Z" fill="#FFE98A" opacity="0.45"/>' : '';
+    const dy = own.tires ? 0 : 4;
+    function wheel(x){
+      if(!own.tires) return '<ellipse cx="' + x + '" cy="106" rx="14" ry="7" fill="#2B2D31"/><ellipse cx="' + x + '" cy="106" rx="5" ry="2.5" fill="#B7B2A2"/>';
+      let w = '<circle cx="' + x + '" cy="100" r="13" fill="#2B2D31"/>';
+      if(wheelId === 'white') w += '<circle cx="' + x + '" cy="100" r="9.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="' + x + '" cy="100" r="5" fill="#B7B2A2"/>';
+      else if(wheelId === 'chrome') w += '<circle cx="' + x + '" cy="100" r="7.5" fill="#E8EBEE" stroke="#8C8F93" stroke-width="1.5"/>';
+      else if(wheelId === 'mags'){
+        w += '<circle cx="' + x + '" cy="100" r="8" fill="#D9D9D9"/>';
+        for(let i = 0; i < 5; i++){ const t = i * 72 * Math.PI / 180; w += '<line x1="' + x + '" y1="100" x2="' + (x + 8 * Math.sin(t)).toFixed(1) + '" y2="' + (100 - 8 * Math.cos(t)).toFixed(1) + '" stroke="#2B2D31" stroke-width="1.6"/>'; }
+      } else w += '<circle cx="' + x + '" cy="100" r="6" fill="#B7B2A2"/>';
+      return w;
+    }
     return `<svg viewBox="0 0 320 130">
       <rect width="320" height="130" fill="${sky.bg}"/>
       ${sky.extra}
+      ${nRest < 4 ? '<path d="M262 6 L314 6 M314 6 L314 36 M262 6 Q300 20 314 36 M288 6 Q304 16 314 24" fill="none" stroke="#8C8F93" stroke-width="1" opacity="0.6"/>' : ''}
       <rect y="108" width="320" height="22" fill="#CFC9B8"/>
       <line x1="10" y1="120" x2="310" y2="120" stroke="#8C8F93" stroke-width="1.5" stroke-dasharray="8 6"/>
+      ${ex.glow ? '<ellipse cx="160" cy="112" rx="104" ry="6" fill="#46E0FF" opacity="0.6"/>' : ''}
       <ellipse cx="160" cy="113" rx="108" ry="4" fill="#2B2D31" opacity="0.18"/>
-      <g id="carBody">
-        <path d="M58 99 C56 86 70 82 84 80 C92 58 126 38 160 38 C196 38 222 56 234 80 C250 82 264 87 264 99 Z" fill="#E7E1CF" stroke="#2B2D31" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M104 76 C112 58 132 49 156 49 L156 76 Z" fill="#9FB6C8" stroke="#2B2D31" stroke-width="2"/>
-        <path d="M164 49 C188 49 207 59 217 76 L164 76 Z" fill="#9FB6C8" stroke="#2B2D31" stroke-width="2"/>
+      <g transform="translate(0,${dy})">
+        ${ex.surf ? '<ellipse cx="160" cy="28" rx="38" ry="4.5" fill="#F28C28" stroke="#2B2D31" stroke-width="1.5"/>' : ''}
+        ${ex.rack ? '<path d="M125 42 V33 H195 V42 M145 33 V38 M160 33 V36 M175 33 V38" fill="none" stroke="#2B2D31" stroke-width="2.2" stroke-linecap="round"/>' : ''}
+        ${ex.flag ? '<line x1="226" y1="62" x2="226" y2="38" stroke="#2B2D31" stroke-width="1.6"/><path d="M226 38 L240 43 L226 48 Z" fill="#D62828"/>' : ''}
+        <path d="M58 99 C56 86 70 82 84 80 C92 58 126 38 160 38 C196 38 222 56 234 80 C250 82 264 87 264 99 Z" fill="${paintDef.color}" stroke="#2B2D31" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M104 76 C112 58 132 49 156 49 L156 76 Z" fill="${glass}" stroke="#2B2D31" stroke-width="2"/>
+        <path d="M164 49 C188 49 207 59 217 76 L164 76 Z" fill="${glass}" stroke="#2B2D31" stroke-width="2"/>
+        ${crack}
         <path d="M160 76 L160 99" stroke="#2B2D31" stroke-width="1.5"/>
         ${stripes}
-        <g class="rust-spots" fill="#9A4B2A" opacity="0.7"><ellipse cx="120" cy="93" rx="9" ry="4"/><ellipse cx="228" cy="91" rx="6" ry="3.5"/><ellipse cx="78" cy="89" rx="5" ry="3"/></g>
+        ${rust}
         <circle cx="136" cy="89" r="9" fill="#fff" stroke="#2B2D31" stroke-width="1.5"/>
-        <text x="136" y="${num.length > 1 ? 93 : 93.5}" font-size="${num.length > 1 ? 10 : 11}" font-weight="700" text-anchor="middle" fill="#2B2D31" font-family="Lexend,sans-serif">${num}</text>
-        <rect x="50" y="96" width="9" height="5" rx="2" fill="#8C8F93"/><rect x="263" y="96" width="9" height="5" rx="2" fill="#8C8F93"/>
-        <circle cx="256" cy="88" r="5" fill="#C9C4B2" stroke="#2B2D31" stroke-width="1.5"/>
-        ${wheel(96)}${wheel(226)}
+        <text x="136" y="93.5" font-size="${num.length > 1 ? 10 : 11}" font-weight="700" text-anchor="middle" fill="#2B2D31" font-family="Lexend,sans-serif">${num}</text>
+        <rect x="50" y="96" width="9" height="5" rx="2" fill="${bump}" stroke="#2B2D31" stroke-width="1"/><rect x="263" y="96" width="9" height="5" rx="2" fill="${bump}" stroke="#2B2D31" stroke-width="1"/>
+        ${beam}
+        <circle cx="256" cy="88" r="5" fill="${own.lights ? '#FFF3A8' : '#C9C4B2'}" stroke="#2B2D31" stroke-width="1.5"/>
+        ${ex.fog ? '<circle cx="249" cy="96" r="3" fill="#FFF3A8" stroke="#2B2D31" stroke-width="1"/>' : ''}
       </g>
+      ${wheel(96)}${wheel(226)}
+      ${own.engine ? '<circle class="smoke-puff" style="animation-delay:0s" cx="46" cy="98" r="3" fill="#C7D2D9"/><circle class="smoke-puff" style="animation-delay:1.2s" cx="46" cy="98" r="3" fill="#C7D2D9"/>' : ''}
       <rect x="6" y="6" width="60" height="46" rx="6" fill="#fff" stroke="#2B2D31" stroke-width="1.5"/>
       <path d="M16 44 A20 20 0 0 1 56 44" fill="none" stroke="#8C8F93" stroke-width="3"/>
       <text x="13" y="50" font-size="7" font-weight="700" fill="#D62828" font-family="Lexend,sans-serif">E</text>
@@ -2259,7 +2332,7 @@
   function renderShipScene(){
     const wrap = el('shipScene');
     if(!wrap) return;
-    wrap.innerHTML = carSceneSVG(state.deckMood, state.deckEnergy, state.examMode, state.carNumber);
+    wrap.innerHTML = carSceneSVG(state.deckMood, state.deckEnergy, state.examMode, state.carNumber, state.owned, state.equip);
   }
 
   function updateDeckPills(){
@@ -2455,19 +2528,19 @@
 
   const CHECKIN_RESULTS = {
     bored: {
-      lead: "Your brain may be looking for more to chew on. Try one before you switch:",
+      lead: "Your brain wants more to chew on. Try one:",
       tryList: ["Draw one diagram.", "Highlight one keyword.", "Ask one question.", "Wait until independent work."]
     },
     restless: {
-      lead: "Your body wants to move — that's normal. Try one of these first:",
+      lead: "Your engine is revving. Your body wants to move. Try one:",
       tryList: ["Stretch your legs under the desk.", "Take three slow breaths.", "Roll your shoulders.", "Ask for a water break."]
     },
     confused: {
-      lead: "That's exactly what this app is for. Try saying:",
+      lead: "Stalled is okay. Say one of these:",
       phrases: ["I don't understand.", "Can you explain?", "Can you help me?", "Could you repeat?"]
     },
     finished: {
-      lead: "Finishing early happens sometimes. Here are a few things you could try instead of switching off:",
+      lead: "Parked early? Pick one thing to do:",
       tryList: ["Ask if you can help a friend.", "Read back over your work.", "Write one extra note.", "Ask the teacher what's next."]
     }
   };
@@ -2476,60 +2549,60 @@
     {
       id:'idea', icon:'idea', label:"I have an idea, but I don't know what to say",
       blocks:[
-        {type:'brain', text:"Your idea is already there — it just needs a shape to come out in. Pick how confident you feel, then finish the sentence."},
+        {type:'brain', text:"Your idea is already in the engine. It just needs a way out. Pick a starter, then finish it."},
         {type:'phrases', title:'Pick a starter', items:["I think ", "I think... but I'm not totally sure. ", "In my opinion, "]}
       ]
     },
     {
       id:'tease', icon:'friends', label:"I want to join in, but I'm scared friends will tease me",
       blocks:[
-        {type:'brain', text:"That fear is your brain trying to protect you. Most people are far more focused on themselves than on judging you — and you don't have to jump straight to talking."},
+        {type:'brain', text:"That worry is a warning light. It's trying to protect you. Most people are busy thinking about themselves. You can start small."},
         {type:'phrases', title:'Try a small, safe line', items:["What do you think?", "I can help.", "That's a good idea."]}
       ]
     },
     {
       id:'quit', icon:'pause', label:"I can't do it and I want to quit",
       blocks:[
-        {type:'brain', text:"Your brain wants an escape because this feels too hard right now. That's a normal reaction — it doesn't mean you can't do it."},
+        {type:'brain', text:"Your engine is running hot. This feels hard right now. That's normal. It doesn't mean you can't do it."},
         {type:'mission', instruction:"Stay for 5 more minutes.", hint:"Choose ONE:", choices:["Ask one question", "Write one note", "Find one interesting fact"], timerMinutes:5},
-        {type:'checkin', title:'Still want to quit? Check in with yourself:'}
+        {type:'checkin', title:'Still want to quit? Check your dashboard:'}
       ]
     },
     {
       id:'boring', icon:'question', label:"I think what the teacher says is boring or not right",
       blocks:[
-        {type:'brain', text:"Feeling bored or disagreeing isn't bad — it can mean you're ready for more, or you have a different idea worth sharing."},
-        {type:'tryList', title:"Don't switch off yet. Try one of these:", items:["Draw one diagram.", "Highlight one keyword.", "Ask one question.", "Wait until independent work."]},
+        {type:'brain', text:"Bored or disagreeing is not a problem. It can mean you're ready for more, or you have a different idea."},
+        {type:'tryList', title:"Stay in gear. Try one:", items:["Draw one diagram.", "Highlight one keyword.", "Ask one question.", "Wait until independent work."]},
         {type:'phrases', title:'If you disagree, try saying', items:["Can I share a different view? ", "I see it a bit differently because "]}
       ]
     },
     {
       id:'read', icon:'book', label:"I want to read other books instead",
       blocks:[
-        {type:'brain', text:"Wanting to escape into a book usually means this task feels too hard, too boring, or too much right now."},
-        {type:'mission', instruction:"Do one small thing first, then it's okay to ask about reading at break.", hint:"Choose ONE:", choices:["Ask one question", "Write one note", "Find one interesting fact", "Set a 5-minute goal"], timerMinutes:5}
+        {type:'brain', text:"Wanting a book often means this task feels too hard, too boring, or too much. That's a signal, not a fault."},
+        {type:'mission', instruction:"Do one small thing first. Then ask about reading at break.", hint:"Choose ONE:", choices:["Ask one question", "Write one note", "Find one interesting fact", "Set a 5-minute goal"], timerMinutes:5}
       ]
     },
     {
       id:'walk', icon:'exit', label:"I want to walk away from class",
       blocks:[
-        {type:'brain', text:"Wanting to leave is your body's alarm turning up loud. It doesn't always mean something is actually wrong."},
+        {type:'brain', text:"Wanting to leave is your dashboard alarm getting loud. It doesn't always mean something is wrong."},
         {type:'tryList', title:'Try these first', items:["Stretch your legs under the desk.", "Take three slow breaths.", "Roll your shoulders.", "Ask for a water break."]},
-        {type:'checkin', title:'Still restless? Check in with yourself:'},
+        {type:'checkin', title:'Still revving? Check your dashboard:'},
         {type:'phrases', title:'If you really need to step out, ask', items:["Can I get some water?", "Can I use the bathroom?"]}
       ]
     },
     {
       id:'friends', icon:'friends', label:"I don't know what to say to friends during group work",
       blocks:[
-        {type:'brain', text:"You don't need a perfect line — a short one is enough to join in."},
+        {type:'brain', text:"You don't need a perfect line. Short is enough to join in."},
         {type:'phrases', title:'Try one of these', items:["What do you think?", "I can do the research.", "Can I help?", "That's a good idea."]}
       ]
     },
     {
       id:'other', icon:'star', label:"Something else — I just need quick words",
       blocks:[
-        {type:'brain', text:"That's okay. Pick a line, finish it if you want, then show it to your teacher."},
+        {type:'brain', text:"That's okay. Pick a line. Finish it if you want. Show your teacher."},
         {type:'phrases', title:'Quick words', items: SOS_PHRASES}
       ]
     }
@@ -2558,6 +2631,7 @@
     sosEverOpened: false,
     examMode: false,
     garageName: '', carName: '', carNumber: null,
+    coins: 0, owned: {}, equip: {paint:'faded', stripes:'none', wheels:'stock', extras:{}},
     examMissions: {},
     examMissionsXPGiven: {},
     calcUsed: {},
@@ -2902,7 +2976,7 @@
     const result = document.createElement('div');
     result.className = 'checkin-result';
 
-    const LABELS = {bored:'Bored', restless:'Restless', confused:'Confused', finished:'Finished'};
+    const LABELS = {bored:'Idle (bored)', restless:'Revving (restless)', confused:'Stalled (confused)', finished:'Parked (finished)'};
     Object.keys(LABELS).forEach(key => {
       const chip = document.createElement('div');
       chip.className = 'checkin-chip';
@@ -3023,7 +3097,7 @@
       unlocked: s => s.remindersSavedTotal >= 1},
     {id:'master-logkeeper', icon:'book', title:'Master Logbook Keeper', desc:'Saved 15 reminders.',
       unlocked: s => s.remindersSavedTotal >= 15},
-    {id:'bridge-visit', icon:'ring', title:'Pit Stop Visit', desc:"Used Pit Stop when you needed it.",
+    {id:'bridge-visit', icon:'tire', title:'Pit Stop Visit', desc:"Used Pit Stop when you needed it.",
       unlocked: s => !!s.sosEverOpened}
   ];
 
@@ -3062,6 +3136,7 @@
 
     el('levelIconWrap').innerHTML = ICONS.medal;
     el('giftIconWrap').innerHTML = ICONS.crate;
+    renderShop();
     updateHeaderBadge();
     renderBadges();
   }
@@ -3107,6 +3182,7 @@
     await saveJSON('xp-lifetime', {v: state.xpLifetime});
     await saveJSON(todayKey('xp-daily'), {v: state.xpToday});
     await saveJSON(mondayKey(), {v: state.xpWeek});
+    if(delta > 0){ state.coins += delta; await saveJSON('coins', {v: state.coins}); }
 
     refreshXPStats();
 
@@ -3226,13 +3302,128 @@
       }
     }
     if(visBtn) visBtn.textContent = state.examMode ? 'Exam Habits' : 'Visibility';
-    if(checkCardSub) checkCardSub.textContent = state.examMode ? "One quick way to check how the exam's going." : "Two quick ways to check how today's going.";
+    if(checkCardSub) checkCardSub.textContent = state.examMode ? "One quick way to check how the exam's going." : "Two quick checks for today.";
     if(visSub) visSub.textContent = state.examMode ? 'Five habits worth trying during the exam. Tick when done.' : 'Five ways to be seen today. Tick when done.';
 
     renderMissions();
     renderSay();
     renderChecks();
     renderShipScene();
+  }
+
+  const SHOP = {
+    restore: [
+      {id:'rust', name:'Rust removal', desc:'Rust spots gone', price:60},
+      {id:'glass', name:'New windshield', desc:'Fixes the crack', price:60},
+      {id:'tires', name:'New tires', desc:'Car lifts off the floor', price:80},
+      {id:'bumpers', name:'Chrome bumpers', desc:'Dull grey to shiny', price:60},
+      {id:'lights', name:'Headlight polish', desc:'Headlights come on', price:60},
+      {id:'engine', name:'Engine rebuild', desc:'Engine starts up', price:200}
+    ],
+    paint: [
+      {id:'faded', name:'Barn find', price:0, color:'#E7E1CF'},
+      {id:'white', name:'Beetle white', price:80, color:'#F7F5EE'},
+      {id:'blue', name:'Racing blue', price:80, color:'#2F5FC4'},
+      {id:'red', name:'Cherry red', price:80, color:'#D62828'},
+      {id:'lime', name:'Lime', price:120, color:'#8CC63F'},
+      {id:'orange', name:'Sunset orange', price:120, color:'#F28C28'},
+      {id:'black', name:'Matte black', price:200, color:'#3A3C40'}
+    ],
+    stripes: [
+      {id:'none', name:'No stripes', price:0},
+      {id:'racing', name:'Racing stripes', price:100},
+      {id:'checkers', name:'Checkered', price:150},
+      {id:'flames', name:'Flames', price:250}
+    ],
+    wheels: [
+      {id:'stock', name:'Stock wheels', price:0},
+      {id:'white', name:'Whitewalls', price:100},
+      {id:'chrome', name:'Chrome', price:200},
+      {id:'mags', name:'Racing mags', price:300}
+    ],
+    extras: [
+      {id:'flag', name:'Antenna flag', price:80},
+      {id:'rack', name:'Roof rack', price:100},
+      {id:'fog', name:'Fog lamps', price:120},
+      {id:'surf', name:'Surfboard', price:150},
+      {id:'glow', name:'Underglow', price:300}
+    ]
+  };
+  const SHOP_CATS = [['restore','Restore'], ['paint','Paint'], ['stripes','Stripes'], ['wheels','Wheels'], ['extras','Extras']];
+  let shopCat = 'restore';
+  function shopOwned(it){ return it.price === 0 || !!state.owned[it.id]; }
+
+  async function saveCar(){
+    await saveJSON('coins', {v: state.coins});
+    await saveJSON('car-owned', state.owned);
+    await saveJSON('car-equip', state.equip);
+  }
+  // State changes happen before the first await, so a fast double-tap can't charge twice.
+  async function buyItem(cat, it){
+    if(shopOwned(it)) return;
+    if(cat !== 'restore' && !state.owned.rust) return;
+    if(state.coins < it.price) return;
+    state.coins -= it.price;
+    state.owned[it.id] = true;
+    if(cat === 'extras') state.equip.extras[it.id] = true; else if(cat !== 'restore') state.equip[cat] = it.id;
+    renderShop(); renderShipScene();
+    await saveCar();
+  }
+  async function useItem(cat, it){
+    if(cat === 'extras') state.equip.extras[it.id] = !state.equip.extras[it.id]; else state.equip[cat] = it.id;
+    renderShop(); renderShipScene();
+    await saveCar();
+  }
+  function renderShop(){
+    const top = el('shopTop');
+    if(!top) return;
+    top.classList.toggle('no-motion', state.quietMode);
+    el('shopCoins').textContent = state.coins;
+    const done = SHOP.restore.filter(i => state.owned[i.id]).length;
+    el('shopMeter').textContent = done >= SHOP.restore.length ? 'All ' + done + ' parts restored.' : 'Restored ' + done + ' of ' + SHOP.restore.length + ' parts';
+    el('shopCar').innerHTML = carSceneSVG(state.deckMood, state.deckEnergy, false, state.carNumber, state.owned, state.equip);
+    const cats = el('shopCats');
+    cats.innerHTML = '';
+    SHOP_CATS.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'shop-cat' + (c[0] === shopCat ? ' selected' : '');
+      b.textContent = c[1];
+      b.onclick = () => { shopCat = c[0]; renderShop(); };
+      cats.appendChild(b);
+    });
+    const list = el('shopItems');
+    list.innerHTML = '';
+    const locked = shopCat !== 'restore' && !state.owned.rust;
+    if(locked){
+      const n = document.createElement('div');
+      n.className = 'shop-note';
+      n.textContent = 'Remove the rust first (Restore). Then this opens.';
+      list.appendChild(n);
+    }
+    SHOP[shopCat].forEach(it => {
+      const own = shopOwned(it);
+      const row = document.createElement('div');
+      row.className = 'shop-row';
+      const sw = it.color ? '<span class="shop-swatch" style="background:' + it.color + '"></span>' : '';
+      row.innerHTML = sw + '<div class="shop-name">' + it.name + (it.desc ? '<small>' + it.desc + '</small>' : '') + '</div>';
+      const btn = document.createElement('button');
+      btn.className = 'shop-btn';
+      if(shopCat === 'restore'){
+        if(own){ btn.textContent = 'Fixed'; btn.classList.add('on'); }
+        else { btn.textContent = 'Buy \u00b7 ' + it.price; if(state.coins < it.price) btn.classList.add('off'); btn.onclick = () => buyItem(shopCat, it); }
+      } else if(own){
+        const on = shopCat === 'extras' ? !!state.equip.extras[it.id] : state.equip[shopCat] === it.id;
+        btn.textContent = on ? 'On' : (shopCat === 'extras' ? 'Add' : 'Use');
+        if(on) btn.classList.add('on');
+        if(!on || shopCat === 'extras') btn.onclick = () => useItem(shopCat, it);
+      } else {
+        btn.textContent = 'Buy \u00b7 ' + it.price;
+        if(locked || state.coins < it.price) btn.classList.add('off');
+        btn.onclick = () => buyItem(shopCat, it);
+      }
+      row.appendChild(btn);
+      list.appendChild(row);
+    });
   }
 
   function applyGarage(){
@@ -3336,6 +3527,11 @@
 
     const garage = await loadJSON('garage', null);
     if(garage){ state.garageName = garage.garageName || ''; state.carName = garage.carName || ''; state.carNumber = garage.carNumber; }
+    const cn = await loadJSON('coins', null);
+    if(cn === null){ state.coins = 300; await saveJSON('coins', {v: 300}); } else { state.coins = cn.v || 0; }
+    state.owned = await loadJSON('car-owned', {});
+    const eqSaved = await loadJSON('car-equip', null);
+    state.equip = Object.assign({paint:'faded', stripes:'none', wheels:'stock', extras:{}}, eqSaved || {});
     const deckMood = await loadJSON(todayKey('deck-mood'), {v:'sunny'});
     state.deckMood = deckMood.v || 'sunny';
     const deckEnergy = await loadJSON(todayKey('deck-energy'), {v:'med'});
@@ -3358,6 +3554,7 @@
     renderSOS();
     wireSubtabs('screen-talk');
     wireSubtabs('screen-check');
+    wireSubtabs('screen-xp');
 
     const quiet = await loadJSON('quiet-mode', {v:false});
     state.quietMode = !!quiet.v;
@@ -3370,6 +3567,7 @@
       qBtn.classList.toggle('on', state.quietMode);
       el('shipHero').classList.toggle('no-motion', state.quietMode);
       await saveJSON('quiet-mode', {v: state.quietMode});
+      renderShop();
       updateHeaderBadge();
     };
 
