@@ -779,6 +779,27 @@
   nav.tabbar button.active .nav-icon{background:var(--moss-light); transform:scale(1.08);}
   nav.tabbar button.sos-tab.active{color:var(--rust);}
   nav.tabbar button.sos-tab.active .nav-icon{background:var(--rust-light);}
+
+  /* --- Words (Thai-English) --- */
+  .word-search{width:100%; padding:12px 14px; border-radius:12px; border:2px solid var(--line); font-size:16px; font-family:'Lexend',sans-serif; background:#fff; color:var(--ink); margin-bottom:10px;}
+  .word-search:focus{outline:none; border-color:var(--moss);}
+  .word-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 4px; border-bottom:1px solid var(--line); cursor:pointer; min-height:50px;}
+  .word-row:last-child{border-bottom:none;}
+  .word-row:active{background:var(--moss-light);}
+  .word-main{font-size:16px; font-weight:700; flex:1; min-width:0;}
+  .word-alt{font-size:16px; font-weight:600; color:var(--moss); text-align:right; flex:1; min-width:0;}
+  .word-empty{font-size:13px; color:var(--ink-soft); padding:8px 4px;}
+  .word-add{display:flex; flex-direction:column; gap:10px; margin-bottom:12px;}
+  .word-add input{padding:12px; border-radius:10px; border:1.5px solid var(--line); font-size:16px; font-family:'Lexend',sans-serif; background:#fff; color:var(--ink);}
+  #wordCard{position:absolute; inset:0; z-index:55; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px 24px; background:var(--moss); color:#fff;}
+  #wordCard.show{display:flex;}
+  #wordCard .wc-close{position:absolute; top:18px; right:18px; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center;}
+  .wc-a{font-weight:700; font-size:clamp(30px,9vw,46px); line-height:1.2;}
+  .wc-b{font-weight:600; font-size:clamp(28px,8vw,40px); line-height:1.3; margin-top:18px; color:var(--amber);}
+  .wc-btns{display:flex; gap:12px; margin-top:34px; flex-wrap:wrap; justify-content:center;}
+  .wc-btn{padding:14px 20px; border-radius:14px; border:2px solid rgba(255,255,255,0.5); background:rgba(255,255,255,0.14); color:#fff; font-size:15px; font-weight:700; font-family:'Lexend',sans-serif; cursor:pointer; min-height:52px;}
+  .wc-btn:active{background:rgba(255,255,255,0.3);}
+  .wc-remove{margin-top:26px; background:none; border:none; color:rgba(255,255,255,0.7); font-size:13px; text-decoration:underline; font-family:'Lexend',sans-serif; cursor:pointer; padding:10px;}
 </style>
 
 <div id="app">
@@ -966,6 +987,7 @@
         <button class="math-subtab" data-math="shape">Shape</button>
         <button class="math-subtab" data-math="hto">HTO</button>
         <button class="math-subtab" data-math="calc">🧮 Calc</button>
+        <button class="math-subtab" data-math="words">🔤 Words</button>
       </div>
 
       <!-- Cross Out -->
@@ -1078,6 +1100,15 @@
       </div>
       <!-- CALC GUIDE -->
       <div class="math-panel" id="math-calc"><div id="calcGuide"></div></div>
+      <div class="math-panel" id="math-words">
+        <div class="card">
+          <h2>Words</h2>
+          <div class="sub">Tap a word. See it in English and Thai.</div>
+          <input type="search" id="wordSearch" class="word-search" placeholder="Find a word (English or ไทย)">
+          <div class="subtab-row" id="wordSets"></div>
+          <div id="wordBody"></div>
+        </div>
+      </div>
     
     </section>
 
@@ -1209,12 +1240,18 @@
     <div class="ov-text" id="ovText"></div>
     <div class="ov-timer" id="ovTimer"></div>
     <div class="ov-hint">Tap anywhere to close</div>
+  <div id="wordCard">
+    <div class="wc-close" id="wcClose"><svg viewBox="0 0 24 24" width="20" height="20" stroke="white" fill="none" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div class="wc-a" id="wcA"></div>
+    <div class="wc-b" id="wcB"></div>
+    <div class="wc-btns" id="wcBtns"></div>
+    <button class="wc-remove" id="wcRemove" style="display:none;">Remove this word</button>
   </div>
 </div>
 
 <script>
 (function(){
-  const APP_VERSION = '2026-10-30.4';
+  const APP_VERSION = '2026-11-02.1';
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 
   // Clean stroke-line icon builder — blueprint style, matches the
@@ -1563,7 +1600,7 @@
     drawShape();
 
     /* --- HTO Column Method (now Th H T O) --- */
-    // Lexendnal digit order is [Ones, Tens, Hundreds, Thousands] for easy right-to-left processing.
+    // Internal digit order is [Ones, Tens, Hundreds, Thousands] for easy right-to-left processing.
     function toDigits(n){
       n = Math.max(0, Math.min(9999, Math.floor(n) || 0));
       return [n % 10, Math.floor(n / 10) % 10, Math.floor(n / 100) % 10, Math.floor(n / 1000) % 10];
@@ -2889,7 +2926,7 @@
       remaining -= 1;
       if(remaining <= 0){
         remaining = 0;
-        clearLexendval(intervalId);
+        clearInterval(intervalId);
         intervalId = null;
         startBtn.textContent = 'Start';
       }
@@ -2897,18 +2934,18 @@
     }
     startBtn.onclick = () => {
       if(intervalId){
-        clearLexendval(intervalId);
+        clearInterval(intervalId);
         intervalId = null;
         startBtn.textContent = 'Start';
       } else {
         if(remaining <= 0) remaining = totalSeconds;
-        intervalId = setLexendval(tick, 1000);
+        intervalId = setInterval(tick, 1000);
         startBtn.textContent = 'Pause';
         render();
       }
     };
     resetBtn.onclick = () => {
-      clearLexendval(intervalId);
+      clearInterval(intervalId);
       intervalId = null;
       remaining = totalSeconds;
       startBtn.textContent = 'Start';
@@ -3206,28 +3243,28 @@
     setTimeout(() => btnEl.classList.remove('bump'), 300);
   }
 
-  let timerLexendval = null;
+  let timerInterval = null;
   function showOverlay(text, isSOS){
     const ov = el('overlay');
     el('ovText').textContent = text;
     ov.style.background = isSOS ? 'var(--rust)' : 'var(--moss)';
     ov.classList.add('show');
-    clearLexendval(timerLexendval);
+    clearInterval(timerInterval);
     el('ovTimer').textContent = '';
     if(text.toLowerCase().includes('one minute')){
       let secs = 60;
       el('ovTimer').textContent = '0:60';
-      timerLexendval = setLexendval(() => {
+      timerInterval = setInterval(() => {
         secs--;
         const m = Math.floor(secs/60), s = String(secs%60).padStart(2,'0');
         el('ovTimer').textContent = m + ':' + s;
-        if(secs <= 0){ clearLexendval(timerLexendval); el('ovTimer').textContent = "Time's up"; }
+        if(secs <= 0){ clearInterval(timerInterval); el('ovTimer').textContent = "Time's up"; }
       }, 1000);
     }
   }
   function hideOverlay(){
     el('overlay').classList.remove('show');
-    clearLexendval(timerLexendval);
+    clearInterval(timerInterval);
   }
   el('overlay').onclick = hideOverlay;
   el('ovClose').onclick = (e) => { e.stopPropagation(); hideOverlay(); };
@@ -3487,6 +3524,196 @@
     draw();
   }
 
+  /* ===== WORDS (Thai-English) ===== */
+  // lead:'en' shows English big on the left; lead:'th' shows Thai first.
+  // Each group has at most 5 words. Thai wording should be checked by a Thai reader.
+  const WORD_SETS = [
+    {id:'talk', label:'Class talk', lead:'en', groups:[
+      {e:'📢', t:'Teacher says', w:[['Open your book','เปิดหนังสือ'],['Work in pairs','ทำงานเป็นคู่'],['Work in groups','ทำงานเป็นกลุ่ม'],['Raise your hand','ยกมือ'],['Listen carefully','ตั้งใจฟัง']]},
+      {e:'✏️', t:'Do this', w:[['Discuss','อภิปราย'],['Explain','อธิบาย'],['Compare','เปรียบเทียบ'],['Describe','บรรยาย'],['Predict','ทำนาย']]},
+      {e:'🧠', t:'Think words', w:[['Evidence','หลักฐาน'],['Opinion','ความคิดเห็น'],['Reason','เหตุผล'],['Example','ตัวอย่าง'],['Conclusion','ข้อสรุป']]},
+      {e:'🤝', t:'Group work', w:[['Task','งานที่ได้รับมอบหมาย'],['Role','บทบาท'],['Present','นำเสนอ'],['Deadline','กำหนดส่ง'],['Feedback','ข้อเสนอแนะ']]},
+      {e:'💬', t:'Say it', w:[["I don't understand.",'ผมไม่เข้าใจครับ'],['Can you explain?','ช่วยอธิบายได้ไหมครับ'],['Can you repeat that?','พูดอีกครั้งได้ไหมครับ'],['I need one minute.','ขอเวลาสักหนึ่งนาทีครับ'],['Can I get some water?','ขอไปดื่มน้ำได้ไหมครับ']]}
+    ]},
+    {id:'thai', label:'Thai class', lead:'th', groups:[
+      {e:'ก', t:'Letters and sounds', w:[['Alphabet','ตัวอักษร'],['Consonant','พยัญชนะ'],['Vowel','สระ'],['Tone mark','วรรณยุกต์'],['Final consonant','ตัวสะกด']]},
+      {e:'🏷️', t:'Word types', w:[['Noun','คำนาม'],['Verb','คำกริยา'],['Adjective','คำคุณศัพท์'],['Adverb','คำกริยาวิเศษณ์'],['Pronoun','คำสรรพนาม']]},
+      {e:'📝', t:'Writing', w:[['Sentence','ประโยค'],['Paragraph','ย่อหน้า'],['Essay','เรียงความ'],['Poem','บทกวี'],['Short story','เรื่องสั้น']]},
+      {e:'📖', t:'In the lesson', w:[['Meaning','ความหมาย'],['Spelling','การสะกดคำ'],['Dictation','เขียนตามคำบอก'],['Opposite word','คำตรงข้าม'],['Same-meaning word','คำที่มีความหมายเหมือนกัน']]}
+    ]},
+    {id:'math', label:'Math', lead:'en', groups:[
+      {e:'🔢', t:'Numbers', w:[['Fraction','เศษส่วน'],['Numerator','ตัวเศษ'],['Denominator','ตัวส่วน'],['Decimal','ทศนิยม'],['Percentage','ร้อยละ']]},
+      {e:'➕', t:'Answers to sums', w:[['Sum','ผลบวก'],['Difference','ผลต่าง'],['Product','ผลคูณ'],['Quotient','ผลหาร'],['Remainder','เศษ']]},
+      {e:'📐', t:'Shapes', w:[['Angle','มุม'],['Perimeter','เส้นรอบรูป'],['Area','พื้นที่'],['Volume','ปริมาตร'],['Diameter','เส้นผ่านศูนย์กลาง']]},
+      {e:'🔣', t:'Algebra', w:[['Equation','สมการ'],['Variable','ตัวแปร'],['Prime number','จำนวนเฉพาะ'],['Factor','ตัวประกอบ'],['Multiple','พหุคูณ']]},
+      {e:'📊', t:'Data', w:[['Mean','ค่าเฉลี่ย'],['Median','มัธยฐาน'],['Mode','ฐานนิยม'],['Range','พิสัย'],['Probability','ความน่าจะเป็น']]}
+    ]},
+    {id:'sci', label:'Science', lead:'en', groups:[
+      {e:'⚗️', t:'Chemistry: matter', w:[['Atom','อะตอม'],['Element','ธาตุ'],['Compound','สารประกอบ'],['Mixture','สารผสม'],['Molecule','โมเลกุล']]},
+      {e:'🧪', t:'Chemistry: reactions', w:[['Acid','กรด'],['Alkali','ด่าง'],['Solution','สารละลาย'],['Reaction','ปฏิกิริยา'],['Periodic table','ตารางธาตุ']]},
+      {e:'⚛️', t:'Inside the atom', w:[['Nucleus','นิวเคลียส'],['Proton','โปรตอน'],['Neutron','นิวตรอน'],['Electron','อิเล็กตรอน']]},
+      {e:'🪐', t:'Astronomy: space', w:[['Planet','ดาวเคราะห์'],['Star','ดาวฤกษ์'],['Moon','ดวงจันทร์'],['Galaxy','กาแล็กซี'],['Solar system','ระบบสุริยะ']]},
+      {e:'🔭', t:'Astronomy: moving', w:[['Orbit','วงโคจร'],['Gravity','แรงโน้มถ่วง'],['Comet','ดาวหาง'],['Asteroid','ดาวเคราะห์น้อย'],['Light-year','ปีแสง']]},
+      {e:'🌑', t:'Astronomy: more', w:[['Telescope','กล้องโทรทรรศน์'],['Black hole','หลุมดำ'],['Meteor','ดาวตก'],['Meteorite','อุกกาบาต'],['Eclipse','คราส']]}
+    ]},
+    {id:'exam', label:'Exam', lead:'en', groups:[
+      {e:'📋', t:'Exam room', w:[['Invigilator','ผู้คุมสอบ'],['Answer booklet','กระดาษคำตอบ'],['Turn over the page','พลิกหน้ากระดาษ'],["Time's up",'หมดเวลา'],['Stop writing','หยุดเขียน']]},
+      {e:'❓', t:'Question words', w:[['Calculate','คำนวณ'],['State','ระบุ'],['Suggest','เสนอแนะ'],['Justify','ให้เหตุผลสนับสนุน'],['Show your working','แสดงวิธีทำ']]}
+    ]}
+  ];
+  const MINE_SET = {id:'mine', label:'My words', lead:'en'};
+  const wordsState = {setId:'talk', openGroup:0, mine:[], query:''};
+
+  function wordSpeak(text, lang){
+    if(!text || !('speechSynthesis' in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang; u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  function openWordCard(en, th, lead, mineId){
+    const first = (lead === 'th' && th) ? th : (en || th);
+    const second = (first === th) ? en : th;
+    const aIsTh = first === th;
+    const a = el('wcA'), b = el('wcB');
+    a.textContent = first || ''; a.lang = aIsTh ? 'th' : 'en';
+    b.textContent = second || ''; b.lang = aIsTh ? 'en' : 'th';
+    const btns = el('wcBtns');
+    btns.innerHTML = '';
+    if('speechSynthesis' in window){
+      [[first, aIsTh ? 'th-TH' : 'en-GB', aIsTh ? '🔊 ไทย' : '🔊 English'],
+       [second, aIsTh ? 'en-GB' : 'th-TH', aIsTh ? '🔊 English' : '🔊 ไทย']].forEach(x => {
+        if(!x[0]) return;
+        const bt = document.createElement('button');
+        bt.className = 'wc-btn'; bt.textContent = x[2];
+        bt.onclick = (e) => { e.stopPropagation(); wordSpeak(x[0], x[1]); };
+        btns.appendChild(bt);
+      });
+    }
+    const rm = el('wcRemove');
+    if(mineId){
+      rm.style.display = '';
+      rm.onclick = async (e) => {
+        e.stopPropagation();
+        wordsState.mine = wordsState.mine.filter(w => w.id !== mineId);
+        await saveJSON('my-words', wordsState.mine);
+        closeWordCard();
+        renderWords();
+      };
+    } else { rm.style.display = 'none'; }
+    el('wordCard').classList.add('show');
+  }
+  function closeWordCard(){
+    el('wordCard').classList.remove('show');
+    try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+  }
+
+  function wordRow(en, th, lead, mineId){
+    const row = document.createElement('div');
+    row.className = 'word-row';
+    const useTh = (lead === 'th' && th) || !en;
+    const main = document.createElement('div');
+    main.className = 'word-main';
+    const alt = document.createElement('div');
+    alt.className = 'word-alt';
+    main.textContent = useTh ? th : en; main.lang = useTh ? 'th' : 'en';
+    alt.textContent = (useTh ? en : th) || ''; alt.lang = useTh ? 'en' : 'th';
+    row.appendChild(main); row.appendChild(alt);
+    row.onclick = () => openWordCard(en, th, lead, mineId);
+    return row;
+  }
+
+  function renderWords(){
+    const chips = el('wordSets');
+    const body = el('wordBody');
+    if(!chips || !body) return;
+    const all = WORD_SETS.concat([MINE_SET]);
+    chips.innerHTML = '';
+    all.forEach(set => {
+      const b = document.createElement('button');
+      b.className = 'subtab-btn' + (set.id === wordsState.setId && !wordsState.query ? ' active' : '');
+      b.textContent = set.label;
+      b.onclick = () => { wordsState.setId = set.id; wordsState.openGroup = 0; wordsState.query = ''; el('wordSearch').value = ''; renderWords(); };
+      chips.appendChild(b);
+    });
+    body.innerHTML = '';
+
+    // Search across everything
+    const q = wordsState.query.trim().toLowerCase();
+    if(q){
+      const hits = [];
+      WORD_SETS.forEach(set => set.groups.forEach(g => g.w.forEach(w => {
+        if(w[0].toLowerCase().includes(q) || w[1].includes(q)) hits.push({en:w[0], th:w[1], lead:set.lead});
+      })));
+      wordsState.mine.forEach(w => {
+        if((w.en||'').toLowerCase().includes(q) || (w.th||'').includes(q)) hits.push({en:w.en, th:w.th, lead:'en', mineId:w.id});
+      });
+      if(!hits.length){ body.innerHTML = '<div class="word-empty">No match. Add it in My words.</div>'; return; }
+      const wrap = document.createElement('div');
+      hits.slice(0, 8).forEach(h => wrap.appendChild(wordRow(h.en, h.th, h.lead, h.mineId)));
+      body.appendChild(wrap);
+      return;
+    }
+
+    if(wordsState.setId === 'mine'){
+      const form = document.createElement('div');
+      form.className = 'word-add';
+      form.innerHTML = '<input type="text" id="mwEn" placeholder="English word" autocomplete="off" autocapitalize="off">' +
+        '<input type="text" id="mwTh" lang="th" placeholder="ไทย" autocomplete="off">' +
+        '<button class="math-btn" id="mwAdd">Add word</button>';
+      body.appendChild(form);
+      form.querySelector('#mwAdd').onclick = async () => {
+        const en = form.querySelector('#mwEn').value.trim();
+        const th = form.querySelector('#mwTh').value.trim();
+        if(!en && !th) return;
+        wordsState.mine.unshift({id:'w' + Date.now(), en, th});
+        await saveJSON('my-words', wordsState.mine);
+        renderWords();
+      };
+      const list = document.createElement('div');
+      if(!wordsState.mine.length){
+        list.innerHTML = '<div class="word-empty">Your own words go here. Add one you hear in class.</div>';
+      } else {
+        wordsState.mine.forEach(w => list.appendChild(wordRow(w.en, w.th, 'en', w.id)));
+      }
+      body.appendChild(list);
+      return;
+    }
+
+    const set = WORD_SETS.find(x => x.id === wordsState.setId) || WORD_SETS[0];
+    set.groups.forEach((g, gi) => {
+      const card = document.createElement('div');
+      card.className = 'situation-card' + (gi === wordsState.openGroup ? ' open' : '');
+      const head = document.createElement('div');
+      head.className = 'situation-head';
+      head.innerHTML = '<div class="situation-icon">' + g.e + '</div><div class="situation-label"></div>' +
+        '<svg class="situation-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+      head.querySelector('.situation-label').textContent = g.t;
+      const det = document.createElement('div');
+      det.className = 'situation-detail';
+      g.w.forEach(w => det.appendChild(wordRow(w[0], w[1], set.lead)));
+      head.onclick = () => {
+        const opening = !card.classList.contains('open');
+        body.querySelectorAll('.situation-card').forEach(c => c.classList.remove('open'));
+        if(opening) card.classList.add('open');
+      };
+      card.appendChild(head); card.appendChild(det);
+      body.appendChild(card);
+    });
+  }
+
+  async function initWords(){
+    const saved = await loadJSON('my-words', []);
+    wordsState.mine = Array.isArray(saved) ? saved : [];
+    el('wordSearch').oninput = (e) => { wordsState.query = e.target.value; renderWords(); };
+    el('wordCard').onclick = closeWordCard;
+    el('wcClose').onclick = (e) => { e.stopPropagation(); closeWordCard(); };
+    renderWords();
+  }
+
   async function init(){
     renderNavIcons();
     initMathTools();
@@ -3589,6 +3816,7 @@
     refreshXPStats();
     updateHeaderBadge();
     initReminders();
+    initWords();
     el('garageEditBtn').onclick = openGarageSetup;
     if(garage) applyGarage(); else openGarageSetup();
   }
