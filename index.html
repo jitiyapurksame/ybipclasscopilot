@@ -823,6 +823,14 @@
   .sug-text{flex:1; min-width:0; font-size:15px; font-weight:700; line-height:1.25;}
   .sug-tag{display:block; font-family:'Space Mono',monospace; font-size:11px; font-weight:400; color:var(--ink-soft); margin-top:3px;}
   .sug-go{width:34px; height:34px; border-radius:50%; background:var(--moss); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;}
+  .stuck-btn{display:flex; align-items:center; gap:12px; width:100%; min-height:68px; margin-bottom:10px; padding:12px 14px; background:var(--card); border:2px solid var(--rust); border-radius:14px; cursor:pointer; font-family:'Lexend',sans-serif; text-align:left; color:var(--ink);}
+  .stuck-btn:active{transform:scale(0.98); background:var(--moss-light);}
+  .stuck-btn .row-icon{flex-shrink:0;}
+  .stuck-btn .st-t{flex:1; font-size:15px; font-weight:700; line-height:1.25;}
+  .stuck-btn .st-t small{display:block; font-size:12px; font-weight:400; color:var(--ink-soft); margin-top:2px;}
+  .theme-row{display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px;}
+  .theme-row .shop-cat{padding:7px 11px; font-size:12px;}
+  .goto-btn{width:100%; margin:4px 0 8px; min-height:52px; font-size:15px;}
 </style>
 
 <div id="app">
@@ -868,6 +876,11 @@
       <div class="exam-banner" id="examBanner">
         <span id="examBannerIcon"></span>
         <span>Exam Mode is on. No talking to classmates — raise your hand and wait for an invigilator.</span>
+      </div>
+      <div class="card" id="stuckCard">
+        <h2>Stuck right now?</h2>
+        <div class="sub">One tap. No wrong answer.</div>
+        <div id="stuckList"></div>
       </div>
       <div class="card" id="suggestCard">
         <h2>Try one today</h2>
@@ -1198,6 +1211,8 @@
               <button type="button" class="friend-chip" data-name="Kate">Kate</button>
               <button type="button" class="friend-chip" data-name="Party">Party</button>
               <button type="button" class="friend-chip" data-name="Scarlett">Scarlett</button>
+              <button type="button" class="friend-chip" data-name="Latin">Latin</button>
+              <button type="button" class="friend-chip" data-name="Nicha">Nicha</button>
             </div>
             <input type="text" id="remindWith" placeholder="Tap names above, or type here" style="width:100%;">
           </div>
@@ -1284,7 +1299,7 @@
 
 <script>
 (function(){
-  const APP_VERSION = '2026-11-03.2';
+  const APP_VERSION = '2026-11-03.3';
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 
   // Clean stroke-line icon builder — blueprint style, matches the
@@ -2350,6 +2365,26 @@
     const bump = own.bumpers ? '#E8EBEE' : '#8C8F93';
     const beam = own.lights ? '<path d="M262 88 L304 79 L304 98 Z" fill="#FFE98A" opacity="0.45"/>' : '';
     const dy = own.tires ? 0 : 4;
+    const K = '#2B2D31';
+    function starPts(cx, cy, R, r){
+      let o = [];
+      for(let i = 0; i < 10; i++){ const rad = i % 2 ? r : R, t = i * Math.PI / 5; o.push((cx + rad * Math.sin(t)).toFixed(1) + ',' + (cy - rad * Math.cos(t)).toFixed(1)); }
+      return o.join(' ');
+    }
+    let exA = '', exB = '';
+    if(ex.qblock) exA += '<rect x="126" y="21" width="18" height="18" rx="2" fill="#F2B705" stroke="' + K + '" stroke-width="2"/><text x="135" y="35" font-size="13" font-weight="700" text-anchor="middle" fill="' + K + '" font-family="Lexend,sans-serif">?</text>';
+    if(ex.shroom) exA += '<rect x="187" y="36" width="7" height="6" fill="#F7F5EE" stroke="' + K + '" stroke-width="1.5"/><path d="M179 38 C179 24 201 24 201 38 Z" fill="#D62828" stroke="' + K + '" stroke-width="1.8"/><circle cx="185" cy="31" r="2.2" fill="#fff"/><circle cx="194" cy="30" r="2.5" fill="#fff"/>';
+    if(ex.pstar) exA += '<polygon points="' + starPts(98, 28, 9, 4) + '" fill="#F2B705" stroke="' + K + '" stroke-width="1.5" stroke-linejoin="round"/>';
+    if(ex.funnel) exA += '<rect x="210" y="30" width="12" height="28" rx="2" fill="#D62828" stroke="' + K + '" stroke-width="1.8"/><rect x="210" y="30" width="12" height="6" fill="' + K + '"/><circle class="smoke-puff" style="animation-delay:0s" cx="216" cy="27" r="3" fill="#C7D2D9"/><circle class="smoke-puff" style="animation-delay:.9s" cx="216" cy="27" r="3" fill="#C7D2D9"/>';
+    if(ex.pigeon) exA += '<path d="M159 32 L152 29 L152 36 Z" fill="#6F7580" stroke="' + K + '" stroke-width="1"/><ellipse cx="167" cy="33" rx="8" ry="5" fill="#8C9199" stroke="' + K + '" stroke-width="1.3"/><ellipse cx="172" cy="31" rx="2.6" ry="1.6" fill="#5BB68A" opacity="0.8"/><circle cx="175" cy="28.5" r="3.6" fill="#6F7580" stroke="' + K + '" stroke-width="1.2"/><path d="M178.3 28.5 L182 29.5 L178.3 30.5 Z" fill="#F28C28"/><circle cx="176" cy="27.7" r="0.8" fill="' + K + '"/><path d="M165 38 V40 M169 38 V40" stroke="#E07A5F" stroke-width="1.2"/>';
+    if(ex.snowman) exA += '<circle cx="114" cy="46" r="6.5" fill="#fff" stroke="' + K + '" stroke-width="1.5"/><circle cx="114" cy="36" r="4.8" fill="#fff" stroke="' + K + '" stroke-width="1.5"/><path d="M118.5 36 L124 37 L118.5 38 Z" fill="#F28C28"/><circle cx="112.5" cy="35" r="0.8" fill="' + K + '"/><circle cx="115.5" cy="35" r="0.8" fill="' + K + '"/><circle cx="114" cy="45" r="0.9" fill="' + K + '"/><path d="M108 44 L103 40 M120 44 L125 40" stroke="#6B4A2B" stroke-width="1.6" stroke-linecap="round"/>';
+    if(ex.chef) exA += '<circle cx="155" cy="27" r="5" fill="#fff" stroke="' + K + '" stroke-width="1.5"/><circle cx="162" cy="24" r="6" fill="#fff" stroke="' + K + '" stroke-width="1.5"/><circle cx="169" cy="27" r="5" fill="#fff" stroke="' + K + '" stroke-width="1.5"/><rect x="153" y="29" width="18" height="9" rx="1" fill="#fff" stroke="' + K + '" stroke-width="1.5"/>';
+    if(ex.pizza) exA += '<path d="M148 24 L176 24 L162 40 Z" fill="#F2B705" stroke="' + K + '" stroke-width="1.6" stroke-linejoin="round"/><rect x="146" y="21" width="32" height="4.5" rx="2.2" fill="#D9A441" stroke="' + K + '" stroke-width="1.4"/><circle cx="156" cy="28" r="2.2" fill="#D62828"/><circle cx="167" cy="28.5" r="2.2" fill="#D62828"/><circle cx="162" cy="34" r="2" fill="#D62828"/>';
+    if(ex.pan) exA += '<path d="M196 37 L216 33" stroke="#3A3C40" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="186" cy="38" rx="11" ry="3.2" fill="#3A3C40" stroke="' + K + '" stroke-width="1.4"/><ellipse cx="186" cy="36.8" rx="4" ry="1.6" fill="#fff"/><circle cx="186" cy="36.6" r="1.3" fill="#F2B705"/>';
+    if(ex.dove) exA += '<g class="gull-glide"><path d="M110 17 L102 14 L103 20 Z" fill="#fff" stroke="' + K + '" stroke-width="1"/><ellipse cx="118" cy="17" rx="8" ry="4" fill="#fff" stroke="' + K + '" stroke-width="1.3"/><path d="M114 16 C109 11 113 6 122 7 C119 10 121 13 122 16 Z" fill="#fff" stroke="' + K + '" stroke-width="1.2"/><circle cx="127" cy="14.5" r="3" fill="#fff" stroke="' + K + '" stroke-width="1.2"/><path d="M129.6 14.5 L133 15.3 L129.6 16.2 Z" fill="#F28C28"/><path d="M133 16 q4 3 8 1" fill="none" stroke="#5B8F3A" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="137" cy="18.6" rx="2" ry="1" fill="#5B8F3A"/></g>';
+    if(ex.snowfl){ let f = ''; for(let i = 0; i < 3; i++){ const t = i * Math.PI / 3, dx = (8 * Math.sin(t)).toFixed(1), dy2 = (8 * Math.cos(t)).toFixed(1); f += '<line x1="' + (226 - dx) + '" y1="' + (17 - dy2) + '" x2="' + (226 + parseFloat(dx)) + '" y2="' + (17 + parseFloat(dy2)) + '" stroke="#5BA7D6" stroke-width="2" stroke-linecap="round"/>'; } exA += f + '<circle cx="226" cy="17" r="1.6" fill="#5BA7D6"/>'; }
+    if(ex.orbs){ const oc = ['#F2B705', '#3F7FD6', '#D62828', '#5BB65B', '#9B6BD1']; oc.forEach((c, i) => { const x = 156 + i * 10; exA += '<circle cx="' + x + '" cy="12" r="4.4" fill="' + c + '" stroke="' + K + '" stroke-width="1"/><circle cx="' + (x - 1.4) + '" cy="10.6" r="1.1" fill="#fff" opacity="0.8"/>'; }); }
+    if(ex.ring) exB += '<circle cx="72" cy="91" r="6" fill="none" stroke="' + K + '" stroke-width="6.5"/><circle cx="72" cy="91" r="6" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="72" cy="91" r="6" fill="none" stroke="#D62828" stroke-width="4.5" stroke-dasharray="4.7 4.7"/>';
     function wheel(x){
       if(!own.tires) return '<ellipse cx="' + x + '" cy="106" rx="14" ry="7" fill="#2B2D31"/><ellipse cx="' + x + '" cy="106" rx="5" ry="2.5" fill="#B7B2A2"/>';
       let w = '<circle cx="' + x + '" cy="100" r="13" fill="#2B2D31"/>';
@@ -2373,6 +2408,7 @@
         ${ex.surf ? '<ellipse cx="160" cy="28" rx="38" ry="4.5" fill="#F28C28" stroke="#2B2D31" stroke-width="1.5"/>' : ''}
         ${ex.rack ? '<path d="M125 42 V33 H195 V42 M145 33 V38 M160 33 V36 M175 33 V38" fill="none" stroke="#2B2D31" stroke-width="2.2" stroke-linecap="round"/>' : ''}
         ${ex.flag ? '<line x1="226" y1="62" x2="226" y2="38" stroke="#2B2D31" stroke-width="1.6"/><path d="M226 38 L240 43 L226 48 Z" fill="#D62828"/>' : ''}
+        ${exA}
         <path d="M58 99 C56 86 70 82 84 80 C92 58 126 38 160 38 C196 38 222 56 234 80 C250 82 264 87 264 99 Z" fill="${paintDef.color}" stroke="#2B2D31" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M104 76 C112 58 132 49 156 49 L156 76 Z" fill="${glass}" stroke="#2B2D31" stroke-width="2"/>
         <path d="M164 49 C188 49 207 59 217 76 L164 76 Z" fill="${glass}" stroke="#2B2D31" stroke-width="2"/>
@@ -2380,6 +2416,7 @@
         <path d="M160 76 L160 99" stroke="#2B2D31" stroke-width="1.5"/>
         ${stripes}
         ${rust}
+        ${exB}
         <circle cx="136" cy="89" r="9" fill="#fff" stroke="#2B2D31" stroke-width="1.5"/>
         <text x="136" y="93.5" font-size="${num.length > 1 ? 10 : 11}" font-weight="700" text-anchor="middle" fill="#2B2D31" font-family="Lexend,sans-serif">${num}</text>
         <rect x="50" y="96" width="9" height="5" rx="2" fill="${bump}" stroke="#2B2D31" stroke-width="1"/><rect x="263" y="96" width="9" height="5" rx="2" fill="${bump}" stroke="#2B2D31" stroke-width="1"/>
@@ -2644,6 +2681,24 @@
 
   const SITUATIONS = [
     {
+      id:'quit', icon:'pause', label:"Too hard. I want to quit. I feel dumb or clumsy.",
+      blocks:[
+        {type:'brain', text:"Feeling dumb or clumsy is a feeling. It is not a fact. Hard means your engine is working. Try 5 minutes. Then decide."},
+        {type:'mission', instruction:"Try for 5 minutes.", hint:"Pick ONE small step:", choices:["Do just the first step", "Ask one question", "Write one note", "Look at an example"], timerMinutes:5},
+        {type:'phrases', title:'Say one of these', items:["I need help.", "This is hard for me.", "Can you show me the first step?", "I'm trying."]},
+        {type:'checkin', title:'Still want to quit? Check your dashboard:'}
+      ]
+    },
+    {
+      id:'math', icon:'sextant', label:"I can't do the maths. I don't know the calculator.",
+      blocks:[
+        {type:'brain', text:"Maths stuck happens a lot. The Toolbox can do the heavy lifting. Open it and try one tool."},
+        {type:'goto', text:'Open the calculator', go:{screen:'math', math:'calc'}},
+        {type:'goto', text:'Open all maths tools', go:{screen:'math', math:'cross'}},
+        {type:'phrases', title:'Ask for help', items:["Can you show me how to use the calculator?", "Can you show me the steps?", "I need to use the calculator."]}
+      ]
+    },
+    {
       id:'idea', icon:'idea', label:"I have an idea, but I don't know what to say",
       blocks:[
         {type:'brain', text:"Your idea is already in the engine. It just needs a way out. Pick a starter, then finish it."},
@@ -2655,14 +2710,6 @@
       blocks:[
         {type:'brain', text:"That worry is a warning light. It's trying to protect you. Most people are busy thinking about themselves. You can start small."},
         {type:'phrases', title:'Try a small, safe line', items:["What do you think?", "I can help.", "That's a good idea."]}
-      ]
-    },
-    {
-      id:'quit', icon:'pause', label:"I can't do it and I want to quit",
-      blocks:[
-        {type:'brain', text:"Your engine is running hot. This feels hard right now. That's normal. It doesn't mean you can't do it."},
-        {type:'mission', instruction:"Stay for 5 more minutes.", hint:"Choose ONE:", choices:["Ask one question", "Write one note", "Find one interesting fact"], timerMinutes:5},
-        {type:'checkin', title:'Still want to quit? Check your dashboard:'}
       ]
     },
     {
@@ -2704,6 +2751,35 @@
       ]
     }
   ];
+
+  // Pit Stop Thai lines: key = the English line (trimmed). Thai written by Claude: a Thai reader should check it.
+  const PIT_TH = {
+    "I think": {th:"เราคิดว่า...", s:"rao kit-waa..."},
+    "I think... but I'm not totally sure.": {th:"เราคิดว่า... แต่ไม่ค่อยแน่ใจ", s:"rao kit-waa... dtae mai koi nae-jai"},
+    "In my opinion,": {th:"ในความเห็นของเรา...", s:"nai kwaam-hen kong rao..."},
+    "What do you think?": {th:"เพื่อนคิดว่ายังไง", s:"puan kit-waa yang-ngai"},
+    "I can help.": {th:"เราช่วยได้", s:"rao chuay dai"},
+    "That's a good idea.": {th:"ไอเดียดีนะ", s:"ai-dia dii na"},
+    "Can I share a different view?": {th:"ขอแชร์ความเห็นอีกแบบได้ไหมครับ", s:"kaw share kwaam-hen eek baep dai mai krap"},
+    "I see it a bit differently because": {th:"ผมมองต่างออกไปนิดหน่อย เพราะ...", s:"pom mong dtaang-ork-bpai nit-noi proh..."},
+    "Can I get some water?": {th:"ขอไปดื่มน้ำได้ไหมครับ", s:"kaw bpai deum naam dai mai krap"},
+    "Can I use the bathroom?": {th:"ขอไปห้องน้ำได้ไหมครับ", s:"kaw bpai hong-naam dai mai krap"},
+    "I can do the research.": {th:"เราหาข้อมูลได้", s:"rao haa kaw-moon dai"},
+    "Can I help?": {th:"ให้เราช่วยไหม", s:"hai rao chuay mai"},
+    "I don't understand.": {th:"ผมไม่เข้าใจครับ", s:"pom mai kao-jai krap"},
+    "Can you explain?": {th:"ช่วยอธิบายได้ไหมครับ", s:"chuay a-ti-baai dai mai krap"},
+    "Can you help me?": {th:"ช่วยผมหน่อยได้ไหมครับ", s:"chuay pom noi dai mai krap"},
+    "I need one minute.": {th:"ขอเวลาหนึ่งนาทีครับ", s:"kaw we-laa neung naa-tii krap"},
+    "I'm thinking.": {th:"ผมกำลังคิดอยู่ครับ", s:"pom gam-lang kit yuu krap"},
+    "Could you repeat?": {th:"ช่วยพูดอีกครั้งได้ไหมครับ", s:"chuay pood eek krang dai mai krap"},
+    "I need help.": {th:"ผมขอความช่วยเหลือครับ", s:"pom kaw kwaam-chuay-luea krap"},
+    "This is hard for me.": {th:"อันนี้ยากสำหรับผมครับ", s:"an-nii yaak sam-rap pom krap"},
+    "Can you show me the first step?": {th:"ช่วยสอนขั้นแรกให้ผมได้ไหมครับ", s:"chuay sorn kan-raek hai pom dai mai krap"},
+    "I'm trying.": {th:"ผมกำลังพยายามอยู่ครับ", s:"pom gam-lang pa-ya-yaam yuu krap"},
+    "Can you show me how to use the calculator?": {th:"ช่วยสอนใช้เครื่องคิดเลขได้ไหมครับ", s:"chuay sorn chai kreuang-kit-lek dai mai krap"},
+    "Can you show me the steps?": {th:"ช่วยแสดงขั้นตอนให้ผมได้ไหมครับ", s:"chuay sa-daeng kan-dtorn hai pom dai mai krap"},
+    "I need to use the calculator.": {th:"ผมขอใช้เครื่องคิดเลขครับ", s:"pom kaw chai kreuang-kit-lek krap"}
+  };
 
   let state = {
     missions: {},
@@ -3074,11 +3150,16 @@
       wrap.appendChild(t);
     }
     const taId = 'sit-compose-' + (situationIdCounter++);
-    block.items.forEach(text => wrap.appendChild(composeChip(text, taId, 'sos-chip')));
+    block.items.forEach(text => {
+      const key = String(text).trim();
+      const t = PIT_TH[key];
+      if(t) wrap.appendChild(groupCard({en: key, th: t.th, s: t.s}, taId));
+      else wrap.appendChild(composeChip(text, taId, 'sos-chip'));
+    });
     const box = document.createElement('div');
     box.className = 'compose-box sos-compose';
     box.innerHTML = `
-      <textarea id="${taId}" rows="2" placeholder="Tap a line above, then finish it..."></textarea>
+      <textarea id="${taId}" rows="2" placeholder="Tap \u270E on a line above, then finish it..."></textarea>
       <button class="compose-show-btn sos-show-btn">Show full screen</button>`;
     box.querySelector('button').onclick = () => {
       const text = el(taId).value.trim();
@@ -3130,7 +3211,16 @@
     return wrap;
   }
 
+  function buildGotoBlock(block){
+    const b = document.createElement('button');
+    b.className = 'math-btn goto-btn';
+    b.textContent = block.text + ' \u2192';
+    b.onclick = () => goTo(block.go);
+    return b;
+  }
+
   const BLOCK_BUILDERS = {
+    goto: buildGotoBlock,
     brain: buildBrainBlock,
     tryList: buildTryListBlock,
     mission: buildMissionBlock,
@@ -3145,6 +3235,7 @@
     SITUATIONS.forEach(sit => {
       const card = document.createElement('div');
       card.className = 'situation-card';
+      card.dataset.sit = sit.id;
 
       const head = document.createElement('div');
       head.className = 'situation-head';
@@ -3332,7 +3423,7 @@
   }
 
   let timerInterval = null;
-  function showOverlay(text, isSOS){
+  function showOverlay(text, isSOS, timerHint){
     const ov = el('overlay');
     el('ovText').textContent = text;
     ov.style.background = isSOS ? 'var(--rust)' : 'var(--moss)';
@@ -3341,7 +3432,7 @@
     el('ovTimer').textContent = '';
     el('ovSound').textContent = ''; el('ovEn').textContent = '';
     el('ovText').lang = 'en';
-    if(text.toLowerCase().includes('one minute')){
+    if((timerHint || text).toLowerCase().includes('one minute')){
       let secs = 60;
       el('ovTimer').textContent = '0:60';
       timerInterval = setInterval(() => {
@@ -3354,7 +3445,7 @@
   }
   // Big Thai line for classmates: Thai large, how it sounds, then English small.
   function showThaiOverlay(th, sound, en){
-    showOverlay(th, false);
+    showOverlay(th, false, en);
     el('ovText').lang = 'th';
     el('ovSound').textContent = sound || '';
     el('ovEn').textContent = en || '';
@@ -3441,6 +3532,7 @@
 
     const sugCard = el('suggestCard'), misCard = el('missionsCard');
     if(sugCard) sugCard.style.display = state.examMode ? 'none' : '';
+    const stuckCard = el('stuckCard'); if(stuckCard) stuckCard.style.display = state.examMode ? 'none' : '';
     if(misCard) misCard.style.display = state.examMode ? '' : 'none';
 
     renderMissions();
@@ -3477,6 +3569,23 @@
     if(m === 'weird') return ['pit','words','ladder'];
     return ['ladder','say','seen'];
   }
+  function renderStuck(){
+    const list = el('stuckList');
+    if(!list) return;
+    list.innerHTML = '';
+    [
+      {icon:'clock', t:'Too hard? Try 5 minutes', sm:'Timer + one small step', go:{screen:'sos', sit:'quit'}},
+      {icon:'sextant', t:'Maths or calculator stuck?', sm:'Open the Toolbox', go:{screen:'math', math:'calc'}}
+    ].forEach(b => {
+      const btn = document.createElement('button');
+      btn.className = 'stuck-btn';
+      btn.innerHTML = '<div class="row-icon">' + ICONS[b.icon] + '</div><div class="st-t"><span class="st-a"></span><small></small></div><div class="sug-go">\u2192</div>';
+      btn.querySelector('.st-a').textContent = b.t;
+      btn.querySelector('small').textContent = b.sm;
+      btn.onclick = () => goTo(b.go);
+      list.appendChild(btn);
+    });
+  }
   function goTo(spec){
     const nav = document.querySelector('nav.tabbar button[data-screen="' + spec.screen + '"]');
     if(nav) nav.click();
@@ -3490,8 +3599,22 @@
     }
     const m = document.querySelector('main');
     if(m) m.scrollTop = 0;
+    if(spec.sit){
+      const card = document.querySelector('.situation-card[data-sit="' + spec.sit + '"]');
+      if(card){
+        if(!card.classList.contains('open')){
+          const h = card.querySelector('.situation-head');
+          if(h) h.click();
+        }
+        setTimeout(() => {
+          const tgt = card.querySelector('.mission-timer') || card;
+          tgt.scrollIntoView({block: tgt === card ? 'start' : 'center'});
+        }, 60);
+      }
+    }
   }
   function renderSuggestions(){
+    renderStuck();
     const row = el('sitRow'), list = el('sugList'), label = el('sugLabel');
     if(!row || !list) return;
     row.innerHTML = '';
@@ -3564,15 +3687,30 @@
       {id:'mags', name:'Racing mags', price:300}
     ],
     extras: [
-      {id:'flag', name:'Antenna flag', price:80},
-      {id:'rack', name:'Roof rack', price:100},
-      {id:'fog', name:'Fog lamps', price:120},
-      {id:'surf', name:'Surfboard', price:150},
-      {id:'glow', name:'Underglow', price:300}
+      {id:'flag', name:'Antenna flag', price:80, theme:'classic'},
+      {id:'rack', name:'Roof rack', price:100, theme:'classic'},
+      {id:'fog', name:'Fog lamps', price:120, theme:'classic'},
+      {id:'surf', name:'Surfboard', price:150, theme:'classic'},
+      {id:'glow', name:'Underglow', price:300, theme:'classic'},
+      {id:'qblock', name:'Lucky ? block', desc:'Sits on the roof', price:100, theme:'game'},
+      {id:'shroom', name:'Red mushroom', price:80, theme:'game'},
+      {id:'pstar', name:'Power star', price:150, theme:'game'},
+      {id:'ring', name:'Life ring', desc:'On the back', price:80, theme:'ocean'},
+      {id:'funnel', name:'Liner funnel', desc:'Puffs smoke', price:120, theme:'ocean'},
+      {id:'pigeon', name:'Pigeon', desc:'Rides on the roof', price:80, theme:'birds'},
+      {id:'dove', name:'White dove', desc:'Flies above', price:100, theme:'birds'},
+      {id:'snowfl', name:'Snowflake', price:80, theme:'movies'},
+      {id:'snowman', name:'Snowman', price:120, theme:'movies'},
+      {id:'orbs', name:'Feeling orbs', desc:'Five colours', price:150, theme:'movies'},
+      {id:'chef', name:'Chef hat', price:80, theme:'cooking'},
+      {id:'pizza', name:'Pizza slice', price:100, theme:'cooking'},
+      {id:'pan', name:'Frying pan', desc:'With an egg', price:100, theme:'cooking'}
     ]
   };
   const SHOP_CATS = [['restore','Restore'], ['paint','Paint'], ['stripes','Stripes'], ['wheels','Wheels'], ['extras','Extras']];
+  const SHOP_THEMES = [['classic','Classic'], ['game','Game'], ['ocean','Ocean'], ['birds','Birds'], ['movies','Movies'], ['cooking','Cooking']];
   let shopCat = 'restore';
+  let shopTheme = 'classic';
   function shopOwned(it){ return it.price === 0 || !!state.owned[it.id]; }
 
   async function saveCar(){
@@ -3622,7 +3760,21 @@
       n.textContent = 'Remove the rust first (Restore). Then this opens.';
       list.appendChild(n);
     }
-    SHOP[shopCat].forEach(it => {
+    let items = SHOP[shopCat];
+    if(shopCat === 'extras'){
+      const tr = document.createElement('div');
+      tr.className = 'theme-row';
+      SHOP_THEMES.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'shop-cat' + (t[0] === shopTheme ? ' selected' : '');
+        b.textContent = t[1];
+        b.onclick = () => { shopTheme = t[0]; renderShop(); };
+        tr.appendChild(b);
+      });
+      list.appendChild(tr);
+      items = items.filter(x => x.theme === shopTheme);
+    }
+    items.forEach(it => {
       const own = shopOwned(it);
       const row = document.createElement('div');
       row.className = 'shop-row';
