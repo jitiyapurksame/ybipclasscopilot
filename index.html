@@ -1,3 +1,4 @@
+<title>J.J.'s Garage</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:wght@400;700&family=Lexend:wght@400;500;600;700&display=swap');
 
@@ -800,6 +801,28 @@
   .wc-btn{padding:14px 20px; border-radius:14px; border:2px solid rgba(255,255,255,0.5); background:rgba(255,255,255,0.14); color:#fff; font-size:15px; font-weight:700; font-family:'Lexend',sans-serif; cursor:pointer; min-height:52px;}
   .wc-btn:active{background:rgba(255,255,255,0.3);}
   .wc-remove{margin-top:26px; background:none; border:none; color:rgba(255,255,255,0.7); font-size:13px; text-decoration:underline; font-family:'Lexend',sans-serif; cursor:pointer; padding:10px;}
+
+  /* --- Thai sounds (transliteration) --- */
+  .word-sound{font-family:'Space Mono',monospace; font-size:12px; font-weight:400; color:var(--ink-soft); margin-top:3px; letter-spacing:0.01em;}
+  .wc-s{font-family:'Space Mono',monospace; font-size:clamp(17px,5vw,24px); color:#fff; opacity:.92; margin-top:10px; line-height:1.3;}
+  .ov-sound{font-family:'Space Mono',monospace; font-size:clamp(18px,5.4vw,28px); opacity:.92; margin-top:16px; line-height:1.3;}
+  .ov-en{font-size:16px; opacity:.75; margin-top:14px;}
+  /* --- Group work cards with Thai --- */
+  .gw-card{display:flex; align-items:stretch; gap:8px; margin-bottom:10px;}
+  .gw-main{flex:1; min-width:0; background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:13px 15px; cursor:pointer; min-height:64px; transition:transform .08s;}
+  .gw-main:active{transform:scale(0.98);}
+  .gw-en{font-size:15px; font-weight:600;}
+  .gw-th{font-size:17px; font-weight:700; color:var(--moss); margin-top:6px;}
+  .gw-snd{font-family:'Space Mono',monospace; font-size:12px; color:var(--ink-soft); margin-top:3px;}
+  .gw-edit{width:48px; flex-shrink:0; border-radius:14px; border:1.5px solid var(--line); background:var(--card); font-size:18px; color:var(--ink-soft); cursor:pointer; font-family:'Lexend',sans-serif;}
+  .gw-edit:active{background:var(--moss-light);}
+  /* --- Garage suggestions --- */
+  .sug-label{font-size:11px; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; color:var(--ink-soft); margin:12px 0 8px;}
+  .sug-card{display:flex; align-items:center; gap:12px; padding:12px 12px; margin-bottom:10px; min-height:64px; background:var(--card); border:1.5px solid var(--line); border-radius:14px; cursor:pointer; transition:transform .08s;}
+  .sug-card:active{transform:scale(0.98); background:var(--moss-light);}
+  .sug-text{flex:1; min-width:0; font-size:15px; font-weight:700; line-height:1.25;}
+  .sug-tag{display:block; font-family:'Space Mono',monospace; font-size:11px; font-weight:400; color:var(--ink-soft); margin-top:3px;}
+  .sug-go{width:34px; height:34px; border-radius:50%; background:var(--moss); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0;}
 </style>
 
 <div id="app">
@@ -846,7 +869,14 @@
         <span id="examBannerIcon"></span>
         <span>Exam Mode is on. No talking to classmates — raise your hand and wait for an invigilator.</span>
       </div>
-      <div class="card">
+      <div class="card" id="suggestCard">
+        <h2>Try one today</h2>
+        <div class="sub">What is today like? Tap a card to go there. Skip any.</div>
+        <div class="deck-pill-row" id="sitRow"></div>
+        <div class="sug-label" id="sugLabel"></div>
+        <div id="sugList"></div>
+      </div>
+      <div class="card" id="missionsCard" style="display:none;">
         <h2 id="missionsCardTitle">Pit crew checklist</h2>
         <div class="sub" id="missionsCardSub">Tap when done. Skip any.</div>
         <div id="missionList"></div>
@@ -862,7 +892,7 @@
     <section class="screen" id="screen-talk">
       <div class="card">
         <h2>Radio</h2>
-        <div class="sub">Tap a line. It shows full screen.</div>
+        <div class="sub">Tap a line to show it in Thai, full screen. Tap ✎ to build your own.</div>
         <div class="subtab-row">
           <button class="subtab-btn active" data-tab="say">Say This</button>
           <button class="subtab-btn" data-tab="group" id="talkGroupTabBtn">Group Work</button>
@@ -877,7 +907,7 @@
           <div id="grp-moment"></div>
           <div class="phrase-group-title">Finish your sentence</div>
           <div class="compose-box">
-            <textarea id="sayCompose" rows="3" placeholder="Tap a starter above, then type the rest of your idea here..."></textarea>
+            <textarea id="sayCompose" rows="3" placeholder="Tap ✎ on a starter above, then type the rest of your idea here..."></textarea>
             <button id="sayShowBtn" class="compose-show-btn">Show full screen</button>
           </div>
         </div>
@@ -886,7 +916,7 @@
           <div id="groupSteps"></div>
           <div class="phrase-group-title">Add your own details</div>
           <div class="compose-box">
-            <textarea id="groupCompose" rows="3" placeholder="Tap a line above, then finish it — e.g. I can write about..."></textarea>
+            <textarea id="groupCompose" rows="3" placeholder="Tap ✎ on a line above, then finish it — e.g. I can write about..."></textarea>
             <button id="groupShowBtn" class="compose-show-btn">Show full screen</button>
           </div>
         </div>
@@ -1103,7 +1133,7 @@
       <div class="math-panel" id="math-words">
         <div class="card">
           <h2>Words</h2>
-          <div class="sub">Tap a word. See it in English and Thai.</div>
+          <div class="sub">Tap a word. English, Thai, and how Thai sounds (small letters).</div>
           <input type="search" id="wordSearch" class="word-search" placeholder="Find a word (English or ไทย)">
           <div class="subtab-row" id="wordSets"></div>
           <div id="wordBody"></div>
@@ -1238,12 +1268,15 @@
       <svg viewBox="0 0 24 24" width="20" height="20" stroke="white" fill="none" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </div>
     <div class="ov-text" id="ovText"></div>
+    <div class="ov-sound" id="ovSound"></div>
+    <div class="ov-en" id="ovEn"></div>
     <div class="ov-timer" id="ovTimer"></div>
     <div class="ov-hint">Tap anywhere to close</div>
   <div id="wordCard">
     <div class="wc-close" id="wcClose"><svg viewBox="0 0 24 24" width="20" height="20" stroke="white" fill="none" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
     <div class="wc-a" id="wcA"></div>
     <div class="wc-b" id="wcB"></div>
+    <div class="wc-s" id="wcS"></div>
     <div class="wc-btns" id="wcBtns"></div>
     <button class="wc-remove" id="wcRemove" style="display:none;">Remove this word</button>
   </div>
@@ -1251,7 +1284,7 @@
 
 <script>
 (function(){
-  const APP_VERSION = '2026-11-02.1';
+  const APP_VERSION = '2026-11-03.2';
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 
   // Clean stroke-line icon builder — blueprint style, matches the
@@ -2387,6 +2420,7 @@
         state.deckMood = btn.dataset.mood;
         updateDeckPills();
         renderShipScene();
+        renderSuggestions();
         await saveJSON(todayKey('deck-mood'), {v: state.deckMood});
         if(!state.moodXPGiven){
           state.moodXPGiven = true;
@@ -2400,6 +2434,7 @@
         state.deckEnergy = btn.dataset.energy;
         updateDeckPills();
         renderShipScene();
+        renderSuggestions();
         await saveJSON(todayKey('deck-energy'), {v: state.deckEnergy});
         if(!state.energyXPGiven){
           state.energyXPGiven = true;
@@ -2508,10 +2543,19 @@
     {n:7, label:'Explain to class', desc:"Explain something to the whole class.", xp:25, icon:'megaphone'}
   ];
 
+  // Say This lines: English + Thai + how it sounds. Thai written by Claude: a Thai reader should check it.
   const SAY_GROUPS = {
-    start: ["I think...", "Maybe we could...", "I have another idea."],
-    respond: ["Good idea.", "That's interesting."],
-    moment: ["I'm not sure.", "Can you repeat that?", "Can you explain that again?"]
+    start: [
+      {en:"I think...", th:"เราคิดว่า...", s:"rao kit-waa..."},
+      {en:"Maybe we could...", th:"บางทีเราอาจจะ...", s:"baang-tii rao aat-ja..."},
+      {en:"I have another idea.", th:"เรามีอีกไอเดีย", s:"rao mii eek ai-dia"}],
+    respond: [
+      {en:"Good idea.", th:"ไอเดียดีนะ", s:"ai-dia dii na"},
+      {en:"That's interesting.", th:"น่าสนใจนะ", s:"naa-son-jai na"}],
+    moment: [
+      {en:"I'm not sure.", th:"เราไม่แน่ใจ", s:"rao mai nae-jai"},
+      {en:"Can you repeat that?", th:"พูดอีกครั้งได้ไหม", s:"pood eek krang dai mai"},
+      {en:"Can you explain that again?", th:"อธิบายอีกครั้งได้ไหม", s:"a-ti-baai eek krang dai mai"}]
   };
   const SAY_GROUP_ICONS = {start:'idea', respond:'agree', moment:'pause'};
   const SAY_GROUP_LABELS = {start:'Start talking', respond:'Respond to someone', moment:'Need a moment'};
@@ -2519,17 +2563,33 @@
   // Exam Mode versions — no talking to classmates during an exam, only
   // raising your hand for an invigilator, so the phrasing and headings change.
   const EXAM_SAY_GROUPS = {
-    start: ["I have a question.", "I need more paper.", "I need the toilet."],
-    respond: ["Yes, I'm ready.", "I'm still working."],
-    moment: ["Can you repeat the instructions?", "I need a moment."]
+    start: [
+      {en:"I have a question.", th:"ผมมีคำถามครับ", s:"pom mii kam-taam krap"},
+      {en:"I need more paper.", th:"ผมขอกระดาษเพิ่มครับ", s:"pom kaw gra-daat perm krap"},
+      {en:"I need the toilet.", th:"ผมขอไปห้องน้ำครับ", s:"pom kaw bpai hong-naam krap"}],
+    respond: [
+      {en:"Yes, I'm ready.", th:"ครับ ผมพร้อมแล้ว", s:"krap pom prom laeo"},
+      {en:"I'm still working.", th:"ผมยังทำอยู่ครับ", s:"pom yang tam yuu krap"}],
+    moment: [
+      {en:"Can you repeat the instructions?", th:"ช่วยพูดคำสั่งอีกครั้งได้ไหมครับ", s:"chuay pood kam-sang eek krang dai mai krap"},
+      {en:"I need a moment.", th:"ขอเวลาสักครู่ครับ", s:"kaw we-laa sak-kruu krap"}]
   };
   const EXAM_SAY_GROUP_LABELS = {start:'Raise your hand and say', respond:'When the invigilator asks', moment:'While you wait'};
 
+  // Group work lines. Classmates are mostly Thai, so every line has Thai + how it sounds.
+  // Thai wording written by Claude: a Thai reader should check it.
   const GROUP_STEPS = [
-    {en:"Starting", line:"What should I do?"},
-    {en:"Dividing jobs", options:["I can do research.", "I can write.", "I can present.", "I can organize."]},
-    {en:"When you're done", line:"I'm finished."},
-    {en:"Before you wrap up", line:"Anything else?"}
+    {en:"Starting", lines:[
+      {en:"What should I do?", th:"เราต้องทำอะไรบ้าง", s:"rao dtong tam a-rai baang"}]},
+    {en:"Dividing jobs", hint:"Pick the job that fits you:", lines:[
+      {en:"I can do research.", th:"เราหาข้อมูลได้", s:"rao haa kaw-moon dai"},
+      {en:"I can write.", th:"เราเขียนได้", s:"rao kian dai"},
+      {en:"I can present.", th:"เรานำเสนอได้", s:"rao nam-sa-nuh dai"},
+      {en:"I can organize.", th:"เราจัดระเบียบได้", s:"rao jat ra-biap dai"}]},
+    {en:"When you're done", lines:[
+      {en:"I'm finished.", th:"เราทำเสร็จแล้ว", s:"rao tam set laeo"}]},
+    {en:"Before you wrap up", lines:[
+      {en:"Anything else?", th:"มีอะไรอีกไหม", s:"mii a-rai eek mai"}]}
   ];
 
   const CHECK_ITEMS = [
@@ -2660,6 +2720,8 @@
     deckMood: 'sunny',
     deckEnergy: 'med',
     missionsXPGiven: {},
+    todaySit: '',
+    sugXPGiven: {},
     checksXPGiven: {},
     sosXPGiven: false,
     moodXPGiven: false,
@@ -2780,7 +2842,7 @@
       titleEl.innerHTML = ICONS[SAY_GROUP_ICONS[g]] + '<span>' + labels[g] + '</span>';
       const wrap = el('grp-' + g);
       wrap.innerHTML = '';
-      groups[g].forEach(t => wrap.appendChild(composeChip(t, 'sayCompose')));
+      groups[g].forEach(l => wrap.appendChild(groupCard(l, 'sayCompose')));
     });
     el('sayShowBtn').onclick = () => {
       const text = el('sayCompose').value.trim();
@@ -2788,23 +2850,49 @@
     };
   }
 
+  function groupCard(l, boxId){
+    const card = document.createElement('div');
+    card.className = 'gw-card';
+    const main = document.createElement('div');
+    main.className = 'gw-main';
+    main.innerHTML = '<div class="gw-en"></div><div class="gw-th" lang="th"></div><div class="gw-snd"></div>';
+    main.querySelector('.gw-en').textContent = l.en;
+    main.querySelector('.gw-th').textContent = l.th;
+    main.querySelector('.gw-snd').textContent = l.s;
+    main.onclick = () => showThaiOverlay(l.th, l.s, l.en);
+    const edit = document.createElement('button');
+    edit.className = 'gw-edit';
+    edit.textContent = '\u270E';
+    edit.title = 'Use in my own sentence';
+    edit.onclick = () => {
+      const box = el(boxId || 'groupCompose');
+      box.value = l.en + ' ';
+      box.focus();
+      box.selectionStart = box.selectionEnd = box.value.length;
+    };
+    card.appendChild(main); card.appendChild(edit);
+    return card;
+  }
+
   function renderGroupSteps(){
     const wrap = el('groupSteps');
     wrap.innerHTML = '';
+    const intro = document.createElement('div');
+    intro.style.cssText = 'font-size:12px; color:var(--ink-soft); margin-bottom:10px;';
+    intro.textContent = 'Tap a line to show it in Thai, full screen. Tap \u270E to build your own.';
+    wrap.appendChild(intro);
     GROUP_STEPS.forEach((s, i) => {
       const card = document.createElement('div');
       card.className = 'step-card';
       card.innerHTML = `<div class="step-num">${i+1}</div><div class="step-body"><div class="step-th">${s.en}</div></div>`;
       const body = card.querySelector('.step-body');
-      if(s.options){
+      if(s.hint){
         const hint = document.createElement('div');
         hint.style.cssText = 'font-size:12px; color:var(--ink-soft); margin-bottom:8px;';
-        hint.textContent = 'Pick the job that fits you:';
+        hint.textContent = s.hint;
         body.appendChild(hint);
-        s.options.forEach(opt => body.appendChild(composeChip(opt, 'groupCompose')));
-      } else {
-        body.appendChild(composeChip(s.line, 'groupCompose'));
       }
+      s.lines.forEach(l => body.appendChild(groupCard(l, 'groupCompose')));
       wrap.appendChild(card);
     });
     const done = document.createElement('div');
@@ -3251,6 +3339,8 @@
     ov.classList.add('show');
     clearInterval(timerInterval);
     el('ovTimer').textContent = '';
+    el('ovSound').textContent = ''; el('ovEn').textContent = '';
+    el('ovText').lang = 'en';
     if(text.toLowerCase().includes('one minute')){
       let secs = 60;
       el('ovTimer').textContent = '0:60';
@@ -3261,6 +3351,13 @@
         if(secs <= 0){ clearInterval(timerInterval); el('ovTimer').textContent = "Time's up"; }
       }, 1000);
     }
+  }
+  // Big Thai line for classmates: Thai large, how it sounds, then English small.
+  function showThaiOverlay(th, sound, en){
+    showOverlay(th, false);
+    el('ovText').lang = 'th';
+    el('ovSound').textContent = sound || '';
+    el('ovEn').textContent = en || '';
   }
   function hideOverlay(){
     el('overlay').classList.remove('show');
@@ -3342,10 +3439,98 @@
     if(checkCardSub) checkCardSub.textContent = state.examMode ? "One quick way to check how the exam's going." : "Two quick checks for today.";
     if(visSub) visSub.textContent = state.examMode ? 'Five habits worth trying during the exam. Tick when done.' : 'Five ways to be seen today. Tick when done.';
 
+    const sugCard = el('suggestCard'), misCard = el('missionsCard');
+    if(sugCard) sugCard.style.display = state.examMode ? 'none' : '';
+    if(misCard) misCard.style.display = state.examMode ? '' : 'none';
+
     renderMissions();
+    renderSuggestions();
     renderSay();
     renderChecks();
     renderShipScene();
+  }
+
+  /* ===== GARAGE SUGGESTIONS ===== */
+  // Replaces the old pit crew checklist (normal days). Cards link into other tabs.
+  // No XP here on purpose: it is a signpost, not a task list. Race Day keeps its checklist.
+  const SUG_TARGETS = {
+    ladder: {icon:'stairs', text:'Pick one ladder step to try', tag:'Dashboard \u00b7 Ladder', go:{screen:'check', sub:'ladder'}},
+    seen:   {icon:'eye', text:'Pick one way to be seen', tag:'Dashboard \u00b7 Visibility', go:{screen:'check', sub:'visibility'}},
+    say:    {icon:'speech', text:'Grab one line to say', tag:'Radio \u00b7 Say This', go:{screen:'talk', sub:'say'}},
+    group:  {icon:'friends', text:'Show a group work line in Thai', tag:'Radio \u00b7 Group Work', go:{screen:'talk', sub:'group'}},
+    words:  {icon:'book', text:'Look up a word', tag:'Toolbox \u00b7 Words', go:{screen:'math', math:'words'}},
+    tools:  {icon:'sextant', text:'Open a maths tool', tag:'Toolbox', go:{screen:'math', math:'cross'}},
+    pit:    {icon:'ring', text:'Check your engine light', tag:'Pit Stop', go:{screen:'sos'}},
+    board:  {icon:'bell', text:'Add a reminder', tag:'Pit Board', go:{screen:'remind'}}
+  };
+  const TODAY_SITS = [
+    {id:'talk',  label:'\ud83d\udcac Need to talk',        picks:['say','ladder','seen']},
+    {id:'group', label:'\ud83e\udd1d Group work',          picks:['group','say','words']},
+    {id:'words', label:"\ud83d\udd24 Words I don't know",  picks:['words','say','board']},
+    {id:'loud',  label:'\ud83c\udf00 Brain is loud',       picks:['pit','say','words']},
+    {id:'test',  label:'\ud83d\udcdd Test or homework',    picks:['board','words','tools']}
+  ];
+  // When no situation is picked, use the mood + energy sky he already chose.
+  function defaultSugPicks(){
+    const m = state.deckMood, e = state.deckEnergy;
+    if(m === 'stormy' || m === 'rainy' || e === 'empty' || e === 'low') return ['pit','say','words'];
+    if(m === 'weird') return ['pit','words','ladder'];
+    return ['ladder','say','seen'];
+  }
+  function goTo(spec){
+    const nav = document.querySelector('nav.tabbar button[data-screen="' + spec.screen + '"]');
+    if(nav) nav.click();
+    if(spec.sub){
+      const b = document.querySelector('#screen-' + spec.screen + ' .subtab-btn[data-tab="' + spec.sub + '"]');
+      if(b) b.click();
+    }
+    if(spec.math){
+      const b = document.querySelector('.math-subtab[data-math="' + spec.math + '"]');
+      if(b) b.click();
+    }
+    const m = document.querySelector('main');
+    if(m) m.scrollTop = 0;
+  }
+  function renderSuggestions(){
+    const row = el('sitRow'), list = el('sugList'), label = el('sugLabel');
+    if(!row || !list) return;
+    row.innerHTML = '';
+    TODAY_SITS.forEach(s => {
+      const b = document.createElement('button');
+      b.className = 'deck-pill' + (state.todaySit === s.id ? ' selected' : '');
+      b.textContent = s.label;
+      b.onclick = async () => {
+        state.todaySit = (state.todaySit === s.id) ? '' : s.id;
+        await saveJSON(todayKey('today-sit'), {v: state.todaySit});
+        renderSuggestions();
+      };
+      row.appendChild(b);
+    });
+    const sit = TODAY_SITS.find(s => s.id === state.todaySit);
+    const picks = sit ? sit.picks : defaultSugPicks();
+    label.textContent = sit ? 'Try one of these' : 'Try one of these (based on your sky)';
+    list.innerHTML = '';
+    picks.forEach(id => {
+      const t = SUG_TARGETS[id];
+      const card = document.createElement('div');
+      card.className = 'sug-card';
+      card.innerHTML = '<div class="row-icon">' + ICONS[t.icon] + '</div>' +
+        '<div class="sug-text"><span class="sug-t"></span><span class="sug-tag"></span></div>' +
+        '<div class="sug-go">\u2192</div>';
+      card.querySelector('.sug-t').textContent = t.text;
+      card.querySelector('.sug-tag').textContent = t.tag;
+      card.onclick = async () => {
+        // +5 XP the first time each suggestion is used today (max once per card per day).
+        const first = !state.sugXPGiven[id];
+        if(first){ state.sugXPGiven[id] = true; popFloatXP(card, 5); }
+        goTo(t.go);
+        if(first){
+          await saveJSON(todayKey('sug-xp'), state.sugXPGiven);
+          await adjustXP(5);
+        }
+      };
+      list.appendChild(card);
+    });
   }
 
   const SHOP = {
@@ -3561,6 +3746,120 @@
       {e:'❓', t:'Question words', w:[['Calculate','คำนวณ'],['State','ระบุ'],['Suggest','เสนอแนะ'],['Justify','ให้เหตุผลสนับสนุน'],['Show your working','แสดงวิธีทำ']]}
     ]}
   ];
+  // How each Thai word sounds, in plain English letters. No tone marks (keeps it easy to read).
+  // Approximate. A Thai reader should check these.
+  const SOUND = {
+    'เปิดหนังสือ':'bpert nang-sue',
+    'ทำงานเป็นคู่':'tam-ngaan bpen koo',
+    'ทำงานเป็นกลุ่ม':'tam-ngaan bpen glum',
+    'ยกมือ':'yok mue',
+    'ตั้งใจฟัง':'dtang-jai fang',
+    'อภิปราย':'a-pi-bpraai',
+    'อธิบาย':'a-ti-baai',
+    'เปรียบเทียบ':'bpriap-tiap',
+    'บรรยาย':'ban-yaai',
+    'ทำนาย':'tam-naai',
+    'หลักฐาน':'lak-taan',
+    'ความคิดเห็น':'kwaam-kit-hen',
+    'เหตุผล':'het-pon',
+    'ตัวอย่าง':'dtua-yaang',
+    'ข้อสรุป':'kaw-sa-rup',
+    'งานที่ได้รับมอบหมาย':'ngaan tii dai-rap mop-maai',
+    'บทบาท':'bot-baat',
+    'นำเสนอ':'nam-sa-nuh',
+    'กำหนดส่ง':'gam-not song',
+    'ข้อเสนอแนะ':'kaw-sa-nuh-nae',
+    'ผมไม่เข้าใจครับ':'pom mai kao-jai krap',
+    'ช่วยอธิบายได้ไหมครับ':'chuay a-ti-baai dai mai krap',
+    'พูดอีกครั้งได้ไหมครับ':'pood eek krang dai mai krap',
+    'ขอเวลาสักหนึ่งนาทีครับ':'kaw we-laa sak nueng naa-tii krap',
+    'ขอไปดื่มน้ำได้ไหมครับ':'kaw bpai deum naam dai mai krap',
+    'ตัวอักษร':'dtua ak-sorn',
+    'พยัญชนะ':'pa-yan-cha-na',
+    'สระ':'sa-ra',
+    'วรรณยุกต์':'wan-na-yuk',
+    'ตัวสะกด':'dtua sa-gop',
+    'คำนาม':'kam naam',
+    'คำกริยา':'kam gri-yaa',
+    'คำคุณศัพท์':'kam kun-na-sap',
+    'คำกริยาวิเศษณ์':'kam gri-yaa wi-set',
+    'คำสรรพนาม':'kam sap-pa-naam',
+    'ประโยค':'bpra-yok',
+    'ย่อหน้า':'yaw-naa',
+    'เรียงความ':'riang-kwaam',
+    'บทกวี':'bot-ga-wii',
+    'เรื่องสั้น':'rueang-san',
+    'ความหมาย':'kwaam-maai',
+    'การสะกดคำ':'gaan sa-got kam',
+    'เขียนตามคำบอก':'kian dtaam kam-bok',
+    'คำตรงข้าม':'kam dtrong-kaam',
+    'คำที่มีความหมายเหมือนกัน':'kam tii mii kwaam-maai muean-gan',
+    'เศษส่วน':'set-suan',
+    'ตัวเศษ':'dtua set',
+    'ตัวส่วน':'dtua suan',
+    'ทศนิยม':'top-sa-ni-yom',
+    'ร้อยละ':'roi-la',
+    'ผลบวก':'pon buak',
+    'ผลต่าง':'pon dtaang',
+    'ผลคูณ':'pon kuun',
+    'ผลหาร':'pon haan',
+    'เศษ':'set',
+    'มุม':'mum',
+    'เส้นรอบรูป':'sen-rop-ruup',
+    'พื้นที่':'peun-tii',
+    'ปริมาตร':'bpa-ri-maat',
+    'เส้นผ่านศูนย์กลาง':'sen-paan-suun-glaang',
+    'สมการ':'sa-ma-gaan',
+    'ตัวแปร':'dtua-bpraae',
+    'จำนวนเฉพาะ':'jam-nuan cha-po',
+    'ตัวประกอบ':'dtua bpra-gop',
+    'พหุคูณ':'pa-hu-kuun',
+    'ค่าเฉลี่ย':'kaa cha-lia',
+    'มัธยฐาน':'mat-ta-ya-taan',
+    'ฐานนิยม':'taan-ni-yom',
+    'พิสัย':'pi-sai',
+    'ความน่าจะเป็น':'kwaam naa-ja-bpen',
+    'อะตอม':'a-dtom',
+    'ธาตุ':'tat',
+    'สารประกอบ':'saan bpra-gop',
+    'สารผสม':'saan pa-som',
+    'โมเลกุล':'moh-le-gun',
+    'กรด':'grot',
+    'ด่าง':'daang',
+    'สารละลาย':'saan la-laai',
+    'ปฏิกิริยา':'bpa-dti-gi-ri-yaa',
+    'ตารางธาตุ':'dtaa-raang-tat',
+    'นิวเคลียส':'niu-klia-s',
+    'โปรตอน':'bproh-dton',
+    'นิวตรอน':'niu-dtron',
+    'อิเล็กตรอน':'i-lek-dtron',
+    'ดาวเคราะห์':'daao-kro',
+    'ดาวฤกษ์':'daao-reuk',
+    'ดวงจันทร์':'duang-jan',
+    'กาแล็กซี':'gaa-lek-sii',
+    'ระบบสุริยะ':'ra-bop su-ri-ya',
+    'วงโคจร':'wong-koh-jon',
+    'แรงโน้มถ่วง':'raeng-nohm-tuang',
+    'ดาวหาง':'daao-haang',
+    'ดาวเคราะห์น้อย':'daao-kro noi',
+    'ปีแสง':'bpii-saeng',
+    'กล้องโทรทรรศน์':'glong too-ra-tat',
+    'หลุมดำ':'lum dam',
+    'ดาวตก':'daao dtok',
+    'อุกกาบาต':'ook-gaa-baat',
+    'คราส':'kraat',
+    'ผู้คุมสอบ':'pu-kum-sop',
+    'กระดาษคำตอบ':'gra-daat kam-dtop',
+    'พลิกหน้ากระดาษ':'plik naa gra-daat',
+    'หมดเวลา':'mot we-laa',
+    'หยุดเขียน':'yut kian',
+    'คำนวณ':'kam-nuan',
+    'ระบุ':'ra-bu',
+    'เสนอแนะ':'sa-nuh-nae',
+    'ให้เหตุผลสนับสนุน':'hai het-pon sa-nap-sa-nun',
+    'แสดงวิธีทำ':'sa-daeng wi-tii tam'
+  };
+  function soundOf(th, own){ return own || SOUND[th] || ''; }
   const MINE_SET = {id:'mine', label:'My words', lead:'en'};
   const wordsState = {setId:'talk', openGroup:0, mine:[], query:''};
 
@@ -3574,13 +3873,18 @@
     }catch(e){}
   }
 
-  function openWordCard(en, th, lead, mineId){
+  function openWordCard(en, th, lead, mineId, own){
     const first = (lead === 'th' && th) ? th : (en || th);
     const second = (first === th) ? en : th;
     const aIsTh = first === th;
     const a = el('wcA'), b = el('wcB');
     a.textContent = first || ''; a.lang = aIsTh ? 'th' : 'en';
     b.textContent = second || ''; b.lang = aIsTh ? 'en' : 'th';
+    const sEl = el('wcS');
+    const snd = soundOf(th, own);
+    sEl.textContent = snd;
+    sEl.style.display = snd ? '' : 'none';
+    (aIsTh ? a : b).after(sEl);
     const btns = el('wcBtns');
     btns.innerHTML = '';
     if('speechSynthesis' in window){
@@ -3611,18 +3915,24 @@
     try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
   }
 
-  function wordRow(en, th, lead, mineId){
+  function wordRow(en, th, lead, mineId, own){
     const row = document.createElement('div');
     row.className = 'word-row';
     const useTh = (lead === 'th' && th) || !en;
+    const snd = soundOf(th, own);
     const main = document.createElement('div');
     main.className = 'word-main';
     const alt = document.createElement('div');
     alt.className = 'word-alt';
     main.textContent = useTh ? th : en; main.lang = useTh ? 'th' : 'en';
     alt.textContent = (useTh ? en : th) || ''; alt.lang = useTh ? 'en' : 'th';
+    if(snd){
+      const s = document.createElement('div');
+      s.className = 'word-sound'; s.lang = 'en'; s.textContent = snd;
+      (useTh ? main : alt).appendChild(s);
+    }
     row.appendChild(main); row.appendChild(alt);
-    row.onclick = () => openWordCard(en, th, lead, mineId);
+    row.onclick = () => openWordCard(en, th, lead, mineId, own);
     return row;
   }
 
@@ -3646,14 +3956,14 @@
     if(q){
       const hits = [];
       WORD_SETS.forEach(set => set.groups.forEach(g => g.w.forEach(w => {
-        if(w[0].toLowerCase().includes(q) || w[1].includes(q)) hits.push({en:w[0], th:w[1], lead:set.lead});
+        if(w[0].toLowerCase().includes(q) || w[1].includes(q) || soundOf(w[1]).toLowerCase().includes(q)) hits.push({en:w[0], th:w[1], lead:set.lead});
       })));
       wordsState.mine.forEach(w => {
-        if((w.en||'').toLowerCase().includes(q) || (w.th||'').includes(q)) hits.push({en:w.en, th:w.th, lead:'en', mineId:w.id});
+        if((w.en||'').toLowerCase().includes(q) || (w.th||'').includes(q) || (w.sound||'').toLowerCase().includes(q)) hits.push({en:w.en, th:w.th, lead:'en', mineId:w.id, own:w.sound});
       });
       if(!hits.length){ body.innerHTML = '<div class="word-empty">No match. Add it in My words.</div>'; return; }
       const wrap = document.createElement('div');
-      hits.slice(0, 8).forEach(h => wrap.appendChild(wordRow(h.en, h.th, h.lead, h.mineId)));
+      hits.slice(0, 8).forEach(h => wrap.appendChild(wordRow(h.en, h.th, h.lead, h.mineId, h.own)));
       body.appendChild(wrap);
       return;
     }
@@ -3663,13 +3973,15 @@
       form.className = 'word-add';
       form.innerHTML = '<input type="text" id="mwEn" placeholder="English word" autocomplete="off" autocapitalize="off">' +
         '<input type="text" id="mwTh" lang="th" placeholder="ไทย" autocomplete="off">' +
+        '<input type="text" id="mwSnd" placeholder="How it sounds (optional)" autocomplete="off" autocapitalize="off">' +
         '<button class="math-btn" id="mwAdd">Add word</button>';
       body.appendChild(form);
       form.querySelector('#mwAdd').onclick = async () => {
         const en = form.querySelector('#mwEn').value.trim();
         const th = form.querySelector('#mwTh').value.trim();
+        const sound = form.querySelector('#mwSnd').value.trim();
         if(!en && !th) return;
-        wordsState.mine.unshift({id:'w' + Date.now(), en, th});
+        wordsState.mine.unshift({id:'w' + Date.now(), en, th, sound});
         await saveJSON('my-words', wordsState.mine);
         renderWords();
       };
@@ -3677,7 +3989,7 @@
       if(!wordsState.mine.length){
         list.innerHTML = '<div class="word-empty">Your own words go here. Add one you hear in class.</div>';
       } else {
-        wordsState.mine.forEach(w => list.appendChild(wordRow(w.en, w.th, 'en', w.id)));
+        wordsState.mine.forEach(w => list.appendChild(wordRow(w.en, w.th, 'en', w.id, w.sound)));
       }
       body.appendChild(list);
       return;
@@ -3769,6 +4081,9 @@
     state.moodXPGiven = !!moodXP.v;
     const energyXP = await loadJSON(todayKey('energy-xp'), {v:false});
     state.energyXPGiven = !!energyXP.v;
+    const todaySit = await loadJSON(todayKey('today-sit'), {v:''});
+    state.todaySit = todaySit.v || '';
+    state.sugXPGiven = await loadJSON(todayKey('sug-xp'), {});
     renderShipScene();
     updateDeckPills();
     wireDeckControls();
