@@ -726,6 +726,34 @@
     0%{transform:scaleX(1);} 50%{transform:scaleX(0.15);} 100%{transform:scaleX(1);}
   }
 
+
+  /* --- OceanNote help (Pit Stop): one-step-at-a-time cards --- */
+  .ocean-link{display:inline-block; text-decoration:none; margin:0 0 12px; font-size:13px; padding:10px 14px;}
+  .steps-wrap{margin-bottom:6px;}
+  .steps-dots{display:flex; gap:6px; margin:4px 0 12px;}
+  .step-dot{flex:1; height:6px; border-radius:3px; background:var(--line);}
+  .step-dot.past{background:var(--moss);}
+  .step-dot.on{background:var(--amber);}
+  .step-big{background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px 14px; text-align:center;}
+  .step-count{font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:10px;}
+  .step-icon{width:52px; height:52px; margin:0 auto 10px; border-radius:50%; background:var(--amber-light); display:flex; align-items:center; justify-content:center;}
+  .step-icon svg{width:28px; height:28px;}
+  .step-text{font-size:19px; line-height:1.4; font-weight:600; color:var(--ink);}
+  .step-text b{color:var(--moss);}
+  .step-warn{margin-top:12px; padding:9px 11px; border-radius:10px; background:var(--rust-light); border:1px solid rgba(214,40,40,0.4); font-size:13px; font-weight:600; color:var(--ink);}
+  .step-nav{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .step-nav .math-btn{flex:1 1 auto; padding:14px 12px; font-size:14.5px;}
+  .step-nav .step-back{flex:0 0 auto;}
+  .on-note{font-size:12.5px; color:var(--ink-soft); line-height:1.45; margin-top:12px;}
+  .fix-answer{font-size:15px; line-height:1.5; color:var(--ink); font-weight:500;}
+  .fix-answer b{color:var(--moss);}
+  .fix-answer .math-btn{margin-top:10px;}
+  .hand-in-hint{display:flex; align-items:center; gap:10px; margin-top:10px; padding:12px; background:var(--amber-light); border:1.5px dashed var(--amber); border-radius:12px; cursor:pointer; width:100%; font-family:'Lexend',sans-serif; text-align:left; color:var(--ink);}
+  .hand-in-hint:active{transform:scale(0.98);}
+  .hand-in-hint svg{width:24px; height:24px; flex-shrink:0;}
+  .hand-in-hint .hi-t{flex:1; font-size:13.5px; font-weight:700; line-height:1.3;}
+  .hand-in-hint .hi-t small{display:block; font-weight:500; color:var(--ink-soft); font-size:12px; margin-top:2px;}
+
   /* --- Fullscreen phrase overlay --- */
   #overlay{
     position:absolute; inset:0; z-index:50;
@@ -1299,7 +1327,7 @@
 
 <script>
 (function(){
-  const APP_VERSION = '2026-11-03.3';
+  const APP_VERSION = '2026-11-07.5';
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 
   // Clean stroke-line icon builder — blueprint style, matches the
@@ -2107,6 +2135,24 @@
     if(isNaN(d)) return dateStr;
     return d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
   }
+
+  // Hand-in nudge: when he has an unfinished reminder that looks like work to
+  // hand in (presentation, group work, or homework / write / photo / Teams),
+  // show one button that opens the OceanNote hand-in steps in Pit Stop.
+  // Signpost only: no XP, nothing stored.
+  function isHandInReminder(r){
+    if(r.done) return false;
+    if(r.type === 'presentation' || r.type === 'group') return true;
+    return /homework|write|photo|teams|assignment|hand in|submit/i.test(r.what || '');
+  }
+  function makeHandInHint(){
+    const b = document.createElement('button');
+    b.className = 'hand-in-hint';
+    b.innerHTML = ICONS.finish + '<div class="hi-t">Handing something in on Teams?<small>Tap for the steps</small></div><div class="sug-go">\u2192</div>';
+    b.onclick = () => goTo({screen:'sos', sit:'on-save'});
+    return b;
+  }
+
   async function saveReminders(){
     await saveJSON('reminders', state.reminders);
   }
@@ -2148,6 +2194,7 @@
       };
       wrap.appendChild(row);
     });
+    if(list.some(isHandInReminder)) wrap.appendChild(makeHandInHint());
     renderTodayReminders();
   }
 
@@ -2194,6 +2241,7 @@
       more.textContent = '+' + (active.length - showCount) + ' more — see the Remind tab';
       wrap.appendChild(more);
     }
+    if(active.some(isHandInReminder)) wrap.appendChild(makeHandInHint());
   }
 
   function initReminders(){
@@ -2752,6 +2800,157 @@
     }
   ];
 
+  // OceanNote help: static, tap-through cards that sit at the top of Pit Stop.
+  // Content comes from OceanNote_Student_Guide.md (Sea Trials 48, Nov 2026).
+  // noReward: opening these gives no XP and does not count for the Pit Stop
+  // badge, so the badge and the once-a-day XP stay about asking for help.
+  // The guide's Teams button names were taken from a phone: check on the iPad.
+  const OCEAN_URL = 'https://oceannotes.vercel.app/';
+  const OCEAN_SITUATIONS = [
+    {
+      id:'on-start', icon:'flag', group:'ocean', noReward:true,
+      label:"I need to start my work in OceanNote",
+      blocks:[
+        {type:'steps', link:true, steps:[
+          {icon:'flag', text:"Open OceanNote. Tap <b>Start a voyage</b>."},
+          {icon:'book', text:"Tap your <b>subject</b>."},
+          {icon:'marker', text:"Tap a <b>paper</b>.", warn:"Worksheet from the teacher? Tap <b>Upload a worksheet</b> instead."},
+          {icon:'eye', text:"Tap <b>Heading</b>. Check your <b>name, No., date</b>."},
+          {icon:'marker', text:"Write <b>one line</b>. That is the start."}
+        ]}
+      ]
+    },
+    {
+      id:'on-stuck', icon:'question', group:'ocean', noReward:true,
+      label:"I'm stuck on a question in OceanNote",
+      blocks:[
+        {type:'steps', link:true, steps:[
+          {icon:'ring', text:"Tap the red <b>I'm stuck</b> button."},
+          {icon:'flag', text:"Do <b>one</b> of the 5 small steps."},
+          {icon:'idea', text:"Still stuck? Tap <b>Show an example</b>."},
+          {icon:'speech', text:"Still stuck? Ask your teacher. That is a good move too."}
+        ]},
+        {type:'note', text:"I'm stuck gives small steps. It never gives the answers."}
+      ]
+    },
+    {
+      id:'on-fix', icon:'engine', group:'ocean', noReward:true,
+      label:"OceanNote looks or acts strange",
+      blocks:[
+        {type:'fixes', title:'Tap what is happening', link:true, items:[
+          {q:"My writing is too big", a:"Pen &rarr; <b>Tiny</b> or <b>Fine</b>. Need more room? <b>Zoom &rarr; 150%</b>."},
+          {q:"I can't see the whole page", a:"<b>Zoom &rarr; Fit</b>."},
+          {q:"I can't reach the edge", a:"Drag the <b>brass bars</b> on the right and bottom. Or tap <b>Pan</b>."},
+          {q:"The whole app looks too big", a:"Tap <b>Fix view</b>. Still big? Close the tab. Open the app again."},
+          {q:"My tools are gone", a:"Tap <b>&#9650; Tools</b>. Or tap <b>Exit focus</b>."},
+          {q:"My eraser is too big", a:"Eraser &rarr; <b>Tiny</b> or <b>Small</b>."},
+          {q:"I can't move something", a:"Tap <b>Move</b>. Then tap the item."},
+          {q:"I can't find my work", a:"Your work is safe. It saves by itself. Tap <b>Home</b>, then <b>Books</b>. Look on the subject shelf."},
+          {q:"I'm lost on the screen", a:"Tap <b>Home</b> (bottom bar). Your work is saved."}
+        ]}
+      ]
+    },
+    {
+      id:'on-save', icon:'finish', group:'ocean', noReward:true,
+      label:"Hand in 1: save my work on the iPad",
+      blocks:[
+        {type:'steps', link:true, steps:[
+          {icon:'eye', text:"Open your work. Tap <b>Heading</b>. Check <b>name, No., date</b>."},
+          {icon:'finish', text:"Tap <b>Export</b> in the bottom tool bar."},
+          {icon:'book', text:"One page? Tap <b>Picture (JPG)</b>.", warn:"Many pages? It goes straight to <b>PDF</b>."},
+          {icon:'flag', text:"The share sheet opens.", warn:"Do <b>not</b> tap Teams here."},
+          {icon:'finish', text:"Picture: tap <b>Save Image</b>. PDF: tap <b>Save to Files</b>, then <b>Save</b>."}
+        ], after:[
+          {label:"Next: hand in an assignment", id:'on-attach'},
+          {label:"Next: reply to a teacher's post", id:'on-reply'}
+        ]},
+        {type:'note', text:"Presentation? <b>See the whole deck &rarr; Save on this device</b>. Photo card or vlog cover? <b>Save Image</b>."}
+      ]
+    },
+    {
+      id:'on-attach', icon:'clock', group:'ocean', noReward:true,
+      label:"Hand in 2: attach it to an assignment in Teams",
+      blocks:[
+        {type:'steps', steps:[
+          {icon:'book', text:"Open <b>Teams</b>. Tap <b>Assignments</b> in the <b>left bar</b>."},
+          {icon:'eye', text:"Tap the <b>right assignment</b>.", warn:"Check the class name at the top and the title (it often has the date). Look at <b>Due</b>, <b>Closes</b> and how many submissions are allowed."},
+          {icon:'marker', text:"Scroll to <b>My work</b>. Tap <b>Attach</b>.", warn:"Ignore <b>New</b>."},
+          {icon:'flag', text:"Tap <b>Upload from this device</b>. It is at the bottom of the list.", warn:"Ignore Cloud files, Link, Take a photo, Scan to PDF."},
+          {icon:'book', text:"A small menu opens. Picture: tap <b>Photo Library</b>. PDF: tap <b>Choose Files</b>.", warn:"Ignore Take Photo or Video."},
+          {icon:'finish', text:"Tap your file. PDF? Look in <b>Recents</b> first, then <b>Downloads</b>. Then tap <b>Open</b> (top right)."},
+          {icon:'eye', text:"Look under <b>My work</b>. Is your file there? Is the name right?"},
+          {icon:'clock', text:"Tap <b>Hand in</b>. It is at the very top right of the screen.", warn:"Says <b>1 submission allowed</b>? Check the file first. You may not be able to change it."}
+        ], after:[
+          {label:"Next: did it work?", id:'on-didit'}
+        ]}
+      ]
+    },
+    {
+      id:'on-reply', icon:'speech', group:'ocean', noReward:true,
+      label:"Hand in 2: reply to a teacher's post in Teams",
+      blocks:[
+        {type:'steps', steps:[
+          {icon:'book', text:"Open <b>Teams</b>. Tap <b>Teams</b> in the <b>left bar</b>. Tap the <b>right class</b>. Tap <b>General</b>."},
+          {icon:'eye', text:"Find the <b>right post</b> from your teacher."},
+          {icon:'speech', text:"Tap the <b>+</b> next to the <b>Reply</b> box."},
+          {icon:'flag', text:"Picture: tap <b>Media</b>. PDF: tap <b>Attach</b>.", warn:"Ignore Format, Location, Schedule meeting, Clipchamp."},
+          {icon:'book', text:"PDF: look under <b>Recent</b>. Tap your file. Not there? Tap <b>This device</b>."},
+          {icon:'eye', text:"Look at the preview inside the reply box. Is it your own work? Is it the right page?", warn:"The whole class can see this."},
+          {icon:'megaphone', text:"Tap <b>Send</b>. It is the blue arrow at the bottom right of the reply box."}
+        ]}
+      ]
+    },
+    {
+      id:'on-didit', icon:'agree', group:'ocean', noReward:true,
+      label:"Hand in 3: did it work?",
+      blocks:[
+        {type:'fixes', title:'Look at the yellow bar in Teams. What does it say?', items:[
+          {q:"Handed in + a tick", a:"The yellow bar says <b>Handed in</b> with the date and time, and the top right says <b>Undo hand-in</b>. That means it worked. Then go back to OceanNote and tap <b>Dock</b> if you have not yet."},
+          {q:"I handed in the wrong file", a:"Tap <b>Undo hand-in</b> at the top right. <b>Attach</b> and <b>New</b> are greyed out until you do. Tap the <b>...</b> next to the wrong file and remove it. Attach the right file. Tap <b>Hand in</b> again. This works only if the assignment says <b>Multiple submissions allowed</b>, before it <b>Closes</b>."},
+          {q:"Not handed in", a:"Check your file is under <b>My work</b>. Then tap <b>Hand in</b> again."},
+          {q:"My work is empty", a:"The file did not attach. Tap <b>Attach &rarr; Upload from this device</b>. Pick <b>Photo Library</b> or <b>Choose Files</b>. Pick your file again."},
+          {q:"I'm not sure", a:"Leave the screen. Tap <b>Assignments</b>. Open the same assignment. Look at the yellow bar."}
+        ]},
+        {type:'note', text:"Still says Not handed in and it is close to <b>Closes</b>? Ask a teacher or parent straight away."}
+      ]
+    },
+    {
+      id:'on-shot', icon:'eye', group:'ocean', noReward:true,
+      label:"Backup: take a screenshot of my work",
+      blocks:[
+        {type:'steps', steps:[
+          {icon:'eye', text:"In OceanNote: <b>Zoom &rarr; Fit</b>. The whole page is on screen."},
+          {icon:'flag', text:"Press the <b>Top button + Volume Up</b> together. Let go fast."},
+          {icon:'book', text:"A small picture shows bottom-left. <b>Swipe it left</b>. It saves in <b>Photos</b>."},
+          {icon:'clock', text:"In Teams: <b>Attach &rarr; Upload from this device &rarr; Photo Library</b>. Or in a reply: <b>+ &rarr; Media</b>."}
+        ]},
+        {type:'note', text:"<b>Export</b> makes a cleaner picture. Use the screenshot only if Export does not work."}
+      ]
+    },
+    {
+      id:'on-ready', icon:'agree', group:'ocean', noReward:true,
+      label:"Am I ready to hand in?",
+      blocks:[
+        {type:'tryList', title:'Tick what is true', items:["I answered every question", "I checked my work", "My name is on the page (Heading)", "My pages are in order", "I am ready to submit"]},
+        {type:'note', text:"All ticked? Tap <b>Finish &rarr; Dock this mission</b> in OceanNote."}
+      ]
+    },
+    {
+      id:'on-present', icon:'megaphone', group:'ocean', noReward:true,
+      label:"I'm presenting or filming",
+      blocks:[
+        {type:'steps', link:true, steps:[
+          {icon:'book', text:"Make your slides or your script. Tap <b>Make a presentation</b> or <b>Make a vlog</b>."},
+          {icon:'stairs', text:"Pick your card level: <b>Read &rarr; Keywords &rarr; Captain</b>."},
+          {icon:'clock', text:"Do the <b>Practice voyage</b> once."},
+          {icon:'megaphone', text:"Filming? Use the iPad <b>Camera</b>. Keep OceanNote on <b>Live view</b> next to it."},
+          {icon:'agree', text:"Tap <b>Done &mdash; I presented it!</b> in OceanNote."}
+        ]},
+        {type:'note', text:"Handing in a deck? <b>Save on this device</b>, then use the Teams steps."}
+      ]
+    }
+  ];
+
   // Pit Stop Thai lines: key = the English line (trimmed). Thai written by Claude: a Thai reader should check it.
   const PIT_TH = {
     "I think": {th:"เราคิดว่า...", s:"rao kit-waa..."},
@@ -3219,7 +3418,110 @@
     return b;
   }
 
+
+  function buildStepsBlock(block){
+    const wrap = document.createElement('div');
+    wrap.className = 'steps-wrap';
+    if(block.title){
+      const t = document.createElement('div');
+      t.className = 'block-title';
+      t.textContent = block.title;
+      wrap.appendChild(t);
+    }
+    if(block.link){
+      const a = document.createElement('a');
+      a.className = 'math-btn secondary ocean-link';
+      a.href = OCEAN_URL; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Open OceanNote \u2197';
+      wrap.appendChild(a);
+    }
+    const dots = document.createElement('div'); dots.className = 'steps-dots';
+    const body = document.createElement('div'); body.className = 'step-big';
+    const nav = document.createElement('div'); nav.className = 'step-nav';
+    wrap.appendChild(dots); wrap.appendChild(body); wrap.appendChild(nav);
+    const n = block.steps.length;
+    let i = 0;
+    function mkBtn(label, cls, fn){
+      const b = document.createElement('button');
+      b.className = 'math-btn ' + (cls || '');
+      b.textContent = label;
+      b.onclick = fn;
+      return b;
+    }
+    function render(){
+      const st = block.steps[i];
+      const last = i === n - 1;
+      dots.innerHTML = block.steps.map((_, k) => '<span class="step-dot' + (k < i ? ' past' : '') + (k === i ? ' on' : '') + '"></span>').join('');
+      body.innerHTML = '<div class="step-count">Step ' + (i + 1) + ' of ' + n + '</div>' +
+        '<div class="step-icon">' + (ICONS[st.icon || 'flag'] || '') + '</div>' +
+        '<div class="step-text">' + st.text + '</div>' +
+        (st.warn ? '<div class="step-warn">' + st.warn + '</div>' : '');
+      nav.innerHTML = '';
+      if(i > 0) nav.appendChild(mkBtn('\u2190 Back', 'secondary step-back', () => { i--; render(); }));
+      if(!last){
+        nav.appendChild(mkBtn('Done, next \u2192', '', () => { i++; render(); }));
+      } else {
+        (block.after || []).forEach(a => {
+          nav.appendChild(mkBtn(a.label + ' \u2192', '', () => {
+            const card = wrap.closest('.situation-card');
+            if(card) card.classList.remove('open');
+            goTo({screen:'sos', sit:a.id});
+          }));
+        });
+        nav.appendChild(mkBtn('Start again', 'secondary', () => { i = 0; render(); }));
+      }
+    }
+    render();
+    return wrap;
+  }
+
+  function buildFixesBlock(block){
+    const wrap = document.createElement('div');
+    if(block.title){
+      const t = document.createElement('div');
+      t.className = 'block-title';
+      t.textContent = block.title;
+      wrap.appendChild(t);
+    }
+    if(block.link){
+      const a = document.createElement('a');
+      a.className = 'math-btn secondary ocean-link';
+      a.href = OCEAN_URL; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Open OceanNote \u2197';
+      wrap.appendChild(a);
+    }
+    const row = document.createElement('div');
+    row.className = 'checkin-row';
+    const result = document.createElement('div');
+    result.className = 'checkin-result';
+    block.items.forEach(item => {
+      const chip = document.createElement('div');
+      chip.className = 'checkin-chip';
+      chip.textContent = item.q;
+      chip.onclick = () => {
+        row.querySelectorAll('.checkin-chip').forEach(x => x.classList.remove('selected'));
+        chip.classList.add('selected');
+        result.innerHTML = '<div class="fix-answer">' + item.a + '</div>';
+        result.classList.add('show');
+      };
+      row.appendChild(chip);
+    });
+    wrap.appendChild(row);
+    wrap.appendChild(result);
+    return wrap;
+  }
+
+  function buildNoteBlock(block){
+    const d = document.createElement('div');
+    d.className = 'on-note';
+    d.innerHTML = block.text;
+    return d;
+  }
+
   const BLOCK_BUILDERS = {
+    steps: buildStepsBlock,
+    fixes: buildFixesBlock,
+    note: buildNoteBlock,
     goto: buildGotoBlock,
     brain: buildBrainBlock,
     tryList: buildTryListBlock,
@@ -3232,7 +3534,16 @@
     el('sosIconWrap').innerHTML = ICONS.wheel;
     const wrap = el('situationList');
     wrap.innerHTML = '';
-    SITUATIONS.forEach(sit => {
+    let lastGroup = null;
+    OCEAN_SITUATIONS.concat(SITUATIONS).forEach(sit => {
+      const grp = sit.group || 'feel';
+      if(grp !== lastGroup){
+        lastGroup = grp;
+        const h = document.createElement('div');
+        h.className = 'phrase-group-title';
+        h.innerHTML = '<span>' + (grp === 'ocean' ? 'OceanNote help' : 'Feeling something?') + '</span>';
+        wrap.appendChild(h);
+      }
       const card = document.createElement('div');
       card.className = 'situation-card';
       card.dataset.sit = sit.id;
@@ -3246,7 +3557,7 @@
       head.onclick = async () => {
         const opening = !card.classList.contains('open');
         card.classList.toggle('open');
-        if(opening){
+        if(opening && !sit.noReward){
           if(!state.sosEverOpened){
             state.sosEverOpened = true;
             await saveJSON('sos-ever-opened', {v: true});
