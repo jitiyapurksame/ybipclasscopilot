@@ -859,6 +859,59 @@
   .theme-row{display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px;}
   .theme-row .shop-cat{padding:7px 11px; font-size:12px;}
   .goto-btn{width:100%; margin:4px 0 8px; min-height:52px; font-size:15px;}
+  /* ===== v2026-11-27: route, find, units ===== */
+  .route-card h2{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .route-edit-btn{font:700 12px var(--mono); background:#fff; color:var(--moss); border:1.5px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer;}
+  .route-row{display:flex; gap:12px; align-items:center; background:#fff; border:1.5px solid var(--line); border-left:6px solid var(--moss); border-radius:12px; padding:12px 12px; margin-bottom:8px;}
+  .route-row.past{opacity:.45; border-left-color:#9aa5ae;}
+  .route-row.now{border-color:var(--amber); border-left-color:var(--amber); background:#FFF8E1; box-shadow:0 0 0 2px rgba(217,164,65,.35);}
+  .route-row.next{border-left-color:var(--teal);}
+  .route-row.exam{border-left-color:var(--rust);}
+  .route-time{font:700 13px var(--mono); min-width:58px; color:var(--ink);}
+  .route-main{flex:1; min-width:0;}
+  .route-name{font-size:17px; font-weight:700; line-height:1.25;}
+  .route-room{font-size:13px; color:var(--ink-soft); margin-top:2px;}
+  .route-tag{font:700 10px var(--mono); letter-spacing:.08em; border-radius:999px; padding:4px 9px; color:#fff; background:var(--moss); white-space:nowrap;}
+  .route-tag.now{background:var(--amber); color:#16293A;}
+  .route-tag.exam{background:var(--rust);}
+  .route-empty{font-size:14px; color:var(--ink-soft); padding:6px 2px;}
+  .route-edit{display:none; margin-top:10px;}
+  .route-edit.show{display:block;}
+  .route-edit textarea{width:100%; box-sizing:border-box; font:600 14px var(--mono); padding:12px; border:1.5px solid var(--line); border-radius:12px; min-height:150px;}
+  .route-edit input[type=date]{font:600 14px var(--mono); padding:8px 10px; border:1.5px solid var(--line); border-radius:999px;}
+  .route-hint{font-size:12px; color:var(--ink-soft); margin:6px 0 8px; line-height:1.5;}
+  .route-soon{margin-top:12px; font:700 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--rust);}
+  .find-box{width:100%; box-sizing:border-box; font-size:16px; padding:12px 14px; border:1.5px solid var(--line); border-radius:12px; margin:0 0 10px; background:#fff;}
+  .phrase-group-title.fold{cursor:pointer; background:rgba(27,63,139,.06); border-radius:10px; padding:10px 12px; margin-top:10px; user-select:none;}
+  .phrase-group-title.fold::after{content:'\25BE'; margin-left:auto; font-size:16px; transition:transform .2s;}
+  .phrase-group-title.fold.coll::after{transform:rotate(-90deg);}
+  .phrase-group-title.fold.coll + div{display:none;}
+  .find-none{font-size:14px; color:var(--ink-soft); padding:8px 2px; display:none;}
+  .unit-step{font:700 11px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin:14px 2px 6px;}
+  .unit-pills{display:flex; flex-wrap:wrap; gap:8px;}
+  .unit-in,.unit-sel{width:100%; box-sizing:border-box; font:700 22px var(--mono); padding:12px 14px; border:2px solid var(--line); border-radius:12px; background:#fff; color:var(--ink);}
+  .unit-sel{font-size:18px;}
+  .unit-pair{display:flex; gap:8px; align-items:center;}
+  .unit-pair > div{flex:1; min-width:0;}
+  .unit-swap{font-size:22px; background:#fff; border:2px solid var(--line); border-radius:50%; width:46px; height:46px; cursor:pointer; flex:none;}
+  .unit-lbl{font-size:11px; font-weight:700; color:var(--ink-soft); margin-bottom:4px;}
+  .unit-out{margin-top:14px; border-radius:14px; padding:14px; border:2px solid var(--line); background:#fff;}
+  .unit-out.si{border-color:#2e7d4f; background:#EAF6EE;}
+  .unit-out .big{font:700 26px var(--mono); word-break:break-all; line-height:1.2;}
+  .unit-out .lab{font:700 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px;}
+  .unit-out .how{font-size:14px; margin-top:6px; line-height:1.5;}
+  .unit-copy{margin-top:8px; font:700 12px var(--mono); background:#fff; border:1.5px solid #2e7d4f; color:#1f5c38; border-radius:999px; padding:8px 14px; cursor:pointer;}
+  .si-card{background:#fff; border:1.5px solid var(--line); border-radius:14px; margin-bottom:8px; overflow:hidden;}
+  .si-head{display:flex; gap:12px; align-items:center; padding:12px 14px; cursor:pointer;}
+  .si-sym{font:700 20px var(--mono); background:#EAF6EE; color:#1f5c38; border-radius:10px; padding:6px 10px; min-width:64px; text-align:center;}
+  .si-q{flex:1; font-size:16px; font-weight:700;}
+  .si-body{display:none; padding:0 14px 14px; font-size:14px; line-height:1.55;}
+  .si-card.open .si-body{display:block;}
+  .si-row{margin-top:8px;}
+  .si-row b{font:700 11px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--teal); display:block;}
+  .si-trap{background:#FFF3EF; border-left:4px solid var(--rust); border-radius:8px; padding:8px 10px;}
+  .si-go{margin-top:10px; font:700 12px var(--mono); background:var(--moss); color:#fff; border:none; border-radius:999px; padding:10px 16px; cursor:pointer;}
+
 </style>
 
 <div id="app">
@@ -905,6 +958,23 @@
         <span id="examBannerIcon"></span>
         <span>Exam Mode is on. No talking to classmates — raise your hand and wait for an invigilator.</span>
       </div>
+      <div class="card route-card" id="routeCard">
+        <h2><span>🗺️ Today's route &middot; <span id="routeTitleDate"></span></span><button class="route-edit-btn" id="routeEditBtn">Edit</button></h2>
+        <div class="sub">Where to go next. Top amber box = now.</div>
+        <div id="routeList"></div>
+        <div id="routeSoon"></div>
+        <div class="route-edit" id="routeEdit">
+          <div class="unit-step">1. Pick a day</div>
+          <div class="deck-pill-row" id="routeDayPills"></div>
+          <div class="route-hint">Or one special date (exam day, trip): <input type="date" id="routeDate"></div>
+          <div class="unit-step">2. Editing: <span id="routeEditLabel"></span></div>
+          <textarea id="routeText" placeholder="08:30-09:20 Maths @Room 3&#10;09:30-10:20 Physics @Lab&#10;!13:00-14:30 Maths Exam @Hall"></textarea>
+          <div class="route-hint">One line each: <b>start-end Subject @Room</b>. Start a line with <b>!</b> (or write the word Exam) to mark an exam in red. Special dates beat the weekday.</div>
+          <button class="route-edit-btn" id="routeSaveBtn">Save</button>
+          <button class="route-edit-btn" id="routeClearBtn">Clear this day</button>
+          <span id="routeSaved" class="route-hint"></span>
+        </div>
+      </div>
       <div class="card" id="stuckCard">
         <h2>Stuck right now?</h2>
         <div class="sub">One tap. No wrong answer.</div>
@@ -940,6 +1010,8 @@
         </div>
 
         <div class="subtab-panel active" data-tab-panel="say">
+          <input class="find-box" id="sayFind" type="search" placeholder="🔍 Find a line... (e.g. help, repeat, toilet)">
+          <div class="find-none" id="sayNone">Nothing found. Try another word.</div>
           <div class="phrase-group-title" id="grpTitle-start">Start talking</div>
           <div id="grp-start"></div>
           <div class="phrase-group-title" id="grpTitle-respond">Respond to someone</div>
@@ -1059,6 +1131,7 @@
         <button class="math-subtab" data-math="hto">HTO</button>
         <button class="math-subtab" data-math="calc">🧮 Calc</button>
         <button class="math-subtab" data-math="words">🔤 Words</button>
+        <button class="math-subtab" data-math="units">📏 Units</button>
       </div>
 
       <!-- Cross Out -->
@@ -1170,6 +1243,30 @@
         </div>
       </div>
       <!-- CALC GUIDE -->
+      <div class="math-panel" id="math-units"><div class="card">
+        <h2>Units</h2>
+        <div class="sub">Get the number you can use in a calculation.</div>
+        <div class="deck-pill-row" id="unitsTabs"><button class="deck-pill" data-t="conv">1. Convert</button><button class="deck-pill" data-t="si">2. Which unit?</button></div>
+        <div id="unitsConv">
+          <div class="unit-step">Step 1 &middot; What are you measuring?</div>
+          <div class="unit-pills" id="unitCats"></div>
+          <div class="unit-step">Step 2 &middot; Type the number</div>
+          <input class="unit-in" id="unitVal" type="text" inputmode="decimal" placeholder="e.g. 250" value="250">
+          <div class="unit-step">Step 3 &middot; From &rarr; To</div>
+          <div class="unit-pair">
+            <div><div class="unit-lbl">FROM</div><select class="unit-sel" id="unitFrom"></select></div>
+            <button class="unit-swap" id="unitSwap" title="Swap">⇄</button>
+            <div><div class="unit-lbl">TO</div><select class="unit-sel" id="unitTo"></select></div>
+          </div>
+          <div id="unitOut"></div>
+        </div>
+        <div id="unitsSI">
+          <div class="unit-step">What are you finding?</div>
+          <input class="find-box" id="siFind" type="search" placeholder="🔍 speed, mass, force, litres...">
+          <div class="find-none" id="siNone">Nothing found. Try another word.</div>
+          <div id="siList"></div>
+        </div>
+      </div></div>
       <div class="math-panel" id="math-calc"><div id="calcGuide"></div></div>
       <div class="math-panel" id="math-words">
         <div class="card">
@@ -1268,6 +1365,9 @@
           <h2>Pit Stop</h2>
         </div>
         <div class="sub">Something off? Pull in. Tap what's happening — there's no wrong answer.</div>
+        <input class="find-box" id="pitFind" type="search" placeholder="🔍 Find... (e.g. angry, hand in, quit, photo)">
+        <div class="deck-pill-row" id="pitPills" style="margin-bottom:12px;"></div>
+        <div class="find-none" id="pitNone">Nothing found. Try another word.</div>
         <div id="situationList"></div>
       </div>
     </section>
@@ -1327,7 +1427,7 @@
 
 <script>
 (function(){
-  const APP_VERSION = '2026-11-07.5';
+  const APP_VERSION = '2026-11-27.2';
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 
   // Clean stroke-line icon builder — blueprint style, matches the
@@ -3540,13 +3640,13 @@
       if(grp !== lastGroup){
         lastGroup = grp;
         const h = document.createElement('div');
-        h.className = 'phrase-group-title';
+        h.className = 'phrase-group-title'; h.dataset.grp = grp;
         h.innerHTML = '<span>' + (grp === 'ocean' ? 'OceanNote help' : 'Feeling something?') + '</span>';
         wrap.appendChild(h);
       }
       const card = document.createElement('div');
       card.className = 'situation-card';
-      card.dataset.sit = sit.id;
+      card.dataset.sit = sit.id; card.dataset.grp = grp;
 
       const head = document.createElement('div');
       head.className = 'situation-head';
@@ -3911,6 +4011,7 @@
     const m = document.querySelector('main');
     if(m) m.scrollTop = 0;
     if(spec.sit){
+      pitReveal(spec.sit);
       const card = document.querySelector('.situation-card[data-sit="' + spec.sit + '"]');
       if(card){
         if(!card.classList.contains('open')){
@@ -4489,6 +4590,333 @@
     renderWords();
   }
 
+  /* ===== v2026-11-27: Route (schedule) ===== */
+  function localDate(d){ d = d || new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  const ROUTE_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let routeData = {w:{}, d:{}};
+  const LUNCH = '11:40-12:30 Lunch';
+  const ROUTE_DEFAULT = {
+    1: ['08:20-09:10 Maths @Mr. Keith','09:10-10:00 English @Mr. Gregory','10:00-10:50 Science: Biology @Mr. Mark','10:50-11:40 Science: Physics @Ms. Angelica',LUNCH,'12:30-13:20 Chinese @Ms. Yoanna','13:20-14:10 Social @Mr. Manash','14:10-15:00 ICT @Mr. Jazryl','15:00-15:50 Science: Chemistry @Ms. Marissa'].join('\n'),
+    2: ['08:20-09:10 Maths @Mr. Keith','09:10-10:50 Science: Chemistry (double) @Ms. Marissa','10:50-11:40 English @Mr. Gregory',LUNCH,'12:30-13:20 Thai @Ms. Prapatsorn','13:20-15:00 Music (double) @Mr. Pumipas','15:00-15:50 House Meeting'].join('\n'),
+    3: ['08:20-09:10 English @Mr. Gregory','09:10-10:00 Social @Mr. Manash','10:00-10:50 Chinese @Ms. Yoanna','10:50-11:40 Maths @Mr. Keith',LUNCH,'12:30-13:20 Thai @Ms. Prapatsorn','13:20-14:10 Social @Mr. Manash','14:10-15:00 HPE: Health @Mr. Henry','15:00-15:50 HPE: Table tennis @Mr. Henry'].join('\n'),
+    4: ['08:20-09:10 English @Mr. Gregory','09:10-10:00 Maths @Mr. Keith','10:00-11:40 Science: Biology (double) @Mr. Mark',LUNCH,'12:30-14:10 Science: Physics (double) @Ms. Angelica','14:10-15:00 ICT Project @Mr. Jazryl','15:00-15:50 Club'].join('\n'),
+    5: ['08:20-09:10 English @Mr. Gregory','09:10-10:00 Maths @Mr. Keith','10:00-10:50 Chinese @Ms. Yoanna','10:50-11:40 HPE: Table tennis @Mr. Henry',LUNCH,'12:30-13:20 English: Writing @Mr. Gregory','13:20-15:00 Music (double) @Mr. Pumipas','15:00-15:50 Meeting'].join('\n')
+  };
+
+  let routeEditKey = null;
+  function parseRoute(text){
+    const out = [];
+    String(text||'').split('\n').forEach(line => {
+      const m = line.trim().match(/^(!?)\s*(\d{1,2})[:.](\d{2})(?:\s*[-\u2013]\s*(\d{1,2})[:.](\d{2}))?\s+(.+)$/);
+      if(!m) return;
+      let name = m[6], room = '';
+      const at = name.indexOf('@');
+      if(at > -1){ room = name.slice(at+1).trim(); name = name.slice(0, at).trim(); }
+      const exam = m[1] === '!' || /\bexam\b|\btest\b/i.test(name);
+      out.push({s: +m[2]*60 + +m[3], e: m[4] ? +m[4]*60 + +m[5] : null, t: m[2].padStart(2,'0')+':'+m[3], name, room, exam});
+    });
+    return out.sort((a,b) => a.s - b.s);
+  }
+  function routeFor(dateStr){
+    if(routeData.d[dateStr] != null) return routeData.d[dateStr];
+    const dt = new Date(dateStr + 'T12:00:00');
+    return routeData.w[dt.getDay()] || '';
+  }
+  function renderRoute(){
+    const list = el('routeList'); if(!list) return;
+    const now = new Date(), nowM = now.getHours()*60 + now.getMinutes();
+    const items = parseRoute(routeFor(localDate()));
+    el('routeTitleDate').textContent = ROUTE_DAYS[now.getDay()];
+    list.innerHTML = '';
+    if(!items.length){
+      list.innerHTML = '<div class="route-empty">No route for today yet. Tap <b>Edit</b> to add it.</div>';
+    }
+    let nextDone = false;
+    items.forEach((it, i) => {
+      const end = it.e != null ? it.e : (items[i+1] ? items[i+1].s : it.s + 45);
+      let st = '';
+      if(nowM >= end) st = 'past'; else if(nowM >= it.s) st = 'now'; else if(!nextDone){ st = 'next'; nextDone = true; }
+      const row = document.createElement('div');
+      row.className = 'route-row ' + st + (it.exam ? ' exam' : '');
+      row.innerHTML = '<div class="route-time"></div><div class="route-main"><div class="route-name"></div><div class="route-room"></div></div>';
+      row.querySelector('.route-time').textContent = it.t;
+      row.querySelector('.route-name').textContent = (it.exam ? '\u270F\uFE0F ' : '') + it.name;
+      row.querySelector('.route-room').textContent = it.room || '';
+      if(st === 'now' || st === 'next' || it.exam){
+        const tag = document.createElement('span');
+        tag.className = 'route-tag ' + (it.exam ? 'exam' : st);
+        tag.textContent = it.exam ? 'EXAM' : (st === 'now' ? 'NOW' : 'NEXT');
+        row.appendChild(tag);
+      }
+      list.appendChild(row);
+    });
+    // coming-up exams (next 14 days, other days)
+    const soon = el('routeSoon'); soon.innerHTML = '';
+    const today = localDate();
+    const found = [];
+    for(let k = 1; k <= 14; k++){
+      const d = new Date(); d.setDate(d.getDate() + k);
+      const ds = localDate(d);
+      parseRoute(routeFor(ds)).filter(x => x.exam).forEach(x => found.push({ds, d, x}));
+    }
+    if(found.length){
+      const h = document.createElement('div'); h.className = 'route-soon'; h.textContent = 'Exams coming up'; soon.appendChild(h);
+      found.slice(0,4).forEach(f => {
+        const row = document.createElement('div'); row.className = 'route-row exam';
+        row.innerHTML = '<div class="route-time"></div><div class="route-main"><div class="route-name"></div><div class="route-room"></div></div>';
+        row.querySelector('.route-time').textContent = ROUTE_DAYS[f.d.getDay()] + ' ' + f.d.getDate() + '/' + (f.d.getMonth()+1);
+        row.querySelector('.route-name').textContent = f.x.name;
+        row.querySelector('.route-room').textContent = f.x.t + (f.x.room ? ' \u00B7 ' + f.x.room : '');
+        soon.appendChild(row);
+      });
+    }
+  }
+  function routeEditPills(){
+    const wrap = el('routeDayPills'); wrap.innerHTML = '';
+    [1,2,3,4,5].forEach(n => {
+      const b = document.createElement('button');
+      b.className = 'deck-pill' + (routeEditKey === 'w'+n ? ' selected' : '');
+      b.textContent = ROUTE_DAYS[n];
+      b.onclick = () => { routeEditKey = 'w'+n; routeLoadEdit(); };
+      wrap.appendChild(b);
+    });
+    const dp = el('routeDate');
+    dp.classList.toggle('on', routeEditKey && routeEditKey[0] === 'd');
+  }
+  function routeLoadEdit(){
+    const k = routeEditKey;
+    el('routeText').value = k[0] === 'w' ? (routeData.w[+k.slice(1)] || '') : (routeData.d[k.slice(2)] != null ? routeData.d[k.slice(2)] : routeFor(k.slice(2)));
+    el('routeEditLabel').textContent = k[0] === 'w' ? 'Every ' + ROUTE_DAYS[+k.slice(1)] : 'Just ' + k.slice(2);
+    routeEditPills();
+  }
+  async function routeSave(){
+    const k = routeEditKey, v = el('routeText').value;
+    if(k[0] === 'w') routeData.w[+k.slice(1)] = v; else routeData.d[k.slice(2)] = v;
+    await saveJSON('schedule', routeData);
+    renderRoute();
+    el('routeSaved').textContent = 'Saved \u2713';
+    setTimeout(() => { el('routeSaved').textContent = ''; }, 1800);
+  }
+  async function initRoute(){
+    const saved = await loadJSON('schedule', null);
+    if(saved && saved.w && saved.d) routeData = saved;
+    [1,2,3,4,5].forEach(n => { if(routeData.w[n] === undefined) routeData.w[n] = ROUTE_DEFAULT[n]; });
+    el('routeEditBtn').onclick = () => {
+      const box = el('routeEdit'); box.classList.toggle('show');
+      if(box.classList.contains('show') && !routeEditKey){ routeEditKey = 'w' + Math.min(Math.max(new Date().getDay(),1),5); routeLoadEdit(); }
+    };
+    el('routeDate').onchange = e => { if(e.target.value){ routeEditKey = 'd:' + e.target.value; routeLoadEdit(); } };
+    el('routeSaveBtn').onclick = routeSave;
+    el('routeClearBtn').onclick = async () => {
+      if(!routeEditKey) return;
+      if(routeEditKey[0] === 'd'){ delete routeData.d[routeEditKey.slice(2)]; } else { routeData.w[+routeEditKey.slice(1)] = ''; }
+      await saveJSON('schedule', routeData); routeLoadEdit(); renderRoute();
+    };
+    renderRoute();
+    setInterval(renderRoute, 60000);
+  }
+
+  /* ===== v2026-11-27: find + fold (Radio, Pit Stop) ===== */
+  function setupRadioFind(){
+    const box = el('sayFind'); if(!box) return;
+    ['start','respond','moment'].forEach((g,i) => {
+      const t = el('grpTitle-' + g);
+      t.classList.add('fold'); if(i > 0) t.classList.add('coll');
+      t.onclick = () => t.classList.toggle('coll');
+    });
+    const run = () => {
+      const q = box.value.trim().toLowerCase();
+      let any = false;
+      ['start','respond','moment'].forEach(g => {
+        const t = el('grpTitle-' + g), wrap = el('grp-' + g);
+        let vis = 0;
+        wrap.querySelectorAll('.gw-card').forEach(c => {
+          const ok = !q || c.textContent.toLowerCase().includes(q);
+          c.style.display = ok ? '' : 'none'; if(ok) vis++;
+        });
+        if(q){ t.classList.remove('coll'); t.style.display = vis ? '' : 'none'; } else { t.style.display = ''; }
+        if(vis) any = true;
+      });
+      el('sayNone').style.display = (q && !any) ? 'block' : 'none';
+    };
+    box.oninput = run;
+  }
+  const pitState = {g:'feel', q:''};
+  function pitApply(){
+    const wrap = el('situationList'), q = pitState.q.trim().toLowerCase();
+    let any = false;
+    wrap.querySelectorAll(':scope > .situation-card').forEach(c => {
+      const ok = q ? c.dataset.find.includes(q) : (pitState.g === 'all' || c.dataset.grp === pitState.g);
+      c.style.display = ok ? '' : 'none'; if(ok) any = true;
+    });
+    wrap.querySelectorAll(':scope > .phrase-group-title').forEach(h => { h.style.display = (!q && pitState.g === 'all') ? '' : 'none'; });
+    el('pitNone').style.display = any ? 'none' : 'block';
+    el('pitPills').querySelectorAll('.deck-pill').forEach(b => b.classList.toggle('selected', !q && b.dataset.g === pitState.g));
+  }
+  function pitReveal(id){
+    const c = document.querySelector('.situation-card[data-sit="' + id + '"]');
+    if(!c || c.style.display !== 'none') return;
+    pitState.g = c.dataset.grp || 'feel'; pitState.q = ''; el('pitFind').value = ''; pitApply();
+  }
+  function setupPitFind(){
+    const wrap = el('situationList');
+    wrap.querySelectorAll(':scope > .situation-card').forEach(c => {
+      c.dataset.find = c.textContent.toLowerCase().replace(/\s+/g,' ');
+    });
+    const pills = el('pitPills'); pills.innerHTML = '';
+    [['feel','Feelings'],['ocean','OceanNote'],['all','All']].forEach(p => {
+      const b = document.createElement('button'); b.className = 'deck-pill'; b.dataset.g = p[0]; b.textContent = p[1];
+      b.onclick = () => { pitState.g = p[0]; pitState.q = ''; el('pitFind').value = ''; pitApply(); };
+      pills.appendChild(b);
+    });
+    el('pitFind').oninput = e => { pitState.q = e.target.value; pitApply(); };
+    // only one card open at a time = shorter page
+    wrap.addEventListener('click', e => {
+      const h = e.target.closest('.situation-head'); if(!h) return;
+      if(!h.parentNode.classList.contains('open')) wrap.querySelectorAll(':scope > .situation-card.open').forEach(o => o.classList.remove('open'));
+    }, true);
+    pitApply();
+  }
+
+  /* ===== v2026-11-27: Units (convert + which SI unit) ===== */
+  const UNIT_CATS = {
+    length:{label:'Length', si:'m', u:[['m',1],['cm',0.01],['mm',0.001],['km',1000],['inch',0.0254],['foot',0.3048],['mile',1609.344]]},
+    mass:{label:'Mass', si:'kg', u:[['kg',1],['g',0.001],['mg',1e-6],['tonne',1000],['lb',0.45359237]]},
+    time:{label:'Time', si:'s', u:[['s',1],['min',60],['hour',3600],['day',86400],['ms',0.001]]},
+    speed:{label:'Speed', si:'m/s', u:[['m/s',1],['km/h',1/3.6],['mph',0.44704],['cm/s',0.01]]},
+    area:{label:'Area', si:'m\u00B2', u:[['m\u00B2',1],['cm\u00B2',1e-4],['mm\u00B2',1e-6],['km\u00B2',1e6],['hectare',1e4]]},
+    volume:{label:'Volume', si:'m\u00B3', u:[['m\u00B3',1],['cm\u00B3',1e-6],['mm\u00B3',1e-9],['litre (L)',0.001],['mL',1e-6]]},
+    density:{label:'Density', si:'kg/m\u00B3', u:[['kg/m\u00B3',1],['g/cm\u00B3',1000],['g/mL',1000]]},
+    force:{label:'Force', si:'N', u:[['N',1],['kN',1000],['mN',0.001]]},
+    energy:{label:'Energy', si:'J', u:[['J',1],['kJ',1000],['calorie',4.184],['kcal',4184],['kWh',3.6e6]]},
+    power:{label:'Power', si:'W', u:[['W',1],['kW',1000],['MW',1e6],['mW',0.001]]},
+    pressure:{label:'Pressure', si:'Pa', u:[['Pa',1],['kPa',1000],['bar',1e5],['atm',101325],['N/cm\u00B2',1e4]]},
+    temp:{label:'Temperature', si:'K', u:[['\u00B0C'],['K'],['\u00B0F']]}
+  };
+  const T_TO_K = {'\u00B0C': v => v + 273.15, 'K': v => v, '\u00B0F': v => (v - 32) * 5/9 + 273.15};
+  const T_FROM_K = {'\u00B0C': k => k - 273.15, 'K': k => k, '\u00B0F': k => (k - 273.15) * 9/5 + 32};
+  const unitState = {cat:'length', from:1, to:0};
+  function fmtNum(x){
+    if(!isFinite(x)) return '\u2014';
+    if(x === 0) return '0';
+    const a = Math.abs(x);
+    if(a < 1e-4 || a >= 1e10){ const p = x.toExponential(4).split('e'); return parseFloat(p[0]) + ' \u00D7 10^' + parseInt(p[1],10); }
+    return String(parseFloat(x.toPrecision(10)));
+  }
+  function unitConvert(){
+    const c = UNIT_CATS[unitState.cat], out = el('unitOut');
+    const raw = el('unitVal').value.trim().replace(',', '.');
+    const v = parseFloat(raw);
+    if(raw === '' || isNaN(v)){ out.innerHTML = '<div class="route-empty">Type a number above.</div>'; return; }
+    const fu = c.u[unitState.from][0], tu = c.u[unitState.to][0];
+    let si, res, how;
+    if(unitState.cat === 'temp'){
+      const k = T_TO_K[fu](v); si = k; res = T_FROM_K[tu](k);
+      how = 'K = \u00B0C + 273.15 &nbsp;|&nbsp; \u00B0F = \u00B0C \u00D7 9/5 + 32';
+    } else {
+      si = v * c.u[unitState.from][1]; res = si / c.u[unitState.to][1];
+      const r = c.u[unitState.from][1] / c.u[unitState.to][1];
+      if(fu === tu) how = 'Same unit. Nothing changes.';
+      else if(r >= 1) how = fu + ' \u2192 ' + tu + ': <b>\u00D7 ' + fmtNum(r) + '</b><br>Smaller unit \u2192 the number gets <b>BIGGER</b> \u2191';
+      else how = fu + ' \u2192 ' + tu + ': <b>\u00F7 ' + fmtNum(1/r) + '</b><br>Bigger unit \u2192 the number gets <b>SMALLER</b> \u2193';
+    }
+    out.innerHTML =
+      '<div class="unit-out"><div class="lab">' + fmtNum(v) + ' ' + fu + ' =</div><div class="big">' + fmtNum(res) + ' ' + tu + '</div><div class="how">' + how + '</div></div>' +
+      '<div class="unit-out si"><div class="lab">Use this in calculations (SI)</div><div class="big">' + fmtNum(si) + ' ' + c.si + '</div>' +
+      '<button class="unit-copy" id="unitCopy">Copy number</button></div>';
+    const cp = el('unitCopy');
+    cp.onclick = () => { try{ navigator.clipboard.writeText(String(parseFloat(si.toPrecision(10)))); cp.textContent = 'Copied \u2713'; }catch(e){ cp.textContent = 'Copy not allowed'; } };
+  }
+  function unitFillSelects(){
+    const c = UNIT_CATS[unitState.cat];
+    ['unitFrom','unitTo'].forEach((id, n) => {
+      const s = el(id); s.innerHTML = '';
+      c.u.forEach((u, i) => { const o = document.createElement('option'); o.value = i; o.textContent = u[0]; s.appendChild(o); });
+      s.value = n === 0 ? unitState.from : unitState.to;
+    });
+    document.querySelectorAll('#unitCats .deck-pill').forEach(b => b.classList.toggle('selected', b.dataset.cat === unitState.cat));
+    unitConvert();
+  }
+  function unitSetCat(cat, fromName){
+    unitState.cat = cat;
+    const c = UNIT_CATS[cat];
+    unitState.to = 0; unitState.from = Math.min(1, c.u.length - 1);
+    if(cat === 'temp'){ unitState.from = 0; unitState.to = 1; }
+    if(fromName){ const i = c.u.findIndex(u => u[0] === fromName); if(i > -1) unitState.from = i; }
+    unitFillSelects();
+  }
+  const SI_LIST = [
+    {q:'Distance / length / height', cat:'length', sym:'m', name:'metre', use:'Speed = distance \u00F7 time. Distance must be in m.', fix:['cm \u2192 m: \u00F7 100','mm \u2192 m: \u00F7 1000','km \u2192 m: \u00D7 1000'], trap:'Leaving cm in a formula that needs m. Ask: is it m yet?', k:'distance length height width radius wavelength displacement'},
+    {q:'Mass', cat:'mass', sym:'kg', name:'kilogram', use:'F = m \u00D7 a needs m in kg.', fix:['g \u2192 kg: \u00F7 1000','mg \u2192 kg: \u00F7 1 000 000','tonne \u2192 kg: \u00D7 1000'], trap:'kg is the SI unit, NOT g. Grams are the small one.', k:'mass weight how heavy'},
+    {q:'Time', cat:'time', sym:'s', name:'second', use:'Almost every physics formula wants seconds.', fix:['min \u2192 s: \u00D7 60','hour \u2192 s: \u00D7 3600','ms \u2192 s: \u00F7 1000'], trap:'1 hour = 60 min = 3600 s. 0.5 h is 30 min, not 50 min.', k:'time duration hours minutes seconds'},
+    {q:'Speed / velocity', cat:'speed', sym:'m/s', name:'metre per second', use:'v = d \u00F7 t, with d in m and t in s.', fix:['km/h \u2192 m/s: \u00F7 3.6','m/s \u2192 km/h: \u00D7 3.6'], trap:'Do not mix km with seconds. Pick m & s, or km & h.', k:'speed velocity how fast kmh'},
+    {q:'Acceleration', cat:'speed', sym:'m/s\u00B2', name:'metre per second squared', use:'a = (v \u2212 u) \u00F7 t. Gravity g = 10 m/s\u00B2 (or 9.8).', fix:['Make v and u m/s first','Make t seconds'], trap:'Speed needs m/s before you start.', k:'acceleration gravity g'},
+    {q:'Force / weight', cat:'force', sym:'N', name:'newton', use:'F = m \u00D7 a. Weight = m \u00D7 g.', fix:['kN \u2192 N: \u00D7 1000','mass in kg first'], trap:'Weight is a force (N). Mass is kg. They are different.', k:'force weight push pull friction tension'},
+    {q:'Energy / work / heat', cat:'energy', sym:'J', name:'joule', use:'Work = F \u00D7 d. KE = \u00BD m v\u00B2. GPE = m g h.', fix:['kJ \u2192 J: \u00D7 1000','kWh \u2192 J: \u00D7 3 600 000'], trap:'Use kg, m, s inside the formula, then you get J.', k:'energy work heat kinetic potential gpe ke'},
+    {q:'Power', cat:'power', sym:'W', name:'watt', use:'P = E \u00F7 t, with E in J and t in s.', fix:['kW \u2192 W: \u00D7 1000'], trap:'Time in seconds, not minutes.', k:'power watt'},
+    {q:'Pressure', cat:'pressure', sym:'Pa', name:'pascal (N/m\u00B2)', use:'P = F \u00F7 A, with F in N and A in m\u00B2.', fix:['kPa \u2192 Pa: \u00D7 1000','Area cm\u00B2 \u2192 m\u00B2: \u00F7 10 000'], trap:'cm\u00B2 to m\u00B2 is \u00F7 10 000, not \u00F7 100.', k:'pressure'},
+    {q:'Area', cat:'area', sym:'m\u00B2', name:'square metre', use:'Area = length \u00D7 width (both in m).', fix:['cm\u00B2 \u2192 m\u00B2: \u00F7 10 000','mm\u00B2 \u2192 m\u00B2: \u00F7 1 000 000'], trap:'Squared units change by the SQUARE: 100 \u00D7 100 = 10 000.', k:'area surface'},
+    {q:'Volume', cat:'volume', sym:'m\u00B3', name:'cubic metre', use:'Volume = l \u00D7 w \u00D7 h in m.', fix:['cm\u00B3 \u2192 m\u00B3: \u00F7 1 000 000','litre \u2192 m\u00B3: \u00F7 1000','mL = cm\u00B3'], trap:'Cubed units change by the CUBE: 100 \u00D7 100 \u00D7 100 = 1 000 000.', k:'volume capacity litre ml'},
+    {q:'Density', cat:'density', sym:'kg/m\u00B3', name:'kilogram per cubic metre', use:'Density = mass \u00F7 volume.', fix:['g/cm\u00B3 \u2192 kg/m\u00B3: \u00D7 1000','Water = 1000 kg/m\u00B3 = 1 g/cm\u00B3'], trap:'Keep both parts g & cm\u00B3, OR both kg & m\u00B3. No mixing.', k:'density float sink'},
+    {q:'Temperature', cat:'temp', sym:'K (or \u00B0C)', name:'kelvin', use:'Gas laws use K. Most other things use \u00B0C.', fix:['\u00B0C \u2192 K: + 273','K \u2192 \u00B0C: \u2212 273'], trap:'A change of 1 \u00B0C = a change of 1 K. Only the start point is different.', k:'temperature heat cold hot kelvin celsius'},
+    {q:'Electric current', sym:'A', name:'ampere (amp)', use:'V = I \u00D7 R. Charge Q = I \u00D7 t.', fix:['mA \u2192 A: \u00F7 1000'], trap:'mA is tiny. Divide by 1000 first.', k:'current amp circuit'},
+    {q:'Voltage', sym:'V', name:'volt', use:'V = I \u00D7 R. P = V \u00D7 I.', fix:['mV \u2192 V: \u00F7 1000','kV \u2192 V: \u00D7 1000'], trap:'Check mV vs V.', k:'voltage potential difference battery'},
+    {q:'Resistance', sym:'\u03A9', name:'ohm', use:'R = V \u00F7 I.', fix:['k\u03A9 \u2192 \u03A9: \u00D7 1000'], trap:'k\u03A9 means \u00D7 1000.', k:'resistance resistor ohm'},
+    {q:'Frequency', sym:'Hz', name:'hertz', use:'v = f \u00D7 \u03BB. f = 1 \u00F7 T.', fix:['kHz \u2192 Hz: \u00D7 1000','MHz \u2192 Hz: \u00D7 1 000 000'], trap:'Wavelength must be in m.', k:'frequency wave hertz'},
+    {q:'Amount of substance', sym:'mol', name:'mole', use:'n = mass \u00F7 molar mass.', fix:['Mass in g with M in g/mol (chemistry exception)'], trap:'Chemistry often uses g. Read the question.', k:'mole mol chemistry'},
+    {q:'Momentum', cat:'mass', sym:'kg m/s', name:'kilogram metre per second', use:'p = m \u00D7 v.', fix:['m in kg','v in m/s'], trap:'Mass in kg, speed in m/s.', k:'momentum'}
+  ];
+  function renderSIList(){
+    const wrap = el('siList'), q = el('siFind').value.trim().toLowerCase();
+    wrap.innerHTML = '';
+    let n = 0;
+    SI_LIST.forEach(s => {
+      if(q && !(s.q + ' ' + s.k + ' ' + s.sym + ' ' + s.name).toLowerCase().includes(q)) return;
+      n++;
+      const card = document.createElement('div');
+      card.className = 'si-card' + (q && n === 1 ? ' open' : '');
+      card.innerHTML = '<div class="si-head"><div class="si-sym"></div><div class="si-q"></div></div><div class="si-body"></div>';
+      card.querySelector('.si-sym').textContent = s.sym;
+      card.querySelector('.si-q').textContent = s.q;
+      const body = card.querySelector('.si-body');
+      body.innerHTML = '<div class="si-row"><b>SI unit</b><span class="n"></span></div><div class="si-row"><b>Formula</b><span class="u"></span></div><div class="si-row"><b>Convert first</b><span class="f"></span></div><div class="si-row si-trap"><b>Watch out</b><span class="t"></span></div>';
+      body.querySelector('.n').textContent = s.name + ' (' + s.sym + ')';
+      body.querySelector('.u').textContent = s.use;
+      body.querySelector('.f').innerHTML = s.fix.map(x => '\u2022 ' + escapeHTML(x)).join('<br>');
+      body.querySelector('.t').textContent = s.trap;
+      if(s.cat){
+        const b = document.createElement('button'); b.className = 'si-go'; b.textContent = 'Open converter \u2192';
+        b.onclick = e => { e.stopPropagation(); showUnitsTab('conv'); unitSetCat(s.cat); window.scrollTo(0,0); const m = document.querySelector('main'); if(m) m.scrollTop = 0; };
+        body.appendChild(b);
+      }
+      card.querySelector('.si-head').onclick = () => card.classList.toggle('open');
+      wrap.appendChild(card);
+    });
+    el('siNone').style.display = n ? 'none' : 'block';
+  }
+  function showUnitsTab(t){
+    el('unitsConv').style.display = t === 'conv' ? '' : 'none';
+    el('unitsSI').style.display = t === 'si' ? '' : 'none';
+    document.querySelectorAll('#unitsTabs .deck-pill').forEach(b => b.classList.toggle('selected', b.dataset.t === t));
+  }
+  function initUnits(){
+    const cats = el('unitCats'); cats.innerHTML = '';
+    Object.keys(UNIT_CATS).forEach(k => {
+      const b = document.createElement('button'); b.className = 'deck-pill'; b.dataset.cat = k; b.textContent = UNIT_CATS[k].label;
+      b.onclick = () => unitSetCat(k);
+      cats.appendChild(b);
+    });
+    el('unitVal').oninput = unitConvert;
+    el('unitFrom').onchange = e => { unitState.from = +e.target.value; unitConvert(); };
+    el('unitTo').onchange = e => { unitState.to = +e.target.value; unitConvert(); };
+    el('unitSwap').onclick = () => { const t = unitState.from; unitState.from = unitState.to; unitState.to = t; unitFillSelects(); };
+    el('siFind').oninput = renderSIList;
+    document.querySelectorAll('#unitsTabs .deck-pill').forEach(b => { b.onclick = () => showUnitsTab(b.dataset.t); });
+    unitSetCat('length', 'cm');
+    renderSIList();
+    showUnitsTab('conv');
+  }
+
   async function init(){
     renderNavIcons();
     initMathTools();
@@ -4557,6 +4985,10 @@
     renderGroupSteps();
     renderChecks();
     renderSOS();
+    setupPitFind();
+    setupRadioFind();
+    initUnits();
+    initRoute();
     wireSubtabs('screen-talk');
     wireSubtabs('screen-check');
     wireSubtabs('screen-xp');
