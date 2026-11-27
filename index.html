@@ -912,6 +912,31 @@
   .si-trap{background:#FFF3EF; border-left:4px solid var(--rust); border-radius:8px; padding:8px 10px;}
   .si-go{margin-top:10px; font:700 12px var(--mono); background:var(--moss); color:#fff; border:none; border-radius:999px; padding:10px 16px; cursor:pointer;}
 
+  /* ===== v2026-11-27.3: short Garage ===== */
+  .ship-scene svg{max-height:170px;}
+  .feel-toggle{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin-top:10px; padding:12px 14px; background:#fff; border:1.5px solid var(--line); border-radius:12px; font:700 15px 'Lexend',sans-serif; color:var(--ink); cursor:pointer; text-align:left;}
+  .feel-toggle small{font:600 12px var(--mono); color:var(--ink-soft); display:block; margin-top:2px;}
+  .feel-toggle::after{content:'\25BE'; font-size:18px; transition:transform .2s;}
+  .feel-toggle.open::after{transform:rotate(180deg);}
+  .deck-check.folded{display:none;}
+  .tile-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .tile{min-height:88px; border-radius:16px; border:2px solid var(--line); background:#fff; padding:10px 8px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-family:'Lexend','Inter',sans-serif; color:var(--ink); text-align:center;}
+  .tile .e{font-size:28px; line-height:1;}
+  .tile .t{font-size:16px; font-weight:700; line-height:1.2;}
+  .tile .s{font-size:11.5px; color:var(--ink-soft);}
+  .tile.t1{border-color:var(--rust); background:#FFF3EF;}
+  .tile.t2{border-color:#2e7d4f; background:#EAF6EE;}
+  .tile.t3{border-color:var(--amber); background:#FFF8E1;}
+  .tile.t4{border-color:var(--teal); background:#EEF2FB;}
+  .tile.t5{border-color:var(--moss); background:#fff;}
+  .tile.t6{border-color:#7a5aa8; background:#F4EFFA;}
+  .more-fold{margin-bottom:14px;}
+  .more-fold > summary{list-style:none; cursor:pointer; padding:14px; background:var(--card); border:1.5px dashed var(--line); border-radius:14px; font:700 14px 'Lexend',sans-serif; color:var(--ink-soft); display:flex; justify-content:space-between;}
+  .more-fold > summary::-webkit-details-marker{display:none;}
+  .more-fold > summary::after{content:'\25BE'; font-size:18px;}
+  .more-fold[open] > summary::after{transform:rotate(180deg);}
+  .more-fold[open] > summary{margin-bottom:12px;}
+  .route-all-btn{width:100%; margin-top:2px; font:700 13px var(--mono); background:#fff; color:var(--moss); border:1.5px solid var(--line); border-radius:12px; padding:11px; cursor:pointer;}
 </style>
 
 <div id="app">
@@ -935,7 +960,8 @@
         <div class="ship-scene" id="shipScene"></div>
         <div class="ship-hero-caption" id="shipCaption">Bug &middot; Today's Pit Crew</div>
         <button class="garage-edit" id="garageEditBtn">Edit garage</button>
-        <div class="deck-check">
+        <button class="feel-toggle" id="feelToggle" aria-expanded="false"><span>How's today feeling?<small id="feelSummary">tap to pick</small></span></button>
+        <div class="deck-check folded" id="deckCheck">
           <div class="deck-check-label">How's today feeling?</div>
           <div class="deck-pill-row" id="moodRow">
             <button class="deck-pill" data-mood="sunny">Sunny</button>
@@ -962,6 +988,7 @@
         <h2><span>🗺️ Today's route &middot; <span id="routeTitleDate"></span></span><button class="route-edit-btn" id="routeEditBtn">Edit</button></h2>
         <div class="sub">Where to go next. Top amber box = now.</div>
         <div id="routeList"></div>
+        <button class="route-all-btn" id="routeAllBtn" style="display:none;"></button>
         <div id="routeSoon"></div>
         <div class="route-edit" id="routeEdit">
           <div class="unit-step">1. Pick a day</div>
@@ -975,28 +1002,39 @@
           <span id="routeSaved" class="route-hint"></span>
         </div>
       </div>
-      <div class="card" id="stuckCard">
-        <h2>Stuck right now?</h2>
-        <div class="sub">One tap. No wrong answer.</div>
-        <div id="stuckList"></div>
-      </div>
-      <div class="card" id="suggestCard">
-        <h2>Try one today</h2>
-        <div class="sub">What is today like? Tap a card to go there. Skip any.</div>
-        <div class="deck-pill-row" id="sitRow"></div>
-        <div class="sug-label" id="sugLabel"></div>
-        <div id="sugList"></div>
-      </div>
       <div class="card" id="missionsCard" style="display:none;">
         <h2 id="missionsCardTitle">Pit crew checklist</h2>
         <div class="sub" id="missionsCardSub">Tap when done. Skip any.</div>
         <div id="missionList"></div>
+      </div>
+      <div class="card" id="tilesCard">
+        <h2>What do you need?</h2>
+        <div class="sub">One tap.</div>
+        <div class="tile-grid" id="tileGrid"></div>
       </div>
       <div class="card" id="todayRemindCard">
         <h2>On your list</h2>
         <div class="sub">Tap to tick off when done.</div>
         <div id="todayRemindList"></div>
       </div>
+      <details class="more-fold" id="moreFold"><summary>More ideas for today</summary>
+<div class="card" id="stuckCard">
+        <h2>Stuck right now?</h2>
+        <div class="sub">One tap. No wrong answer.</div>
+        <div id="stuckList"></div>
+      </div>
+<div class="card" id="suggestCard">
+        <h2>Try one today</h2>
+        <div class="sub">What is today like? Tap a card to go there. Skip any.</div>
+        <div class="deck-pill-row" id="sitRow"></div>
+        <div class="sug-label" id="sugLabel"></div>
+        <div id="sugList"></div>
+      </div>
+</details>
+      
+      
+      
+      
     </section>
 
     <!-- TALK TOOLS (Say This + Group Work merged) -->
@@ -1427,7 +1465,7 @@
 
 <script>
 (function(){
-  const APP_VERSION = '2026-11-27.2';
+  const APP_VERSION = '2026-11-27.3';
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
 
   // Clean stroke-line icon builder — blueprint style, matches the
@@ -2591,6 +2629,7 @@
   }
 
   function updateDeckPills(){
+    if(typeof updateFeelSummary === 'function') updateFeelSummary();
     document.querySelectorAll('#moodRow .deck-pill').forEach(b => {
       b.classList.toggle('selected', b.dataset.mood === state.deckMood);
     });
@@ -4604,6 +4643,7 @@
   };
 
   let routeEditKey = null;
+  let routeFull = false;
   function parseRoute(text){
     const out = [];
     String(text||'').split('\n').forEach(line => {
@@ -4632,10 +4672,12 @@
       list.innerHTML = '<div class="route-empty">No route for today yet. Tap <b>Edit</b> to add it.</div>';
     }
     let nextDone = false;
+    let hidden = 0;
     items.forEach((it, i) => {
       const end = it.e != null ? it.e : (items[i+1] ? items[i+1].s : it.s + 45);
       let st = '';
       if(nowM >= end) st = 'past'; else if(nowM >= it.s) st = 'now'; else if(!nextDone){ st = 'next'; nextDone = true; }
+      if(!routeFull && st !== 'now' && st !== 'next' && !(it.exam && st !== 'past')){ hidden++; return; }
       const row = document.createElement('div');
       row.className = 'route-row ' + st + (it.exam ? ' exam' : '');
       row.innerHTML = '<div class="route-time"></div><div class="route-main"><div class="route-name"></div><div class="route-room"></div></div>';
@@ -4650,6 +4692,13 @@
       }
       list.appendChild(row);
     });
+    if(items.length && hidden === items.length && !routeFull){
+      list.innerHTML = '<div class="route-empty">Lessons are finished for today.</div>';
+    }
+    const allBtn = el('routeAllBtn');
+    allBtn.style.display = items.length > 2 ? '' : 'none';
+    allBtn.textContent = routeFull ? 'Show less \u25B4' : 'Whole day (' + items.length + ') \u25BE';
+    allBtn.onclick = () => { routeFull = !routeFull; renderRoute(); };
     // coming-up exams (next 14 days, other days)
     const soon = el('routeSoon'); soon.innerHTML = '';
     const today = localDate();
@@ -4661,7 +4710,7 @@
     }
     if(found.length){
       const h = document.createElement('div'); h.className = 'route-soon'; h.textContent = 'Exams coming up'; soon.appendChild(h);
-      found.slice(0,4).forEach(f => {
+      found.slice(0, routeFull ? 4 : 1).forEach(f => {
         const row = document.createElement('div'); row.className = 'route-row exam';
         row.innerHTML = '<div class="route-time"></div><div class="route-main"><div class="route-name"></div><div class="route-room"></div></div>';
         row.querySelector('.route-time').textContent = ROUTE_DAYS[f.d.getDay()] + ' ' + f.d.getDate() + '/' + (f.d.getMonth()+1);
@@ -4917,6 +4966,35 @@
     showUnitsTab('conv');
   }
 
+  const MOOD_TXT = {sunny:'Sunny',cloudy:'Cloudy',rainy:'Rainy',stormy:'Stormy',weird:'Weird'};
+  const ENERGY_TXT = {empty:'Empty',low:'Low',med:'Medium',high:'High',full:'Full'};
+  function updateFeelSummary(){
+    const sm = el('feelSummary'); if(!sm) return;
+    const a = [MOOD_TXT[state.deckMood], ENERGY_TXT[state.deckEnergy] && 'energy ' + ENERGY_TXT[state.deckEnergy]].filter(Boolean);
+    sm.textContent = a.length ? a.join(' \u00B7 ') : 'tap to pick';
+  }
+  function initGarageShort(){
+    const tg = el('feelToggle'), dc = el('deckCheck');
+    tg.onclick = () => { const open = dc.classList.toggle('folded') === false; tg.classList.toggle('open', open); tg.setAttribute('aria-expanded', open); };
+    const T = [
+      {c:'t1', e:'\uD83D\uDE16', t:'Too hard', s:'5-minute timer', go:{screen:'sos', sit:'quit'}},
+      {c:'t2', e:'\uD83E\uDDEE', t:'Maths & units', s:'calculator, converter', go:{screen:'math', math:'units'}},
+      {c:'t3', e:'\uD83D\uDDE3\uFE0F', t:'What do I say?', s:'Radio lines', go:{screen:'talk'}},
+      {c:'t4', e:'\uD83D\uDCBB', t:'OceanNote / Teams', s:'hand in, attach', go:{screen:'sos', sit:'on-start'}},
+      {c:'t5', e:'\uD83D\uDCDD', t:'Remind me', s:'Pit Board', go:{screen:'remind'}},
+      {c:'t6', e:'\uD83C\uDF00', t:'Feeling off', s:'Pit Stop', go:{screen:'sos'}}
+    ];
+    const g = el('tileGrid'); g.innerHTML = '';
+    T.forEach(x => {
+      const b = document.createElement('button'); b.className = 'tile ' + x.c;
+      b.innerHTML = '<span class="e"></span><span class="t"></span><span class="s"></span>';
+      b.querySelector('.e').textContent = x.e; b.querySelector('.t').textContent = x.t; b.querySelector('.s').textContent = x.s;
+      b.onclick = () => goTo(x.go);
+      g.appendChild(b);
+    });
+    updateFeelSummary();
+  }
+
   async function init(){
     renderNavIcons();
     initMathTools();
@@ -4986,6 +5064,7 @@
     renderChecks();
     renderSOS();
     setupPitFind();
+    initGarageShort();
     setupRadioFind();
     initUnits();
     initRoute();
